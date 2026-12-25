@@ -1,11 +1,11 @@
-const CACHE = 'journal-v1';
+const CACHE = 'journal-v2';
 const FILES = [
   'index.html',
   'manifest.json',
   'icon-512.png'
 ];
 
-// نصب: کش کردن فایل‌ها
+// نصب: کش کردن فایل‌های اولیه
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(FILES))
@@ -25,18 +25,28 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// درخواست‌ها: اول کش، بعد شبکه
+// درخواست‌ها: برای HTML اول شبکه (آپدیت راحت‌تر)، بقیه کش
 self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request)
+  const req = e.request;
+  if (req.mode === 'navigate' || req.destination === 'document') {
+    e.respondWith(
+      fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          caches.open(CACHE).then((cache) => cache.put('index.html', copy));
           return res;
         })
-        .catch(() => caches.match('index.html'));
-    })
-  );
+        .catch(() => caches.match('index.html'))
+    );
+  } else {
+    e.respondWith(
+      caches.match(req).then((cached) => {
+        return cached || fetch(req).then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+          return res;
+        });
+      })
+    );
+  }
 });
