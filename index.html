@@ -3,22 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>بک‌تست حاج حمید زیدآبادی</title>
-<link rel="manifest" href="manifest.json">
+<title>Backtest Pro — Hamidhz</title>
 <style>
-:root{--bd:#232a35;--bd2:#2b3542;--t1:#e6e9ef;--t2:#cfd8e3;--t3:#9fb0c4;--t4:#8b97a8;--t5:#6d7d90;--green:#2ecc71;--green-2:#52e08a;--red:#ff5c5c;--blue:#5dade2;--orange:#f39c12;--gold:#c9a84c;--shadow-xs:0 1px 3px rgba(0,0,0,.25);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--shadow-md:0 6px 24px rgba(0,0,0,.4);--shadow-lg:0 20px 60px rgba(0,0,0,.6)}
+:root{--bd:#232a35;--bd2:#2b3542;--t1:#e6e9ef;--t2:#cfd8e3;--t3:#9fb0c4;--t4:#8b97a8;--t5:#6d7d90;--green:#2ecc71;--green-2:#52e08a;--red:#ff5c5c;--blue:#5dade2;--orange:#f39c12;--gold:#c9a84c;--purple:#b29be0;--shadow-xs:0 1px 3px rgba(0,0,0,.25);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--shadow-md:0 6px 24px rgba(0,0,0,.4);--shadow-lg:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes progressBar{from{width:100%}to{width:0}}
 @keyframes navGlow{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 body{margin:0;font-family:system-ui,Tahoma,sans-serif;color:var(--t1);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px) + 20px);background:radial-gradient(ellipse 80% 60% at 20% 0%,#171e2c 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#0e1a14 0%,transparent 60%),linear-gradient(180deg,#0d1220 0%,#0a0e14 40%,#06090d 100%);background-attachment:fixed;min-height:100vh}
 header{position:sticky;top:0;z-index:6;background:linear-gradient(180deg,#0f141c,#0c1017);border-bottom:1px solid var(--bd);box-shadow:0 2px 16px rgba(0,0,0,.4);backdrop-filter:blur(10px)}
-.bismillah{text-align:center;font-size:15px;color:var(--gold);font-weight:600;padding:14px 14px 10px;letter-spacing:.5px;background:linear-gradient(180deg,rgba(201,168,76,.05) 0%,transparent 100%);position:relative}
-.bismillah span{display:block;font-size:11px;color:var(--t5);font-weight:400;margin-top:5px}
-.hdr-lang{position:absolute;top:6px;inset-inline-start:10px;background:rgba(255,255,255,.05);border:1px solid var(--bd2);color:var(--t3);border-radius:8px;padding:4px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;z-index:7}
-.hdr-lang:hover{border-color:var(--blue);color:var(--blue)}
+.bismillah{text-align:center;font-size:14px;color:var(--gold);font-weight:600;padding:12px 14px 8px;letter-spacing:.5px;background:linear-gradient(180deg,rgba(201,168,76,.05) 0%,transparent 100%);position:relative}
+.bismillah span{display:block;font-size:10px;color:var(--t5);font-weight:500;margin-top:4px;letter-spacing:1px}
 .tab-content[hidden]{display:none}
 .tab-content{animation:fadeIn .25s ease}
 .acct-selector{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(180deg,#0d1219,#0a0e14);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
@@ -37,11 +34,6 @@ header{position:sticky;top:0;z-index:6;background:linear-gradient(180deg,#0f141c
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--t4);padding:10px 14px;gap:8px;flex-wrap:wrap}
 .stats{display:flex;gap:12px;font-size:12px;font-weight:600}
 .st-tp{color:var(--green)}.st-sl{color:var(--red)}.st-nt{color:var(--t4)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;align-items:center}
-.tools button{background:linear-gradient(180deg,#1a212b,#141a23);color:var(--t2);border:1px solid var(--bd2);border-radius:10px;padding:8px 12px;font-size:11.5px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-xs);transition:all .15s}
-.tools button:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-.tools button:active{transform:scale(.97)}
-.tools .danger{color:#ff8080;border-color:#4a2525}
 .search-bar{display:flex;gap:6px;padding:0 14px 10px;flex-wrap:wrap;align-items:center}
 .search-bar input[type="text"]{flex:1;min-width:140px;background:linear-gradient(180deg,#0d1219,#141a23);border:1px solid var(--bd2);color:var(--t1);border-radius:10px;padding:8px 34px 8px 12px;font-size:12px;font-family:inherit;transition:all .15s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b97a8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 .search-bar input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,204,113,.15)}
@@ -144,14 +136,14 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .kbd-hint{position:fixed;bottom:calc(140px + env(safe-area-inset-bottom,0px));left:18px;background:rgba(13,18,25,.95);border:1px solid var(--bd2);color:var(--t4);border-radius:10px;padding:8px 12px;font-size:10.5px;z-index:800;line-height:1.6;opacity:0;transition:opacity .3s;pointer-events:none}
 .kbd-hint.show{opacity:1}
 .kbd-hint kbd{background:rgba(255,255,255,.08);border:1px solid var(--bd2);border-radius:4px;padding:1px 5px;font-family:monospace;font-size:10px;color:var(--t2)}
-.note-modal,.help-modal,.acc-modal,.reviews-modal{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:16px}
-.note-modal[hidden],.help-modal[hidden],.acc-modal[hidden],.reviews-modal[hidden]{display:none!important}
-.nm-bg,.hm-bg,.am-bg{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px)}
-.nm-box,.hm-box,.am-box,.reviews-modal-box{position:relative;background:linear-gradient(180deg,#0f141c,#0a0e14);border:1px solid var(--bd2);border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:hidden;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:slideUp .22s cubic-bezier(.4,0,.2,1)}
-.nm-head,.hm-head,.am-head,.rm-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,#16283a,#0f1a26);border-bottom:1px solid var(--bd2)}
-.nm-head h3,.hm-head h3,.am-head h3,.rm-head h3{font-size:14px;margin:0;color:var(--t1);font-weight:700}
-.nm-head button,.hm-head button,.am-head button,.rm-head button{background:rgba(255,255,255,.05);border:1px solid var(--bd2);color:var(--t3);font-size:15px;cursor:pointer;width:32px;height:32px;border-radius:50%;font-family:inherit}
-.nm-body,.hm-body,.am-body,.rm-body{padding:16px 20px;overflow-y:auto;flex:1}
+.note-modal,.help-modal,.acc-modal,.reviews-modal,.dp-modal,.privacy-modal,.week-modal{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:16px}
+.note-modal[hidden],.help-modal[hidden],.acc-modal[hidden],.reviews-modal[hidden],.dp-modal[hidden],.privacy-modal[hidden],.week-modal[hidden]{display:none!important}
+.nm-bg,.hm-bg,.am-bg,.dp-bg,.pm-bg,.wm-bg{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px)}
+.nm-box,.hm-box,.am-box,.reviews-modal-box,.dp-box,.pm-box,.wm-box{position:relative;background:linear-gradient(180deg,#0f141c,#0a0e14);border:1px solid var(--bd2);border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:hidden;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:slideUp .22s cubic-bezier(.4,0,.2,1)}
+.nm-head,.hm-head,.am-head,.rm-head,.dp-head,.pm-head,.wm-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,#16283a,#0f1a26);border-bottom:1px solid var(--bd2)}
+.nm-head h3,.hm-head h3,.am-head h3,.rm-head h3,.dp-head h3,.pm-head h3,.wm-head h3{font-size:14px;margin:0;color:var(--t1);font-weight:700}
+.nm-head button,.hm-head button,.am-head button,.rm-head button,.dp-head button,.pm-head button,.wm-head button{background:rgba(255,255,255,.05);border:1px solid var(--bd2);color:var(--t3);font-size:15px;cursor:pointer;width:32px;height:32px;border-radius:50%;font-family:inherit}
+.nm-body,.hm-body,.am-body,.rm-body,.dp-body,.pm-body,.wm-body{padding:16px 20px;overflow-y:auto;flex:1}
 #nmText{width:100%;min-height:120px;background:linear-gradient(180deg,#0d1219,#141a23);border:1px solid var(--bd2);color:var(--t1);border-radius:10px;padding:12px;font-size:13px;font-family:inherit;resize:vertical;line-height:1.6}
 .nm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .nm-grid:empty{display:none}
@@ -162,13 +154,13 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .nm-upload{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd2);color:var(--t2);border-radius:10px;padding:9px 14px;font-size:12px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .nm-save{background:linear-gradient(180deg,var(--green-2),var(--green));border:1px solid var(--green);color:#0a0e14;border-radius:10px;padding:9px 18px;font-size:12px;cursor:pointer;font-weight:800}
 .nm-del{background:linear-gradient(180deg,#4a1a1a,#3d1515);border:1px solid var(--red);color:var(--red);border-radius:10px;padding:9px 14px;font-size:12px;cursor:pointer;font-weight:700;margin-inline-start:auto}
-.app-nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(15,20,28,.98);backdrop-filter:blur(24px);border-top:1px solid var(--bd);display:flex;z-index:100;box-shadow:0 -6px 32px rgba(0,0,0,.6), 0 -1px 0 rgba(46,204,113,.1)}
+.app-nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(15,20,28,.98);backdrop-filter:blur(24px);border-top:1px solid var(--bd);display:flex;z-index:100;box-shadow:0 -6px 32px rgba(0,0,0,.6),0 -1px 0 rgba(46,204,113,.1)}
 .app-nav button{flex:1;background:none;border:none;color:var(--t4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;padding:8px 4px;transition:all .2s;position:relative}
 .app-nav button .ni{width:22px;height:22px;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
 .app-nav button.active{color:var(--green)}
 .app-nav button.active .ni{transform:scale(1.18) translateY(-2px);color:var(--green);filter:drop-shadow(0 0 8px rgba(46,204,113,.8))}
 .app-nav button.active span:last-child{font-weight:700}
-.app-nav button.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3px;background:var(--green);border-radius:0 0 4px 4px;box-shadow:0 0 12px var(--green), 0 0 24px var(--green);animation:navGlow 2s ease-in-out infinite}
+.app-nav button.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3px;background:var(--green);border-radius:0 0 4px 4px;box-shadow:0 0 12px var(--green),0 0 24px var(--green);animation:navGlow 2s ease-in-out infinite}
 .view-header{padding:16px;background:linear-gradient(180deg,#0f141c,#0a0e14);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .view-header .vh-title{font-size:16px;font-weight:800;color:var(--t1);display:flex;align-items:center;gap:8px}
 .view-header .vh-sub{font-size:11px;color:var(--t4);margin-top:4px}
@@ -179,9 +171,12 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .act-btn.red{background:linear-gradient(180deg,#4a1a1a,#3d1515);border-color:var(--red);color:var(--red)}
 .act-btn.sm{padding:7px 11px;font-size:11px}
 .acc-list{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
-.acc-card{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+.acc-card{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.acc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .2s}
+.acc-card.active::before{opacity:1}
 .acc-card.active{border-color:var(--green);background:linear-gradient(180deg,#0f2a18,#0d1a12)}
-.acc-card .ai{font-size:24px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-radius:12px;flex-shrink:0}
+.acc-card .ai{font-size:22px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(93,173,226,.18),rgba(93,173,226,.05));border-radius:14px;flex-shrink:0;border:1px solid rgba(93,173,226,.2)}
+.acc-card.active .ai{background:linear-gradient(135deg,rgba(46,204,113,.22),rgba(46,204,113,.05));border-color:rgba(46,204,113,.3)}
 .acc-card .ainfo{flex:1;min-width:0}
 .acc-card .aname{font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .acc-card .atype{font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--t4);font-weight:700}
@@ -190,30 +185,36 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .acc-card .atype.forward{background:rgba(243,156,18,.15);color:var(--orange)}
 .acc-card .atype.real{background:rgba(46,204,113,.15);color:var(--green)}
 .acc-card .ameta{font-size:10.5px;color:var(--t4);line-height:1.6}
-.acc-card .aedit{background:none;border:none;color:var(--t4);font-size:16px;cursor:pointer;padding:8px;border-radius:8px}
+.acc-card .aedit{background:rgba(255,255,255,.04);border:1px solid var(--bd2);color:var(--t3);font-size:14px;cursor:pointer;padding:8px 10px;border-radius:10px;transition:all .15s}
+.acc-card .aedit:hover{border-color:var(--blue);color:var(--blue)}
 .acc-card .badge-active{font-size:9px;padding:2px 6px;border-radius:4px;background:var(--green);color:#0a0e14;font-weight:800}
 .set-section{padding:0 14px 14px;margin-top:14px}
-.set-section h3{font-size:11px;color:var(--t4);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px;padding:0 4px}
-.set-row{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.set-row .sl{flex:1;font-size:13px;color:var(--t2);font-weight:700}
+.set-section h3{font-size:11px;color:var(--t4);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px;padding:0 4px;display:flex;align-items:center;gap:6px}
+.set-section h3::before{content:'';width:3px;height:12px;background:var(--blue);border-radius:2px}
+.set-row{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:all .15s;position:relative;overflow:hidden}
+.set-row.clickable{cursor:pointer}
+.set-row.clickable:hover{border-color:var(--blue);background:linear-gradient(180deg,#1a2a3a,#141a23)}
+.set-row .sico{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,rgba(93,173,226,.18),rgba(93,173,226,.05));border:1px solid rgba(93,173,226,.2);flex-shrink:0;font-size:16px}
+.set-row .sl{flex:1;font-size:13px;color:var(--t2);font-weight:700;line-height:1.4}
 .set-row .sd{font-size:11px;color:var(--t5);margin-top:3px;line-height:1.5;font-weight:400}
 .set-row input[type="number"]{background:linear-gradient(180deg,#0d1219,#141a23);border:1px solid var(--bd2);color:var(--t1);border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;font-weight:700;width:90px;text-align:center}
+.logout-btn-sm{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#4a1a1a,#3d1515);border:1px solid var(--red);color:var(--red);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;flex-shrink:0}
+.logout-btn-sm:hover{background:linear-gradient(180deg,#5a2020,#4a1a1a);border-color:#ff7a7a}
+.logout-btn-sm svg{width:15px;height:15px}
 .toggle{position:relative;width:44px;height:24px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0}
 .toggle .slider{position:absolute;cursor:pointer;inset:0;background:#2b3542;border-radius:24px;transition:.3s}
 .toggle .slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
-.toggle input:checked + .slider{background:var(--green)}
-.toggle input:checked + .slider:before{transform:translateX(20px)}
+.toggle input:checked+.slider{background:var(--green)}
+.toggle input:checked+.slider:before{transform:translateX(20px)}
 .lang-switch{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
 .lang-switch button{background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd2);color:var(--t3);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .lang-switch button.on{background:linear-gradient(180deg,#1a4a2f,#123d29);border-color:var(--green);color:var(--green)}
-
-/* HOME 3D cards */
 .home-wrap{padding:14px}
-.card-stack{position:relative;height:236px;perspective:1200px;touch-action:pan-y;margin-bottom:4px}
+.card-stack{position:relative;height:236px;perspective:1400px;touch-action:pan-y;margin-bottom:4px}
 .bank-card{background:linear-gradient(135deg,#1e3a5f 0%,#0f1a2e 50%,#0a1420 100%);border:1px solid rgba(93,173,226,.3);border-radius:18px;padding:18px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.5);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;will-change:transform,opacity}
 .card-stack .bank-card{position:absolute;inset:0;height:100%}
-.card-stack .bank-card:not(.dragging){transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s}
+.card-stack .bank-card:not(.dragging){transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .45s ease}
 .card-stack .bank-card.dragging{transition:none!important}
 .bank-card.purple{background:linear-gradient(135deg,#4a2a6a 0%,#1a0f2e 50%,#0a0e1a 100%);border-color:rgba(178,155,224,.3)}
 .bank-card.green{background:linear-gradient(135deg,#1a4d2e 0%,#0f2a1a 50%,#0a1420 100%);border-color:rgba(46,204,113,.3)}
@@ -234,53 +235,137 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .bc-val{font-size:13px;font-weight:800;color:#cfd8e3;font-variant-numeric:tabular-nums}
 .bc-val-fa{font-size:10px;color:#8b97a8;font-variant-numeric:tabular-nums;margin-top:1px}
 .card-dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
-.card-dots .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .2s;cursor:pointer}
+.card-dots .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .25s;cursor:pointer}
 .card-dots .dot.active{background:var(--green);width:20px;border-radius:3px;box-shadow:0 0 8px var(--green)}
 .home-chart{margin-top:10px;height:210px}
 .home-actions{display:flex;gap:8px;margin-top:14px}
 .home-act-btn{flex:1;background:linear-gradient(180deg,#1a212b,#141a23);border:1px solid var(--bd2);color:var(--t2);border-radius:12px;padding:14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
 .home-act-btn.primary{background:linear-gradient(180deg,var(--green-2),var(--green));border-color:var(--green);color:#0a0e14;box-shadow:0 4px 16px rgba(46,204,113,.3)}
-.warn-banner{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#4a2a08,#2a1608);border:1px solid #6a3a10;display:flex;align-items:center;gap:12px}
-.warn-banner.danger{background:linear-gradient(135deg,#4a1a1a,#2a0808);border-color:#6a1a1a}
-.warn-banner .wi{font-size:20px;flex-shrink:0}
-.warn-banner .wc{flex:1;min-width:0}
-.warn-banner .wt{font-size:12.5px;font-weight:800;color:var(--orange);margin-bottom:3px}
-.warn-banner.danger .wt{color:var(--red)}
-.warn-banner .wd{font-size:11px;color:var(--t3);line-height:1.6}
-.capacity-box{margin:12px 0 0;background:linear-gradient(180deg,#16283a,#0f1a26);border:1px solid #1e3a52;border-radius:14px;padding:16px}
-.capacity-box h3{font-size:12px;color:var(--blue);margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:6px}
-.capacity-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
-.capacity-row:last-child{border-bottom:none}
-.capacity-row .cl{color:var(--t4)}
-.capacity-row .cv{color:var(--t1);font-weight:800;font-variant-numeric:tabular-nums}
-.capacity-row .cv.good{color:var(--green)}.capacity-row .cv.warn{color:var(--orange)}.capacity-row .cv.bad{color:var(--red)}
-.capacity-bar{height:6px;background:rgba(0,0,0,.3);border-radius:3px;overflow:hidden;margin-top:8px}
-.capacity-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-2));border-radius:3px;transition:width .4s}
-.capacity-bar.warn i{background:linear-gradient(90deg,var(--orange),#ffb84d)}
-.capacity-bar.bad i{background:linear-gradient(90deg,var(--red),#ff8080)}
-.help-icon{background:none;border:1px solid var(--bd2);color:var(--t5);font-size:10px;cursor:pointer;padding:0;border-radius:50%;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-inline-start:6px;font-weight:700;vertical-align:middle}
-.help-icon:hover{background:rgba(93,173,226,.15);border-color:var(--blue);color:var(--blue)}
-.am-body .form-row{margin-bottom:14px}
-.am-body .form-row label{display:block;font-size:11px;color:var(--t4);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
-.am-body .form-row input,.am-body .form-row select{width:100%;background:linear-gradient(180deg,#0d1219,#141a23);border:1px solid var(--bd2);color:var(--t1);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;font-weight:600}
-.am-body .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.am-body .type-opt{background:linear-gradient(180deg,#1a212b,#141a23);border:2px solid var(--bd);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--t3)}
-.am-body .type-opt.sel{border-color:var(--green);background:linear-gradient(180deg,#0f2a18,#0d1a12);color:var(--green)}
-.am-body .type-opt .toi{font-size:22px;display:block;margin-bottom:4px}
-.am-body .type-opt .tol{font-size:11px;font-weight:700}
-.am-foot{padding:14px 20px;border-top:1px solid var(--bd);display:flex;gap:8px}
-.am-foot button{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid}
-.am-foot .btn-cancel{background:linear-gradient(180deg,#2a3038,#1a212b);border-color:var(--bd2);color:var(--t3)}
-.am-foot .btn-save{background:linear-gradient(180deg,var(--green-2),var(--green));border-color:var(--green);color:#0a0e14}
-.am-foot .btn-delete{background:linear-gradient(180deg,#4a1a1a,#3d1515);border-color:var(--red);color:var(--red);flex:0 0 auto;padding:11px 14px}
-.hm-body h4{color:var(--blue);font-size:13px;margin:14px 0 6px;font-weight:800}
-.hm-body p{margin:6px 0;color:var(--t3);line-height:1.9;font-size:13px}
-.hm-body b{color:var(--t1)}
-.hm-body ul{margin:8px 0;padding-right:20px;color:var(--t3);font-size:12.5px}
-.hm-body li{margin:5px 0;line-height:1.7}
-.hm-body .example{background:rgba(93,173,226,.08);border-right:3px solid var(--blue);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:12px;color:var(--t2);line-height:1.8}
-
-/* AUTH */
+.empty-card{background:linear-gradient(135deg,#1a1f2a 0%,#0f141c 50%,#0a0e14 100%);border:2px dashed var(--bd2);border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;height:100%;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.empty-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 12px 40px rgba(46,204,113,.15)}
+.empty-card:hover .empty-card-icon{transform:scale(1.1) rotate(6deg);color:var(--green)}
+.empty-card .empty-card-icon{font-size:44px;color:var(--t4);transition:all .3s;line-height:1}
+.empty-card .empty-card-title{font-size:15px;font-weight:800;color:var(--t2)}
+.empty-card .empty-card-sub{font-size:11.5px;color:var(--t5);line-height:1.7;max-width:280px}
+.empty-card .empty-card-btn{background:linear-gradient(180deg,var(--green-2),var(--green));border:1px solid var(--green);color:#0a0e14;border-radius:10px;padding:9px 20px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(46,204,113,.3);margin-top:4px}
+.empty-card .empty-card-hint{font-size:10px;color:var(--t5);margin-top:2px;letter-spacing:.3px}
+.type-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;width:100%;max-width:440px}
+.tg-item{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px;padding:8px 4px;text-align:center}
+.tg-item .tg-ico{font-size:18px;display:block;margin-bottom:3px}
+.tg-item .tg-name{font-size:9.5px;font-weight:700;color:var(--t3);display:block}
+.tg-item .tg-desc{font-size:8.5px;color:var(--t5);margin-top:2px;line-height:1.4}
+.chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:10px;padding:20px}
+.chart-empty .ce-icon{font-size:36px;opacity:.5}
+.chart-empty .ce-title{font-size:13px;font-weight:800;color:var(--t3)}
+.chart-empty .ce-desc{font-size:11px;color:var(--t5);line-height:1.7;max-width:300px}
+.dp-box{max-width:420px}
+.dp-body{padding:16px 20px;overflow-y:auto;flex:1;max-height:60vh}
+.dp-month{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.dp-month .dp-nav{background:rgba(255,255,255,.05);border:1px solid var(--bd2);color:var(--t2);width:36px;height:36px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.dp-month .dp-nav:hover{border-color:var(--blue);color:var(--blue)}
+.dp-month .dp-title{font-size:14px;font-weight:800;color:var(--t1);text-align:center;flex:1}
+.dp-month .dp-title small{display:block;font-size:10px;color:var(--t5);font-weight:500;margin-top:2px}
+.dp-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.dp-weekdays .dp-wd{font-size:10px;font-weight:700;color:var(--t5);text-align:center;padding:6px 0;text-transform:uppercase;letter-spacing:.3px}
+.dp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dp-day{aspect-ratio:1;background:rgba(255,255,255,.02);border:1px solid transparent;color:var(--t2);font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;position:relative;font-variant-numeric:tabular-nums}
+.dp-day:hover:not(:disabled){background:rgba(93,173,226,.15);border-color:var(--blue);color:var(--blue)}
+.dp-day.today{border-color:var(--green);color:var(--green);font-weight:800}
+.dp-day.selected{background:linear-gradient(180deg,var(--green-2),var(--green));border-color:var(--green);color:#0a0e14;font-weight:800;box-shadow:0 0 12px rgba(46,204,113,.4)}
+.dp-day:disabled{opacity:.25;cursor:not-allowed}
+.dp-day.empty{background:transparent;cursor:default;pointer-events:none}
+.dp-day .dp-short{position:absolute;bottom:2px;font-size:7px;color:var(--t5);font-weight:400}
+.dp-foot{padding:12px 20px;border-top:1px solid var(--bd);display:flex;gap:8px}
+.dp-foot button{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid}
+.dp-foot .dp-cancel{background:linear-gradient(180deg,#2a3038,#1a212b);border-color:var(--bd2);color:var(--t3)}
+.dp-foot .dp-today{background:linear-gradient(180deg,#1a3a52,#0f1a26);border-color:var(--blue);color:var(--blue)}
+.dp-foot .dp-confirm{background:linear-gradient(180deg,var(--green-2),var(--green));border-color:var(--green);color:#0a0e14}
+.dp-preview{padding:10px 20px;background:rgba(46,204,113,.06);border-top:1px solid rgba(46,204,113,.2);text-align:center;font-size:11px;color:var(--t3)}
+.dp-preview b{color:var(--green);font-size:12px;font-weight:800}
+.weekly-section{margin:14px;background:linear-gradient(180deg,#0f141c,#0a0e14);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:var(--shadow-md)}
+.weekly-section h2{font-size:13px;margin:0 0 4px;font-weight:700;color:var(--t1);text-align:center}
+.weekly-section .wk-sub{font-size:10.5px;color:var(--t5);text-align:center;margin-bottom:14px;font-weight:500}
+.weekly-scroll{max-height:400px;overflow-y:auto;padding-right:4px}
+.weekly-scroll::-webkit-scrollbar{width:6px}
+.weekly-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.02);border-radius:3px}
+.weekly-scroll::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+.weekly-scroll::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+.week-month-header{font-size:11px;font-weight:800;color:var(--t4);text-transform:uppercase;letter-spacing:.8px;padding:10px 4px 8px;margin-top:8px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.week-month-header:first-child{margin-top:0}
+.week-month-header .wm-pl{font-size:10px;font-weight:700;color:var(--t5);text-transform:none;letter-spacing:0}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px;margin-bottom:6px}
+.week-box{background:linear-gradient(180deg,#1a212b,#141a23);border:1.5px solid var(--bd);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.week-box:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.week-box.good{border-color:rgba(46,204,113,.5);background:linear-gradient(180deg,#0f2a18,#0d1a12)}
+.week-box.bad{border-color:rgba(255,92,92,.5);background:linear-gradient(180deg,#2a1010,#1a0d0d)}
+.week-box.neutral{border-color:var(--bd2)}
+.week-box .wb-range{font-size:9px;color:var(--t5);font-weight:600;letter-spacing:.2px}
+.week-box .wb-range-fa{font-size:8.5px;color:var(--t5);margin-top:1px;font-weight:400}
+.week-box .wb-pl{font-size:13px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.week-box .wb-pl.pos{color:var(--green)}
+.week-box .wb-pl.neg{color:var(--red)}
+.week-box .wb-pl.zero{color:var(--t4)}
+.week-box .wb-meta{font-size:9px;color:var(--t5);margin-top:3px;font-weight:600}
+.wm-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wm-sum-item{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px;padding:10px 6px;text-align:center}
+.wm-sum-item .wms-lbl{font-size:9px;color:var(--t4);font-weight:700;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.wm-sum-item .wms-val{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;display:block;color:var(--t1)}
+.wm-sum-item .wms-val.pos{color:var(--green)}
+.wm-sum-item .wms-val.neg{color:var(--red)}
+.wm-days-title{font-size:10.5px;color:var(--t4);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.wm-days{display:flex;flex-direction:column;gap:6px}
+.wd-day-row{display:flex;gap:6px;align-items:center;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px}
+.wd-day-row.holiday{opacity:.55}
+.wdd-name{font-size:11px;font-weight:700;color:var(--t2);flex:0 0 68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdd-date{font-size:10px;color:var(--t4);font-variant-numeric:tabular-nums;flex:1;min-width:60px}
+.wdd-date small{display:block;font-size:8.5px;color:var(--t5);margin-top:1px}
+.wdd-res{font-size:9.5px;font-weight:800;text-align:center;padding:3px 4px;border-radius:4px;flex:0 0 38px}
+.wdd-res.tp{background:rgba(46,204,113,.18);color:var(--green)}
+.wdd-res.sl{background:rgba(255,92,92,.18);color:var(--red)}
+.wdd-res.nt{background:rgba(255,255,255,.06);color:var(--t4)}
+.wdd-res.none{background:transparent;color:var(--t5)}
+.wdd-amt{font-size:11px;font-weight:800;text-align:left;font-variant-numeric:tabular-nums;flex:0 0 64px}
+.wdd-amt.pos{color:var(--green)}
+.wdd-amt.neg{color:var(--red)}
+.wdd-amt.zero{color:var(--t5)}
+.about-wrap{padding:14px}
+.about-hero{background:linear-gradient(135deg,#16283a,#0f1a26);border:1px solid #1e3a52;border-radius:18px;padding:24px 16px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.about-hero::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(93,173,226,.15) 0%,transparent 60%);pointer-events:none}
+.about-hero .ah-logo{width:72px;height:72px;margin:0 auto 12px;display:block;filter:drop-shadow(0 6px 20px rgba(46,204,113,.4));position:relative;z-index:1}
+.about-hero .ah-name{font-size:18px;font-weight:900;color:var(--t1);margin:0 0 4px;position:relative;z-index:1}
+.about-hero .ah-ver{font-size:11px;color:var(--t4);font-weight:600;position:relative;z-index:1}
+.about-hero .ah-tag{font-size:11px;color:var(--t5);margin-top:8px;line-height:1.6;position:relative;z-index:1}
+.about-section{background:linear-gradient(180deg,#0f141c,#0a0e14);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.about-section h3{font-size:12px;color:var(--blue);font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px}
+.about-section h3 .as-ico{font-size:14px}
+.about-section p{font-size:12.5px;color:var(--t3);line-height:1.9;margin:0 0 10px}
+.about-section p:last-child{margin-bottom:0}
+.about-section ul{margin:8px 0;padding-right:20px;color:var(--t3);font-size:12px;line-height:1.9}
+.about-section li{margin:4px 0}
+.about-feat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.about-feat .af{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:10px;padding:10px;display:flex;align-items:flex-start;gap:8px}
+.about-feat .af-ico{font-size:18px;flex-shrink:0;line-height:1.2}
+.about-feat .af-t{font-size:11.5px;font-weight:700;color:var(--t2);line-height:1.4}
+.about-feat .af-d{font-size:10px;color:var(--t5);line-height:1.5;margin-top:2px}
+.about-contact{display:flex;flex-direction:column;gap:8px}
+.about-contact a,.about-contact .ac-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;text-decoration:none;color:var(--t2);transition:all .15s;cursor:pointer}
+.about-contact a:hover,.about-contact .ac-item:hover{border-color:var(--blue);background:rgba(93,173,226,.08)}
+.about-contact .ac-ico{font-size:16px;flex-shrink:0}
+.about-contact .ac-lbl{font-size:10px;color:var(--t4);font-weight:600;display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
+.about-contact .ac-val{font-size:12px;color:var(--t1);font-weight:700;direction:ltr;text-align:left;unicode-bidi:embed}
+.about-footer{text-align:center;padding:20px 0;font-size:11px;color:var(--t5);line-height:1.7}
+.about-footer .af-heart{color:var(--red);font-size:13px}
+.privacy-content{font-size:12.5px;color:var(--t3);line-height:1.9}
+.privacy-content h4{font-size:12.5px;color:var(--blue);font-weight:800;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)}
+.privacy-content h4:first-child{margin-top:0;padding-top:0;border-top:none}
+.privacy-content p{margin:6px 0}
+.privacy-content ul{padding-right:20px;margin:6px 0}
+.privacy-content li{margin:4px 0}
+.privacy-content b{color:var(--t2)}
+.privacy-content .pm-note{background:rgba(46,204,113,.08);border-right:3px solid var(--green);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:12px;color:var(--t2)}
+.sub-box{background:linear-gradient(135deg,#1a3a52,#0f1a26);border:1px solid var(--blue);border-radius:14px;padding:16px;margin-bottom:12px}
+.sub-box h3{font-size:12px;color:var(--blue);margin:0 0 8px;font-weight:800}
+.sub-box p{font-size:11.5px;color:var(--t3);line-height:1.7;margin:0}
 .app-screen{position:fixed;inset:0;z-index:5000;background:radial-gradient(ellipse 80% 60% at 20% 0%,#171e2c 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#0e1a14 0%,transparent 60%),linear-gradient(180deg,#0d1220 0%,#0a0e14 40%,#06090d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow-y:auto;animation:fadeIn .4s ease}
 .app-screen[hidden]{display:none!important}
 .splash-logo{width:110px;height:110px;filter:drop-shadow(0 8px 32px rgba(46,204,113,.5));animation:splashPulse 2s ease-in-out infinite;margin-bottom:24px}
@@ -332,18 +417,59 @@ label.chk{display:flex;align-items:center;cursor:pointer}
 .rm-stars-input span{font-size:24px;cursor:pointer;color:#3a4452;transition:all .15s}
 .rm-stars-input span.on{color:#f39c12}
 .rm-submit{background:linear-gradient(180deg,var(--green-2),var(--green));border:1px solid var(--green);color:#0a0e14;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;width:100%}
-
-/* LIGHT */
+.am-body .form-row{margin-bottom:14px}
+.am-body .form-row label{display:block;font-size:11px;color:var(--t4);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.am-body .form-row input,.am-body .form-row select{width:100%;background:linear-gradient(180deg,#0d1219,#141a23);border:1px solid var(--bd2);color:var(--t1);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;font-weight:600}
+.am-body .form-row .dp-input{position:relative;cursor:pointer}
+.am-body .form-row .dp-input input{cursor:pointer;pointer-events:none}
+.am-body .form-row .dp-input .dp-hint{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:14px;pointer-events:none}
+.am-body .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.am-body .type-opt{background:linear-gradient(180deg,#1a212b,#141a23);border:2px solid var(--bd);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--t3);transition:all .15s}
+.am-body .type-opt.sel{border-color:var(--green);background:linear-gradient(180deg,#0f2a18,#0d1a12);color:var(--green)}
+.am-body .type-opt .toi{font-size:22px;display:block;margin-bottom:4px}
+.am-body .type-opt .tol{font-size:11px;font-weight:700}
+.am-body .type-opt .tod{font-size:9px;color:var(--t5);margin-top:2px;display:block}
+.am-foot{padding:14px 20px;border-top:1px solid var(--bd);display:flex;gap:8px}
+.am-foot button{flex:1;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid}
+.am-foot .btn-cancel{background:linear-gradient(180deg,#2a3038,#1a212b);border-color:var(--bd2);color:var(--t3)}
+.am-foot .btn-save{background:linear-gradient(180deg,var(--green-2),var(--green));border-color:var(--green);color:#0a0e14}
+.am-foot .btn-delete{background:linear-gradient(180deg,#4a1a1a,#3d1515);border-color:var(--red);color:var(--red);flex:0 0 auto;padding:11px 14px}
+.hm-body h4{color:var(--blue);font-size:13px;margin:14px 0 6px;font-weight:800}
+.hm-body p{margin:6px 0;color:var(--t3);line-height:1.9;font-size:13px}
+.hm-body b{color:var(--t1)}
+.hm-body ul{margin:8px 0;padding-right:20px;color:var(--t3);font-size:12.5px}
+.hm-body li{margin:5px 0;line-height:1.7}
+.hm-body .example{background:rgba(93,173,226,.08);border-right:3px solid var(--blue);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:12px;color:var(--t2);line-height:1.8}
+.warn-banner{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#4a2a08,#2a1608);border:1px solid #6a3a10;display:flex;align-items:center;gap:12px}
+.warn-banner.danger{background:linear-gradient(135deg,#4a1a1a,#2a0808);border-color:#6a1a1a}
+.warn-banner .wi{font-size:20px;flex-shrink:0}
+.warn-banner .wc{flex:1;min-width:0}
+.warn-banner .wt{font-size:12.5px;font-weight:800;color:var(--orange);margin-bottom:3px}
+.warn-banner.danger .wt{color:var(--red)}
+.warn-banner .wd{font-size:11px;color:var(--t3);line-height:1.6}
+.capacity-box{margin:12px 0 0;background:linear-gradient(180deg,#16283a,#0f1a26);border:1px solid #1e3a52;border-radius:14px;padding:16px}
+.capacity-box h3{font-size:12px;color:var(--blue);margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.capacity-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.capacity-row:last-child{border-bottom:none}
+.capacity-row .cl{color:var(--t4)}
+.capacity-row .cv{color:var(--t1);font-weight:800;font-variant-numeric:tabular-nums}
+.capacity-row .cv.good{color:var(--green)}.capacity-row .cv.warn{color:var(--orange)}.capacity-row .cv.bad{color:var(--red)}
+.capacity-bar{height:6px;background:rgba(0,0,0,.3);border-radius:3px;overflow:hidden;margin-top:8px}
+.capacity-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-2));border-radius:3px;transition:width .4s}
+.capacity-bar.warn i{background:linear-gradient(90deg,var(--orange),#ffb84d)}
+.capacity-bar.bad i{background:linear-gradient(90deg,var(--red),#ff8080)}
+.help-icon{background:none;border:1px solid var(--bd2);color:var(--t5);font-size:10px;cursor:pointer;padding:0;border-radius:50%;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-inline-start:6px;font-weight:700;vertical-align:middle}
+.help-icon:hover{background:rgba(93,173,226,.15);border-color:var(--blue);color:var(--blue)}
+body.hide-help .help-icon{display:none}
 body.light{color:#1a2332;background:radial-gradient(ellipse 80% 60% at 20% 0%,#e2eaf5 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#e8f0e8 0%,transparent 60%),linear-gradient(180deg,#f5f8fc,#eef2f6 40%,#e8ecf2);background-attachment:fixed;--bd:#e2e8ef;--bd2:#d0d6de;--t1:#1a2332;--t2:#2d3a4f;--t3:#4a5a70;--t4:#6b7a8f;--t5:#8b97a8;--green:#1ea958;--green-2:#28c968;--red:#e63946;--blue:#2c7fb8;--orange:#d68910;--gold:#b8923a}
 body.light header{background:linear-gradient(180deg,#ffffff,#f8fafc);border-bottom-color:#e2e8ef}
-body.light .hdr-lang{background:rgba(0,0,0,.04)}
 body.light .app-screen{background:radial-gradient(ellipse 80% 60% at 20% 0%,#e2eaf5 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#e8f0e8 0%,transparent 60%),linear-gradient(180deg,#f5f8fc,#eef2f6 40%,#e8ecf2)}
 body.light .wf,body.light .welcome-reviews-preview,body.light .review-item{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#e2e8ef}
 body.light .welcome-btn.sec,body.light .lang-switch button{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de}
 body.light .lang-switch button.on{background:linear-gradient(180deg,#d4f0e0,#c8e8d4);color:var(--green);border-color:var(--green)}
 body.light .login-input,body.light .rm-input,body.light .rm-textarea{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de;color:#1a2332}
-body.light .nm-box,body.light .hm-box,body.light .am-box,body.light .reviews-modal-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:#d0d6de}
-body.light .nm-head,body.light .hm-head,body.light .am-head,body.light .rm-head{background:linear-gradient(180deg,#e8f3fb,#d9ebf7);border-bottom-color:#b0d5ec}
+body.light .nm-box,body.light .hm-box,body.light .am-box,body.light .reviews-modal-box,body.light .dp-box,body.light .pm-box,body.light .wm-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:#d0d6de}
+body.light .nm-head,body.light .hm-head,body.light .am-head,body.light .rm-head,body.light .dp-head,body.light .pm-head,body.light .wm-head{background:linear-gradient(180deg,#e8f3fb,#d9ebf7);border-bottom-color:#b0d5ec}
 body.light .app-nav{background:rgba(255,255,255,.98);box-shadow:0 -6px 32px rgba(0,0,0,.1)}
 body.light .acct-selector{background:linear-gradient(180deg,#ffffff,#f8fafc);border-bottom-color:#e2e8ef}
 body.light .cap-item input,body.light .cap-item select{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de}
@@ -351,12 +477,15 @@ body.light .bar{background:#d9dfe8}
 body.light .row{background:linear-gradient(180deg,#ffffff,#f8fafc);border-bottom-color:#e2e8ef}
 body.light .row.holiday{background:linear-gradient(180deg,#f8fafc,#f0f3f8)}
 body.light .date{color:var(--t1)}
-body.light .tr-mini button,body.light .btn,body.light .tools button{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de;color:var(--t3)}
+body.light .tr-mini button,body.light .btn{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de;color:var(--t3)}
 body.light .summary,body.light .cell,body.light .wr,body.light .chart-box,body.light .filter-box{background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:#e2e8ef}
 body.light .acc-card{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#e2e8ef}
 body.light .acc-card.active{background:linear-gradient(180deg,#e8f8ee,#d4f0e0)}
+body.light .acc-card .ai{background:linear-gradient(135deg,rgba(93,173,226,.15),rgba(93,173,226,.03));border-color:rgba(93,173,226,.25)}
 body.light .set-row{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#e2e8ef}
 body.light .set-row input{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#d0d6de}
+body.light .set-row .sico{background:linear-gradient(135deg,rgba(93,173,226,.15),rgba(93,173,226,.03));border-color:rgba(93,173,226,.25)}
+body.light .set-row.clickable:hover{background:linear-gradient(180deg,#e3f1fb,#d4eaf7);border-color:var(--blue)}
 body.light .capacity-box{background:linear-gradient(180deg,#e8f3fb,#d9ebf7);border-color:#b0d5ec}
 body.light .capacity-row{border-bottom-color:rgba(0,0,0,.06)}
 body.light .capacity-bar{background:rgba(0,0,0,.1)}
@@ -370,6 +499,25 @@ body.light .am-body .type-opt.sel{background:linear-gradient(180deg,#e8f8ee,#d4f
 body.light .plan-info{background:linear-gradient(180deg,#f8fafc,#ffffff);border-color:#e2e8ef}
 body.light .warn-banner{background:linear-gradient(135deg,#fef3d7,#fde5b8);border-color:#d4a04a}
 body.light .warn-banner.danger{background:linear-gradient(135deg,#fcdcdc,#f8b8b8);border-color:#d44a4a}
+body.light .empty-card{background:linear-gradient(135deg,#f0f4f9 0%,#ffffff 50%,#f8fafc 100%);border-color:#d0d6de}
+body.light .empty-card:hover{border-color:var(--green)}
+body.light .empty-card .tg-item,body.light .tg-item{background:rgba(0,0,0,.03);border-color:#e2e8ef}
+body.light .dp-day{background:rgba(0,0,0,.02);color:var(--t2)}
+body.light .dp-day:hover:not(:disabled){background:rgba(93,173,226,.15)}
+body.light .week-box{background:linear-gradient(180deg,#ffffff,#f5f7fa);border-color:#e2e8ef}
+body.light .week-box.good{background:linear-gradient(180deg,#e8f8ee,#d4f0e0);border-color:rgba(46,204,113,.5)}
+body.light .week-box.bad{background:linear-gradient(180deg,#fde3e3,#f8d4d4);border-color:rgba(255,92,92,.5)}
+body.light .wm-sum-item{background:rgba(0,0,0,.02);border-color:#e2e8ef}
+body.light .wd-day-row{background:rgba(0,0,0,.02);border-color:#e2e8ef}
+body.light .about-hero{background:linear-gradient(135deg,#e8f3fb,#d9ebf7);border-color:#b0d5ec}
+body.light .about-section{background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:#e2e8ef}
+body.light .about-feat .af{background:rgba(0,0,0,.02);border-color:#e2e8ef}
+body.light .about-contact a,body.light .about-contact .ac-item{background:rgba(0,0,0,.02);border-color:#e2e8ef}
+body.light .about-contact a:hover,body.light .about-contact .ac-item:hover{background:rgba(93,173,226,.08)}
+body.light .sub-box{background:linear-gradient(135deg,#e3f1fb,#d4eaf7);border-color:var(--blue)}
+body.light .privacy-content .pm-note{background:rgba(46,204,113,.08)}
+body.light .chart-empty .ce-icon{opacity:.4}
+body.light .dp-preview{background:rgba(46,204,113,.08)}
 </style>
 </head>
 <body>
@@ -391,7 +539,6 @@ body.light .warn-banner.danger{background:linear-gradient(135deg,#fcdcdc,#f8b8b8
 <div id="main-app" hidden>
   <header>
     <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِیم<span id="hdrSub"></span>
-      <button class="hdr-lang" id="hdrLang"></button>
     </div>
   </header>
   <section id="view-home" class="tab-content"></section>
@@ -399,12 +546,14 @@ body.light .warn-banner.danger{background:linear-gradient(135deg,#fcdcdc,#f8b8b8
   <section id="view-results" class="tab-content" hidden></section>
   <section id="view-accounts" class="tab-content" hidden></section>
   <section id="view-settings" class="tab-content" hidden></section>
+  <section id="view-about" class="tab-content" hidden></section>
   <nav class="app-nav" id="appNav">
     <button data-view="home"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3z"/></svg><span></span></button>
     <button data-view="record"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg><span></span></button>
     <button data-view="results"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l6-6 4 4 8-8-1.4-1.4L12 13.2l-4-4L2.6 15.6z"/></svg><span></span></button>
-    <button data-view="accounts"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zM4 8h16v2H4z"/></svg><span></span></button>
+    <button data-view="accounts"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span></span></button>
     <button data-view="settings"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 118.5 12 3.5 3.5 0 0112 15.5zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63a.5.5 0 00.12-.64l-2-3.46a.5.5 0 00-.61-.22l-2.49 1a7.31 7.31 0 00-1.69-1l-.38-2.65A.49.49 0 0014 2h-4a.49.49 0 00-.49.42L9.13 5.07a7.31 7.31 0 00-1.69 1l-2.49-1a.5.5 0 00-.61.22l-2 3.46a.5.5 0 00.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66a.5.5 0 00-.12.64l2 3.46a.5.5 0 00.61.22l2.49-1.01a7.29 7.29 0 001.69 1l.38 2.65A.49.49 0 0010 22h4a.49.49 0 00.49-.42l.38-2.65a7.29 7.29 0 001.69-1l2.49 1.01a.5.5 0 00.61-.22l2-3.46a.5.5 0 00-.12-.64z"/></svg><span></span></button>
+    <button data-view="about"><svg class="ni" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span></span></button>
   </nav>
   <div class="kbd-hint" id="kbdHint"></div>
 </div>
@@ -413,6 +562,9 @@ body.light .warn-banner.danger{background:linear-gradient(135deg,#fcdcdc,#f8b8b8
 <div id="helpModal" class="help-modal" hidden></div>
 <div id="accModal" class="acc-modal" hidden></div>
 <div id="reviewsModal" class="reviews-modal" hidden></div>
+<div id="dpModal" class="dp-modal" hidden></div>
+<div id="privacyModal" class="privacy-modal" hidden></div>
+<div id="weekModal" class="week-modal" hidden></div>
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
@@ -420,8 +572,8 @@ body.light .warn-banner.danger{background:linear-gradient(135deg,#fcdcdc,#f8b8b8
 let LANG=localStorage.getItem('bt-lang')||'fa';
 const I18N={
 fa:{
-appTitle:'بک‌تست حاج حمید زیدآبادی',appSub:'یکی از خوب‌های ترید',headerSub:'بک‌تست معاملاتی حاج حمید زیدآبادی (z)',
-nav_home:'خانه',nav_record:'ثبت',nav_results:'نتایج',nav_accounts:'حساب‌ها',nav_settings:'تنظیمات',
+appTitle:'بک‌تست حاج حمید زیدآبادی',appSub:'یکی از خوب‌های ترید',headerSub:'Product by hamidhz',
+nav_home:'خانه',nav_record:'ثبت',nav_results:'نتایج',nav_accounts:'حساب‌ها',nav_settings:'تنظیمات',nav_about:'درباره',
 welcome_desc:'ابزار کامل برای بک‌تست، فوروارد تست و ثبت معاملات واقعی. استراتژی‌ات رو آزمایش کن، آمار دقیق ببین و معاملاتت رو حرفه‌ای پیگیری کن.',
 wf1_t:'بک‌تست دقیق',wf1_d:'آمار کامل از استراتژی',wf2_t:'چند حساب',wf2_d:'بک‌تست، دمو، ریل، فوروارد',wf3_t:'نمودار زنده',wf3_d:'Equity Curve و دراودان',wf4_t:'ظرفیت اکانت',wf4_d:'مدیریت ریسک هوشمند',
 welcome_enter:'🔐 ورود / ثبت‌نام',welcome_reviews:'💬 دیدن نظرات کاربران',welcome_skip:'ادامه به عنوان مهمان',
@@ -435,12 +587,17 @@ toast_csvDone:'CSV دانلود شد',toast_backupDone:'پشتیبان دانل�
 toast_helpOn:'راهنما فعال شد',toast_helpOff:'راهنما غیرفعال شد',toast_ddOn:'هشدار دراودان فعال شد',toast_ddOff:'هشدار دراودان غیرفعال شد',toast_capOn:'ماشین‌حساب ظرفیت فعال شد',toast_capOff:'ماشین‌حساب ظرفیت غیرفعال شد',
 toast_reviewSaved:'نظرت ثبت شد ❤️',toast_symbol:'نماد {s}',toast_wentTo:'رفتی به {d}',toast_dateNotFound:'تاریخ پیدا نشد یا فیلتر شده',toast_firstTrend:'اول روند رو مشخص کن',toast_tpSaved:'TP ثبت شد',toast_slSaved:'Stop ثبت شد',toast_ntSaved:'بی‌معامله ثبت شد',
 toast_error:'خطا: {m}',toast_storeError:'خطا در ذخیره',toast_maxPhotos:'حداکثر ۶ عکس',toast_photoError:'خطا در عکس',toast_noteDeleted:'پاک شد',toast_nameRequired:'نام حساب رو وارد کن',toast_minBacktest:'حداقل یک بک‌تست باید بمونه',
-toast_logoutConfirm:'از حساب خارج بشی؟ داده‌هات حفظ می‌شه',toast_resetAll1:'همه چیز پاک بشه؟ (همه حساب‌ها و داده‌ها)',toast_resetAll2:'مطمئنی؟ برگشت‌پذیر نیست!',jumpPrompt:'تاریخ (YYYY-MM-DD):',
+toast_logoutConfirm:'از حساب خارج بشی؟ داده‌هات حفظ می‌شه',toast_resetAll1:'همه چیز پاک بشه؟ (همه حساب‌ها و داده‌ها)',toast_resetAll2:'مطمئنی؟ برگشت‌پذیر نیست!',toast_resetDone:'همه حساب‌ها پاک شد',jumpPrompt:'تاریخ (YYYY-MM-DD):',
 home_balance:'موجودی فعلی',home_start:'شروع',home_lot:'لات',home_symbol:'نماد',home_capacity:'🎯 ظرفیت اکانت',home_trades:'معاملات',home_curLoss:'ضرر فعلی',home_remStops:'استاپ باقیمانده',home_remTrades:'معاملات باقیمانده',home_leftN:'{n} تا',
 home_warnTitle:'دراودان از حد مجاز عبور کرد',home_warnDesc:'حداکثر: {max}% · حد مجاز: {lim}%',home_recordBtn:'📊 ثبت معامله',home_resultsBtn:'📈 مشاهده نتایج',
+home_empty_title:'هنوز حسابی نساختی',home_empty_desc:'اولین حسابت رو بساز و بک‌تست رو شروع کن',home_empty_btn:'افزودن حساب جدید',home_empty_hint:'میتونی چند حساب مختلف داشته باشی',
+home_type_guide_title:'چه نوع حسابی می‌تونی بسازی؟',home_type_guide_sub:'هر نوع کاربرد خاص خودش رو داره',
+home_tg_backtest:'بک‌تست تاریخچه',home_tg_backtest_d:'تست استراتژی روی گذشته',home_tg_demo:'دمو',home_tg_demo_d:'تمرین بدون ریسک',home_tg_forward:'فوروارد',home_tg_forward_d:'تست آینده‌نگر',home_tg_real:'حساب ریل',home_tg_real_d:'معاملات واقعی',
+home_chart_empty_title:'نمودار معاملاتی',home_chart_empty_desc:'بعد از ثبت اولین معامله، نمودار Equity Curve اینجا نمایش داده می‌شه',
+home_chart_empty_desc2:'حساب‌های ساخته‌نشده — هنوز معامله‌ای ثبت نشده',home_capacity_empty:'بعد از ثبت معاملات، ظرفیت اکانت اینجا نشون داده می‌شه',
 rec_planLot:'نماد <b>{sym}</b> · لات <b>{lot}</b> · TP <b class="g">{tp}</b> پیپ · SL <b class="r">{sl}</b> پیپ → <b class="g">+{tpAmt}</b> / <b class="r">−{slAmt}</b>',
 rec_planPct:'نماد <b>{sym}</b> · {risk}% ریسک · TP {tp} پیپ · SL {sl} پیپ',
-rec_searchPh:'جستجو در تاریخ، یادداشت...',chip_all:'همه',chip_tp:'فقط TP',chip_sl:'فقط SL',chip_nt:'بی‌معامله',chip_empty:'تست‌نشده',rec_jump:'📅 پرش',rec_csv:'📥 CSV',rec_backup:'💾 پشتیبان',rec_restore:'📂 بازیابی',rec_reset:'🗑 پاک',rec_days:'{t} از {d} روز',rec_resetConfirm:'همه داده‌های "{name}" پاک بشه؟',
+rec_searchPh:'جستجو در تاریخ، یادداشت...',chip_all:'همه',chip_tp:'فقط TP',chip_sl:'فقط SL',chip_nt:'بی‌معامله',chip_empty:'تست‌نشده',rec_jump:'📅 پرش',rec_days:'{t} از {d} روز',rec_resetConfirm:'همه داده‌های "{name}" پاک بشه؟',
 row_sl:'Stop',row_tp:'TP',row_nt:'بی‌معامله',
 res_filterTitle:'🔍 فیلتر بازه تاریخ',res_from:'از تاریخ',res_to:'تا تاریخ',res_apply:'اعمال',res_clear:'پاک',res_allDays:'همه روزها',res_fromTo:'از {f} تا {t}',res_startRange:'ابتدای بازه',res_endRange:'انتهای بازه',
 res_initial:'اولیه',res_current:'فعلی',res_pl:'سود/ضرر',res_net:'خالص',res_chart:'📈 نمودار',res_stats:'📊 آمار',res_dd:'📉 دراودان',res_curDD:'📉 فعلی',res_winStreak:'🔥 برد پشت هم',res_lossStreak:'❄️ باخت پشت هم',res_bestMonth:'🏆 بهترین ماه',res_worstMonth:'💔 بدترین ماه',res_metrics:'🎯 متریک‌ها',res_pf:'Profit Factor',res_exp:'Expectancy',res_avgWin:'میانگین برد',res_avgLoss:'میانگین باخت',res_trendBreak:'تفکیک روند',res_bull:'📈 صعودی',res_bear:'📉 نزولی',res_summary:'📊 خلاصه',res_tested:'تست‌شده',res_noTrade:'بی‌معامله',res_tp:'TP',res_sl:'SL',res_winRate:'نرخ برد',res_trendCompare:'📈 مقایسه روند',
@@ -448,22 +605,44 @@ th_trend:'روند',th_tp:'TP',th_sl:'SL',th_nt:'NT',th_total:'کل',th_rate:'ن
 res_weekdays:'📅 روزهای هفته',res_discipline:'🎯 انضباط',disc_yes:'✓ طبق پلن',disc_no:'✗ خلاف پلن',disc_unset:'⏺ ثبت‌نشده',
 res_noTradesYet:'هنوز معامله نیست',v_better:'سودده‌تر',v_moreTp:'TP بیشتر',v_equal:'مساوی',res_noData:'داده نیست',res_clickDisc:'کنار هر روز ⏺ بزن',res_discNotSet:'وضعیت ثبت نشده',dv_planRate:'نرخ طبق پلن',dv_offRate:'نرخ خلاف پلن',dv_result:'نتیجه',dv_good:'✅ طبق پلن (+{n}%)',dv_bad:'⚠ خلاف پلن (+{n}%)',dv_noDiff:'تفاوت ندارد',
 res_symbolSub:'{label} · پیپ {ps}',res_lot:'حجم',res_pip:'پیپ',res_eachTp:'هر TP: <b>+{tp}</b> · هر SL: <b>−{sl}</b>',res_compound:'سود مرکب',res_riskMode:'% ریسک',res_pfLbl:'سود÷ضرر',res_pfGreat:'✓ عالی',res_pfOk:'قابل قبول',res_pfWeak:'⚠ ضعیف',
+res_weekly:'📅 معاملات هفته‌به‌هفته',res_weeklySub:'روی هر باکس بزن تا جزئیات اون هفته رو ببینی',res_weeklyEmpty:'هیچ هفته‌ای با معامله ثبت‌نشده',res_week:'هفته',res_weekRange:'{f} تا {t}',res_weekGood:'سودده',res_weekBad:'ضررده',res_weekNeutral:'خنثی',
+res_weekDetail:'جزئیات هفته',res_weekPL:'سود/ضرر',res_weekTrades:'معاملات',res_weekWins:'برد',res_weekLosses:'باخت',res_weekNT:'NT',res_weekWR:'نرخ برد',res_weekAvg:'میانگین',res_weekDays:'روزهای هفته',
+res_weekNoTrades:'این هفته معامله‌ای نبوده',
 acc_title:'💼 حساب‌ها',acc_sub:'بک‌تست، دمو، فوروارد و ریل',acc_add:'+ حساب جدید',acc_active:'فعال',acc_meta:'{t} روز · {tp} TP / {sl} SL · سود {net}',acc_emptyTitle:'حسابی نداری',acc_emptyDesc:'با دکمه «حساب جدید» اولین حسابت رو بساز',
 type_backtest:'بک‌تست',type_demo:'دمو',type_forward:'فوروارد',type_real:'ریل',
-set_userAccount:'حساب کاربری',set_guest:'مهمان',set_guestState:'حالت مهمان',set_accountState:'حساب کاربری',set_logout:'🚪 خروج',
+set_userAccount:'حساب کاربری',set_guest:'مهمان',set_guestState:'حالت مهمان',set_accountState:'حساب کاربری',set_logout:'خروج',
 set_appearance:'ظاهر',set_language:'زبان / Language',set_languageDesc:'تغییر زبان برنامه',set_theme:'تم روشن/تاریک',set_themeDesc:'تغییر بین حالت روشن و تاریک',
 set_helpWarn:'راهنما و هشدار',set_helpIcons:'آیکون‌های راهنما (?)',set_helpIconsDesc:'نمایش آیکون توضیح کنار عنوان‌ها',set_ddWarn:'هشدار دراودان',set_ddWarnDesc:'هشدار وقتی دراودان از حد مجاز عبور کرد',set_ddThreshold:'حد دراودان مجاز (%)',set_ddThresholdDesc:'پیش‌فرض: 5%',set_capacity:'ماشین‌حساب ظرفیت',set_capacityDesc:'نمایش ظرفیت باقیمانده اکانت در خانه',
-set_about:'درباره',set_reviews:'نظرات کاربران',set_reviewsDesc:'دیدن و ثبت نظر',set_reviewsBtn:'💬 بازکردن',set_version:'نسخه برنامه',set_versionDesc:'نسخه 4.0 · ساخته شده با ❤️',
+set_about:'درباره و اطلاعات',set_reviews:'نظرات کاربران',set_reviewsDesc:'دیدن و ثبت نظر',set_reviewsBtn:'💬 بازکردن',set_privacy:'حریم خصوصی',set_privacyDesc:'سیاست حفظ حریم خصوصی و شرایط استفاده',set_privacyBtn:'📋 مشاهده',set_version:'نسخه برنامه',set_versionDesc:'نسخه 4.0 · ساخته شده با ❤️',
 set_data:'داده‌ها',set_fullBackup:'پشتیبان کامل',set_fullBackupDesc:'خروجی همه حساب‌ها به صورت JSON',set_restore:'بازیابی پشتیبان',set_restoreDesc:'بارگذاری فایل JSON کامل',set_resetAll:'پاک کردن همه چیز',set_resetAllDesc:'حذف کامل همه حساب‌ها و داده‌ها',
-am_new:'حساب جدید',am_edit:'ویرایش حساب',am_name:'نام حساب',am_namePh:'مثلاً حساب ریل',am_icon:'آیکون (ایموجی)',am_type:'نوع حساب',am_start:'تاریخ شروع',am_end:'تاریخ پایان',am_symbol:'نماد',am_initial:'سرمایه اولیه ($)',am_mode:'حالت حجم',am_lot:'لات',am_risk:'درصد ریسک (%)',am_tp:'TP (پیپ)',am_sl:'SL (پیپ)',am_pv:'ارزش پیپ ($)',am_compound:'مرکب (فقط در حالت %)',am_ddWarn:'هشدار دراودان',am_ddThresh:'حد دراودان مجاز (%)',am_maxLoss:'حداکثر ضرر مجاز (%)',am_maxTrades:'حداکثر تعداد معاملات',
-am_save:'💾 ذخیره',am_cancel:'انصراف',am_deleteConfirm:'این حساب حذف بشه؟ (داده‌هاش هم پاک می‌شه)',am_yes:'بله',am_no:'خیر',am_on:'فعال',am_off:'غیرفعال',am_modeLot:'لات ثابت',am_modePct:'درصد ریسک',
+set_sub:'اشتراک ویژه',set_subDesc:'نسخه‌ی رایگان فعال است',set_subBtn:'به‌زودی...',
+am_new:'حساب جدید',am_edit:'ویرایش حساب',am_name:'نام حساب',am_namePh:'مثلاً حساب ریل',am_icon:'آیکون (ایموجی)',am_type:'نوع حساب',am_type_backtest_d:'تاریخچه',am_type_demo_d:'تمرین',am_type_forward_d:'آینده',am_type_real_d:'واقعی',am_start:'تاریخ شروع',am_end:'تاریخ پایان',am_symbol:'نماد',am_initial:'سرمایه اولیه ($)',am_mode:'حالت حجم',am_lot:'لات',am_risk:'درصد ریسک (%)',am_tp:'TP (پیپ)',am_sl:'SL (پیپ)',am_pv:'ارزش پیپ ($)',am_compound:'مرکب (فقط در حالت %)',am_commission:'کمیسیون هر معامله ($)',am_spread:'اسپرد (پیپ)',am_ddWarn:'هشدار دراودان',am_ddThresh:'حد دراودان مجاز (%)',am_maxLoss:'حداکثر ضرر مجاز (%)',am_maxTrades:'حداکثر تعداد معاملات',
+am_save:'💾 ذخیره',am_cancel:'انصراف',am_deleteConfirm:'این حساب حذف بشه؟ (داده‌هاش هم پاک می‌شه)',am_yes:'بله',am_no:'خیر',am_on:'فعال',am_off:'غیرفعال',am_modeLot:'لات ثابت',am_modePct:'درصد ریسک',am_pickDate:'انتخاب تاریخ',
 nm_title:'یادداشت',nm_ph:'یادداشت...',nm_upload:'📷 عکس',nm_save:'💾 ذخیره',nm_del:'🗑 حذف',nm_confirmDel:'حذف شود؟',
 rm_title:'💬 نظرات کاربران',rm_empty:'هنوز نظری نیست — اولین نفر باش!',rm_addTitle:'نظر خودت رو بنویس',rm_namePh:'اسمت',rm_textPh:'نظرت...',rm_submit:'📤 ثبت نظر',rm_nameReq:'اسمت رو بنویس',rm_textReq:'نظرت رو بنویس',
+rec_rr:'R:R',rec_rr_warn:'نسبت TP/SL کمتر از ۱ هست — ریسک بیشتر از ریوارد',
+dp_title:'انتخاب تاریخ',dp_today:'امروز',dp_cancel:'انصراف',dp_confirm:'تأیید',dp_pick:'یه تاریخ انتخاب کن',dp_selected:'انتخاب‌شده',
+about_title:'درباره برنامه',about_desc:'یه ابزار کامل برای تریدرها — بک‌تست کن، تمرین کن، معامله‌هات رو ثبت کن. با آمار دقیق و نمودار زنده.',
+about_features:'امکانات برنامه',about_feat1_t:'بک‌تست دقیق',about_feat1_d:'با بازه تاریخ و فیلتر کامل',about_feat2_t:'چند نوع حساب',about_feat2_d:'بک‌تست، دمو، فوروارد، ریل',about_feat3_t:'آمار پیشرفته',about_feat3_d:'Profit Factor، Expectancy، Drawdown',about_feat4_t:'نمودار Equity Curve',about_feat4_d:'نمودار زنده از روند سرمایه',about_feat5_t:'مدیریت ریسک',about_feat5_d:'ظرفیت اکانت، هشدار دراودان',about_feat6_t:'ژورنال معاملات',about_feat6_d:'یادداشت، عکس، انضباط، روند',about_feat7_t:'جدول هفتگی',about_feat7_d:'نگاه هفته‌به‌هفته به عملکرد',about_feat8_t:'خروجی و پشتیبان',about_feat8_d:'CSV و JSON، بازیابی کامل',
+about_creator:'سازنده',about_creator_name:'حاج حمید زیدآبادی',about_creator_role:'تریدر و توسعه‌دهنده',about_contact:'ارتباط با من',about_email:'ایمیل',about_email_val:'hmidhz1996@gmail.com',about_telegram:'تلگرام',about_instagram:'اینستاگرام',about_contact_desc:'هر سؤال، پیشنهاد یا انتقادی داری، بهم ایمیل بزن',
+about_license:'مجوز',about_license_desc:'این برنامه رایگان است و برای استفاده شخصی و آموزشی عرضه شده. استفاده تجاری بدون اجازه ممنوع.',about_footer:'ساخته شده با ❤️ در ایران',about_ver:'نسخه 4.0',
+privacy_title:'حریم خصوصی',privacy_sub:'آخرین بروزرسانی: ۱۴۰۳',
+privacy_h1:'اطلاعات عمومی',privacy_p1:'این برنامه یک ابزار مدیریت ژورنال و بک‌تست معاملات است. ما به حریم خصوصی شما احترام می‌گذاریم و هیچ‌گونه اطلاعات شخصی از شما جمع‌آوری نمی‌کنیم.',
+privacy_h2:'داده‌های شما کجا ذخیره می‌شه؟',privacy_p2:'تمام اطلاعات حساب، معاملات، یادداشت‌ها و تنظیمات شما به صورت کاملاً آفلاین روی همان دستگاه و مرورگری که استفاده می‌کنید (localStorage) ذخیره می‌شه. هیچ‌گونه سرور مرکزی، پایگاه داده ابری یا ارسال آنلاینی وجود نداره.',
+privacy_h3:'چه اطلاعاتی جمع‌آوری نمی‌کنیم؟',privacy_p3:'ما این اطلاعات را جمع‌آوری، ذخیره یا ارسال نمی‌کنیم:',privacy_li1:'نام و اطلاعات شخصی شما',privacy_li2:'آدرس ایمیل یا شماره تلفن',privacy_li3:'موقعیت جغرافیایی',privacy_li4:'اطلاعات دستگاه یا شناسه‌های یکتا',privacy_li5:'داده‌های معاملاتی شما',privacy_li6:'الگوهای رفتاری یا تحلیلی',
+privacy_h4:'داده‌های تحلیلی',privacy_p4:'این برنامه از هیچ ابزار تحلیلی مثل Google Analytics، Firebase Analytics، Crashlytics یا هر سرویس مشابه استفاده نمی‌کنه.',
+privacy_h5:'اشتراک‌گذاری با اشخاص ثالث',privacy_p5:'هیچ‌کدام از اطلاعات شما با هیچ شخص ثالثی به اشتراک گذاشته نمی‌شه. برنامه به هیچ وب‌سرویس خارجی متصل نیست.',
+privacy_h6:'نظرات کاربران',privacy_p6:'بخش نظرات داخل برنامه به صورت آفلاین و روی دستگاه خودتان ذخیره می‌شه. این نظرات قابل مشاهده برای سایر کاربران نیست و فقط برای خود شماست.',
+privacy_h7:'حذف داده‌ها',privacy_p7:'شما هر لحظه می‌تونید از بخش «تنظیمات → داده‌ها → پاک کردن همه چیز» تمام اطلاعات ذخیره‌شده رو حذف کنید. با حذف برنامه از روی دستگاه، تمام داده‌های شما هم پاک می‌شه.',
+privacy_h8:'کودکان',privacy_p8:'این برنامه برای استفاده افراد بالای ۱۸ سال طراحی شده. ما اطلاعاتی از کودکان زیر ۱۸ سال جمع‌آوری نمی‌کنیم.',
+privacy_h9:'تغییرات در سیاست حریم خصوصی',privacy_p9:'ما ممکنه این سیاست رو در آینده به‌روزرسانی کنیم. تغییرات از طریق همین صفحه به اطلاع شما می‌رسه.',
+privacy_h10:'تماس با ما',privacy_p10:'اگه سوالی درباره حریم خصوصی دارید، به ایمیل زیر پیام بدید:',
+privacy_note:'🔒 خلاصه: این برنامه کاملاً آفلاین کار می‌کنه، هیچ داده‌ای رو به اینترنت ارسال نمی‌کنه و تمام اطلاعات شما فقط روی دستگاه خودتان ذخیره می‌شه.',
 kbd_html:'<kbd>T</kbd> TP · <kbd>S</kbd> SL · <kbd>N</kbd> بی‌معامله<br><kbd>↑</kbd>/<kbd>↓</kbd> حرکت · <kbd>Esc</kbd> لغو'
 },
 en:{
-appTitle:'Hamid Zaydabadi Backtest',appSub:'One of the trading pros',headerSub:'Hamid Zaydabadi Trading Backtest (z)',
-nav_home:'Home',nav_record:'Record',nav_results:'Results',nav_accounts:'Accounts',nav_settings:'Settings',
+appTitle:'Hamid Zaydabadi Backtest',appSub:'One of the trading pros',headerSub:'Product by hamidhz',
+nav_home:'Home',nav_record:'Record',nav_results:'Results',nav_accounts:'Accounts',nav_settings:'Settings',nav_about:'About',
 welcome_desc:'A complete tool for backtesting, forward testing and journaling real trades. Test your strategy, see accurate stats and track your trades professionally.',
 wf1_t:'Precise Backtest',wf1_d:'Full strategy statistics',wf2_t:'Multi Account',wf2_d:'Backtest, Demo, Real, Forward',wf3_t:'Live Chart',wf3_d:'Equity curve & drawdown',wf4_t:'Account Capacity',wf4_d:'Smart risk management',
 welcome_enter:'🔐 Login / Sign up',welcome_reviews:'💬 View user reviews',welcome_skip:'Continue as guest',
@@ -477,12 +656,17 @@ toast_csvDone:'CSV downloaded',toast_backupDone:'Backup downloaded',toast_fullBa
 toast_helpOn:'Help icons enabled',toast_helpOff:'Help icons disabled',toast_ddOn:'Drawdown warning on',toast_ddOff:'Drawdown warning off',toast_capOn:'Capacity calculator on',toast_capOff:'Capacity calculator off',
 toast_reviewSaved:'Review submitted ❤️',toast_symbol:'Symbol {s}',toast_wentTo:'Jumped to {d}',toast_dateNotFound:'Date not found or filtered',toast_firstTrend:'Set trend first',toast_tpSaved:'TP saved',toast_slSaved:'Stop saved',toast_ntSaved:'No-trade saved',
 toast_error:'Error: {m}',toast_storeError:'Save error',toast_maxPhotos:'Max 6 photos',toast_photoError:'Photo error',toast_noteDeleted:'Deleted',toast_nameRequired:'Enter account name',toast_minBacktest:'At least one backtest must remain',
-toast_logoutConfirm:'Log out? Your data stays',toast_resetAll1:'Delete everything? (all accounts & data)',toast_resetAll2:'Are you sure? Not reversible!',jumpPrompt:'Date (YYYY-MM-DD):',
+toast_logoutConfirm:'Log out? Your data stays',toast_resetAll1:'Delete everything? (all accounts & data)',toast_resetAll2:'Are you sure? Not reversible!',toast_resetDone:'All accounts deleted',jumpPrompt:'Date (YYYY-MM-DD):',
 home_balance:'Current balance',home_start:'Start',home_lot:'Lot',home_symbol:'Symbol',home_capacity:'🎯 Account Capacity',home_trades:'Trades',home_curLoss:'Current loss',home_remStops:'Remaining stops',home_remTrades:'Remaining trades',home_leftN:'{n} left',
 home_warnTitle:'Drawdown exceeded limit',home_warnDesc:'Max: {max}% · Limit: {lim}%',home_recordBtn:'📊 Record trade',home_resultsBtn:'📈 View results',
+home_empty_title:'No accounts yet',home_empty_desc:'Create your first account and start backtesting',home_empty_btn:'Add new account',home_empty_hint:'You can have multiple accounts',
+home_type_guide_title:'What types of accounts can you create?',home_type_guide_sub:'Each type has its own purpose',
+home_tg_backtest:'Backtest',home_tg_backtest_d:'Test strategy on history',home_tg_demo:'Demo',home_tg_demo_d:'Practice risk-free',home_tg_forward:'Forward',home_tg_forward_d:'Forward testing',home_tg_real:'Real account',home_tg_real_d:'Real trades',
+home_chart_empty_title:'Trading Chart',home_chart_empty_desc:'After recording your first trade, the Equity Curve chart will appear here',
+home_chart_empty_desc2:'Account not created yet — no trades recorded',home_capacity_empty:'After recording trades, account capacity will show here',
 rec_planLot:'Symbol <b>{sym}</b> · Lot <b>{lot}</b> · TP <b class="g">{tp}</b> pip · SL <b class="r">{sl}</b> pip → <b class="g">+{tpAmt}</b> / <b class="r">−{slAmt}</b>',
 rec_planPct:'Symbol <b>{sym}</b> · {risk}% risk · TP {tp} pip · SL {sl} pip',
-rec_searchPh:'Search date, note...',chip_all:'All',chip_tp:'Only TP',chip_sl:'Only SL',chip_nt:'No-trade',chip_empty:'Untested',rec_jump:'📅 Jump',rec_csv:'📥 CSV',rec_backup:'💾 Backup',rec_restore:'📂 Restore',rec_reset:'🗑 Reset',rec_days:'{t} of {d} days',rec_resetConfirm:'Delete all data of "{name}"?',
+rec_searchPh:'Search date, note...',chip_all:'All',chip_tp:'Only TP',chip_sl:'Only SL',chip_nt:'No-trade',chip_empty:'Untested',rec_jump:'📅 Jump',rec_days:'{t} of {d} days',rec_resetConfirm:'Delete all data of "{name}"?',
 row_sl:'Stop',row_tp:'TP',row_nt:'No trade',
 res_filterTitle:'🔍 Date range filter',res_from:'From',res_to:'To',res_apply:'Apply',res_clear:'Clear',res_allDays:'All days',res_fromTo:'From {f} to {t}',res_startRange:'Start',res_endRange:'End',
 res_initial:'Initial',res_current:'Current',res_pl:'Profit/Loss',res_net:'Net',res_chart:'📈 Chart',res_stats:'📊 Statistics',res_dd:'📉 Drawdown',res_curDD:'📉 Current',res_winStreak:'🔥 Win streak',res_lossStreak:'❄️ Loss streak',res_bestMonth:'🏆 Best month',res_worstMonth:'💔 Worst month',res_metrics:'🎯 Metrics',res_pf:'Profit Factor',res_exp:'Expectancy',res_avgWin:'Avg win',res_avgLoss:'Avg loss',res_trendBreak:'Trend breakdown',res_bull:'📈 Bullish',res_bear:'📉 Bearish',res_summary:'📊 Summary',res_tested:'Tested',res_noTrade:'No-trade',res_tp:'TP',res_sl:'SL',res_winRate:'Win rate',res_trendCompare:'📈 Trend comparison',
@@ -490,47 +674,77 @@ th_trend:'Trend',th_tp:'TP',th_sl:'SL',th_nt:'NT',th_total:'Total',th_rate:'Rate
 res_weekdays:'📅 Weekdays',res_discipline:'🎯 Discipline',disc_yes:'✓ On plan',disc_no:'✗ Off plan',disc_unset:'⏺ Unset',
 res_noTradesYet:'No trades yet',v_better:'More profitable',v_moreTp:'More TP',v_equal:'Equal',res_noData:'No data',res_clickDisc:'Tap ⏺ next to each day',res_discNotSet:'Discipline not set',dv_planRate:'On-plan rate',dv_offRate:'Off-plan rate',dv_result:'Result',dv_good:'✅ On plan (+{n}%)',dv_bad:'⚠ Off plan (+{n}%)',dv_noDiff:'No difference',
 res_symbolSub:'{label} · pip {ps}',res_lot:'Size',res_pip:'Pip',res_eachTp:'Each TP: <b>+{tp}</b> · Each SL: <b>−{sl}</b>',res_compound:'Compounded',res_riskMode:'% Risk',res_pfLbl:'profit÷loss',res_pfGreat:'✓ Great',res_pfOk:'Acceptable',res_pfWeak:'⚠ Weak',
+res_weekly:'📅 Week by week',res_weeklySub:'Tap a week box to see its details',res_weeklyEmpty:'No weeks with trades',res_week:'Week',res_weekRange:'{f} to {t}',res_weekGood:'Profitable',res_weekBad:'Losing',res_weekNeutral:'Neutral',
+res_weekDetail:'Week details',res_weekPL:'P/L',res_weekTrades:'Trades',res_weekWins:'Wins',res_weekLosses:'Losses',res_weekNT:'NT',res_weekWR:'Win rate',res_weekAvg:'Average',res_weekDays:'Days of the week',
+res_weekNoTrades:'No trades this week',
 acc_title:'💼 Accounts',acc_sub:'Backtest, Demo, Forward & Real',acc_add:'+ New account',acc_active:'Active',acc_meta:'{t} days · {tp} TP / {sl} SL · P/L {net}',acc_emptyTitle:'No accounts',acc_emptyDesc:'Tap "New account" to create your first account',
 type_backtest:'Backtest',type_demo:'Demo',type_forward:'Forward',type_real:'Real',
-set_userAccount:'User account',set_guest:'Guest',set_guestState:'Guest mode',set_accountState:'User account',set_logout:'🚪 Logout',
+set_userAccount:'User account',set_guest:'Guest',set_guestState:'Guest mode',set_accountState:'User account',set_logout:'Logout',
 set_appearance:'Appearance',set_language:'Language / زبان',set_languageDesc:'Change app language',set_theme:'Light/Dark theme',set_themeDesc:'Switch between light and dark',
 set_helpWarn:'Help & warnings',set_helpIcons:'Help icons (?)',set_helpIconsDesc:'Show info icon next to titles',set_ddWarn:'Drawdown warning',set_ddWarnDesc:'Warn when drawdown exceeds limit',set_ddThreshold:'Drawdown limit (%)',set_ddThresholdDesc:'Default: 5%',set_capacity:'Capacity calculator',set_capacityDesc:'Show remaining capacity on home',
-set_about:'About',set_reviews:'User reviews',set_reviewsDesc:'View and submit reviews',set_reviewsBtn:'💬 Open',set_version:'App version',set_versionDesc:'Version 4.0 · Made with ❤️',
+set_about:'About & info',set_reviews:'User reviews',set_reviewsDesc:'View and submit reviews',set_reviewsBtn:'💬 Open',set_privacy:'Privacy Policy',set_privacyDesc:'Privacy policy and terms of use',set_privacyBtn:'📋 View',set_version:'App version',set_versionDesc:'Version 4.0 · Made with ❤️',
 set_data:'Data',set_fullBackup:'Full backup',set_fullBackupDesc:'Export all accounts as JSON',set_restore:'Restore backup',set_restoreDesc:'Load full JSON file',set_resetAll:'Reset everything',set_resetAllDesc:'Delete all accounts and data',
-am_new:'New account',am_edit:'Edit account',am_name:'Account name',am_namePh:'e.g. Real account',am_icon:'Icon (emoji)',am_type:'Account type',am_start:'Start date',am_end:'End date',am_symbol:'Symbol',am_initial:'Initial capital ($)',am_mode:'Size mode',am_lot:'Lot',am_risk:'Risk %',am_tp:'TP (pip)',am_sl:'SL (pip)',am_pv:'Pip value ($)',am_compound:'Compound (only in % mode)',am_ddWarn:'Drawdown warning',am_ddThresh:'Drawdown limit (%)',am_maxLoss:'Max loss allowed (%)',am_maxTrades:'Max trades',
-am_save:'💾 Save',am_cancel:'Cancel',am_deleteConfirm:'Delete this account? (data will be removed)',am_yes:'Yes',am_no:'No',am_on:'On',am_off:'Off',am_modeLot:'Fixed lot',am_modePct:'Risk %',
+set_sub:'Premium',set_subDesc:'Free version active',set_subBtn:'Soon...',
+am_new:'New account',am_edit:'Edit account',am_name:'Account name',am_namePh:'e.g. Real account',am_icon:'Icon (emoji)',am_type:'Account type',am_type_backtest_d:'History',am_type_demo_d:'Practice',am_type_forward_d:'Forward',am_type_real_d:'Real',am_start:'Start date',am_end:'End date',am_symbol:'Symbol',am_initial:'Initial capital ($)',am_mode:'Size mode',am_lot:'Lot',am_risk:'Risk %',am_tp:'TP (pip)',am_sl:'SL (pip)',am_pv:'Pip value ($)',am_compound:'Compound (only in % mode)',am_commission:'Commission per trade ($)',am_spread:'Spread (pips)',am_ddWarn:'Drawdown warning',am_ddThresh:'Drawdown limit (%)',am_maxLoss:'Max loss allowed (%)',am_maxTrades:'Max trades',
+am_save:'💾 Save',am_cancel:'Cancel',am_deleteConfirm:'Delete this account? (data will be removed)',am_yes:'Yes',am_no:'No',am_on:'On',am_off:'Off',am_modeLot:'Fixed lot',am_modePct:'Risk %',am_pickDate:'Pick date',
 nm_title:'Note',nm_ph:'Note...',nm_upload:'📷 Photo',nm_save:'💾 Save',nm_del:'🗑 Delete',nm_confirmDel:'Delete?',
 rm_title:'💬 User reviews',rm_empty:'No reviews yet — be the first!',rm_addTitle:'Write your review',rm_namePh:'Your name',rm_textPh:'Your review...',rm_submit:'📤 Submit',rm_nameReq:'Enter your name',rm_textReq:'Write your review',
+rec_rr:'R:R',rec_rr_warn:'TP/SL ratio is below 1 — risking more than reward',
+dp_title:'Pick a date',dp_today:'Today',dp_cancel:'Cancel',dp_confirm:'Confirm',dp_pick:'Select a date',dp_selected:'Selected',
+about_title:'About',about_desc:'A complete tool for traders — backtest, practice, record your trades. With accurate stats and live charts.',
+about_features:'App Features',about_feat1_t:'Precise Backtest',about_feat1_d:'With date range and full filters',about_feat2_t:'Multi account types',about_feat2_d:'Backtest, Demo, Forward, Real',about_feat3_t:'Advanced stats',about_feat3_d:'Profit Factor, Expectancy, Drawdown',about_feat4_t:'Equity Curve',about_feat4_d:'Live chart of equity trend',about_feat5_t:'Risk management',about_feat5_d:'Account capacity, drawdown warning',about_feat6_t:'Trade journal',about_feat6_d:'Notes, photos, discipline, trend',about_feat7_t:'Weekly grid',about_feat7_d:'Week-by-week performance view',about_feat8_t:'Export & backup',about_feat8_d:'CSV and JSON, full restore',
+about_creator:'Creator',about_creator_name:'Haj Hamid Zaydabadi',about_creator_role:'Trader & Developer',about_contact:'Contact me',about_email:'Email',about_email_val:'hmidhz1996@gmail.com',about_telegram:'Telegram',about_instagram:'Instagram',about_contact_desc:'Any question, suggestion or feedback? Email me',
+about_license:'License',about_license_desc:'This app is free for personal and educational use. Commercial use without permission is prohibited.',about_footer:'Made with ❤️ in Iran',about_ver:'Version 4.0',
+privacy_title:'Privacy Policy',privacy_sub:'Last updated: 1403',
+privacy_h1:'General',privacy_p1:'This app is a trade journal and backtesting tool. We respect your privacy and do not collect any personal information from you.',
+privacy_h2:'Where is your data stored?',privacy_p2:'All your account data, trades, notes and settings are stored completely offline on your device and browser (localStorage). There is no central server, cloud database or online transmission.',
+privacy_h3:'What we DO NOT collect',privacy_p3:'We do not collect, store or transmit:',privacy_li1:'Your name or personal info',privacy_li2:'Email or phone number',privacy_li3:'Geographic location',privacy_li4:'Device info or unique identifiers',privacy_li5:'Your trading data',privacy_li6:'Behavioral or analytics patterns',
+privacy_h4:'Analytics',privacy_p4:'This app does not use any analytics tools like Google Analytics, Firebase Analytics, Crashlytics or any similar service.',
+privacy_h5:'Third-party sharing',privacy_p5:'None of your information is shared with any third party. The app is not connected to any external web service.',
+privacy_h6:'User reviews',privacy_p6:'The reviews section inside the app is stored offline on your own device. These reviews are not visible to other users and are only for you.',
+privacy_h7:'Data deletion',privacy_p7:'You can delete all your data anytime via "Settings → Data → Reset everything". Deleting the app also deletes all your data.',
+privacy_h8:'Children',privacy_p8:'This app is designed for users 18+ years old. We do not collect information from children under 18.',
+privacy_h9:'Changes to Privacy Policy',privacy_p9:'We may update this policy in the future. Changes will be announced via this page.',
+privacy_h10:'Contact us',privacy_p10:'If you have any question about privacy, email us:',
+privacy_note:'🔒 Summary: This app works fully offline, sends no data to the internet, and all your info stays on your own device.',
 kbd_html:'<kbd>T</kbd> TP · <kbd>S</kbd> SL · <kbd>N</kbd> No-trade<br><kbd>↑</kbd>/<kbd>↓</kbd> Move · <kbd>Esc</kbd> Cancel'
 }};
 function t(k,v){let s=(I18N[LANG]&&I18N[LANG][k])!=null?I18N[LANG][k]:(I18N.fa[k]!=null?I18N.fa[k]:k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
-
 /* ═══ AUTH STORAGE ═══ */
 const K_AUTH='bt-auth-v1',K_USERS='bt-users-v1',K_REVIEWS='bt-reviews-v1';
 function getAuth(){try{return JSON.parse(localStorage.getItem(K_AUTH)||'null');}catch(e){return null;}}
 function setAuth(a){localStorage.setItem(K_AUTH,JSON.stringify(a));}
 function clearAuth(){localStorage.removeItem(K_AUTH);}
-function getUsers(){try{return JSON.parse(localStorage.getItem(K_USERS)||'{}');}catch(e){return {};}}
+function getUsers(){try{return JSON.parse(localStorage.getItem(K_USERS)||'{}');}catch(e){return{};}}
 function setUsers(u){localStorage.setItem(K_USERS,JSON.stringify(u));}
 function hashPw(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h|0;}return 'h'+Math.abs(h).toString(36);}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function getReviews(){try{let r=JSON.parse(localStorage.getItem(K_REVIEWS)||'null');if(!Array.isArray(r)||!r.length)throw 0;return r;}catch(e){const seed=[{name:'محمد ر.',stars:5,text:'بهترین ابزار بک‌تستی که تا حالا استفاده کردم. ساده و کاربردی.',date:'2025-01-15'},{name:'سارا ک.',stars:5,text:'دقیقاً همونی بود که دنبالش بودم. نمودار و آمار خیلی خوبی داره.',date:'2025-01-10'},{name:'علی م.',stars:4,text:'عالیه! مخصوصاً بخش ظرفیت اکانت که کمک می‌کنه ریسک رو کنترل کنم.',date:'2025-01-05'}];localStorage.setItem(K_REVIEWS,JSON.stringify(seed));return seed;}}
+function getReviews(){
+  try{
+    const r=JSON.parse(localStorage.getItem(K_REVIEWS)||'[]');
+    return Array.isArray(r)?r:[];
+  }catch(e){return[];}
+}
 function saveReviews(r){localStorage.setItem(K_REVIEWS,JSON.stringify(r));}
 
 /* ═══ CONSTANTS ═══ */
 const START=Date.UTC(2025,6,24),END=Date.UTC(2026,11,1);
 const K_STORE='bt-app-v3',K_BACKUP='bt-app-v2-backup';
 const OLD_KEYS=['bt-ny-done-v1','bt-ny-res-v1','bt-ny-trend-v1','bt-ny-cap-v1','bt-ny-note-v1','bt-ny-disc-v1','bt-ny-demo-v1','bt-filter-v1','bt-dfilter-v1'];
-const DEMO_START='2026-09-29';
 const DOW_FA=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
 const DOW_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DOW_SHORT_FA=['ی','د','س','چ','پ','ج','ش'];
+const DOW_SHORT_EN=['Su','Mo','Tu','We','Th','Fr','Sa'];
 const JM_FA=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const JM_EN=['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+const GM_FA=['ژانویه','فوریه','مارس','آپریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+const GM_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const KNOWN_HOLIDAYS=['2025-12-25','2026-01-01','2026-04-03','2026-04-06'];
 const SYMBOLS={'EURUSD':{pv:10,ps:'0.0001',label:'یورو / دلار',en:'Euro / US Dollar'},'GBPUSD':{pv:10,ps:'0.0001',label:'پوند / دلار',en:'Pound / US Dollar'},'AUDUSD':{pv:10,ps:'0.0001',label:'دلار استرالیا / دلار',en:'AUD / USD'},'NZDUSD':{pv:10,ps:'0.0001',label:'دلار نیوزیلند / دلار',en:'NZD / USD'},'USDJPY':{pv:6.7,ps:'0.01',label:'دلار / ین',en:'USD / JPY'},'EURJPY':{pv:6.7,ps:'0.01',label:'یورو / ین',en:'EUR / JPY'},'GBPJPY':{pv:6.7,ps:'0.01',label:'پوند / ین',en:'GBP / JPY'},'USDCAD':{pv:7.3,ps:'0.0001',label:'دلار / کانادا',en:'USD / CAD'},'USDCHF':{pv:11,ps:'0.0001',label:'دلار / فرانک',en:'USD / CHF'},'XAUUSD':{pv:10,ps:'0.1',label:'طلا / دلار',en:'Gold / USD'},'XAGUSD':{pv:50,ps:'0.01',label:'نقره / دلار',en:'Silver / USD'},'BTCUSD':{pv:1,ps:'1',label:'بیتکوین / دلار',en:'BTC / USD'}};
 const TYPE_INFO={backtest:{icon:'📊'},demo:{icon:'🎮'},forward:{icon:'🚀'},real:{icon:'💵'}};
 function symbolLabel(k){const s=SYMBOLS[k];if(!s)return k;return LANG==='fa'?s.label:s.en;}
 function dowName(i){return LANG==='fa'?DOW_FA[i]:DOW_EN[i];}
+function dowShort(i){return LANG==='fa'?DOW_SHORT_FA[i]:DOW_SHORT_EN[i];}
 
 /* ═══ CACHES ═══ */
 let _infoCache={},_daysCache={},_statsCache={};
@@ -539,8 +753,8 @@ function invalidateDays(id){delete _daysCache[id];}
 
 /* ═══ STORE ═══ */
 let store=null,_saveTimer=null;
-function defaultStore(){return{version:3,accounts:[],activeAccountId:null,settings:{showHelp:true,ddWarn:true,ddThresh:5,capacity:true},theme:'dark'};}
-function defaultPlan(){return{symbol:'EURUSD',initial:50,lot:0.05,tpPips:20,slPips:10,pipValue:10,mode:'lot',riskPct:1,compound:false};}
+function defaultStore(){return{version:3,accounts:[],activeAccountId:null,settings:{showHelp:true,ddWarn:true,ddThresh:5,capacity:true},theme:'dark',tutorialSeen:{}};}
+function defaultPlan(){return{symbol:'EURUSD',initial:50,lot:0.05,tpPips:20,slPips:10,pipValue:10,mode:'lot',riskPct:1,compound:false,commission:0,spread:0};}
 function defaultRules(){return{ddWarn:{enabled:true,threshold:5},capacity:{enabled:true,maxLossPct:10,maxTrades:20}};}
 function todayStr(){return new Date().toISOString().slice(0,10);}
 function daysAgo(n){const d=new Date();d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10);}
@@ -569,8 +783,13 @@ function migrateOldData(){
   store.accounts=[bt,dm];store.activeAccountId=bt.id;flushSave();return true;
 }
 function loadStore(){
-  try{const raw=localStorage.getItem(K_STORE);if(raw){store=JSON.parse(raw);if(!store.accounts)store.accounts=[];if(!store.settings)store.settings=defaultStore().settings;autoFixRanges();return;}}catch(e){}
-  if(!migrateOldData()){store=defaultStore();const bt=makeAccount('بک‌تست','📊','backtest');const dm=makeAccount('دمو','🎮','demo');store.accounts=[bt,dm];store.activeAccountId=bt.id;flushSave();}
+  try{const raw=localStorage.getItem(K_STORE);if(raw){store=JSON.parse(raw);if(!store.accounts)store.accounts=[];if(!store.settings)store.settings=defaultStore().settings;if(!store.tutorialSeen)store.tutorialSeen={};autoFixRanges();return;}}catch(e){}
+  if(!migrateOldData()){
+    store=defaultStore();
+    store.accounts=[];
+    store.activeAccountId=null;
+    flushSave();
+  }
 }
 function autoFixRanges(){
   let fixed=false;
@@ -613,12 +832,10 @@ function getDaysForAccount(acc){
   }else{
     const startStr=acc.startDate||daysAgo(30),endStr=acc.endDate||todayStr();
     const start=new Date(startStr+'T00:00:00Z'),end=new Date(endStr+'T00:00:00Z');
-    const today=new Date();today.setUTCHours(0,0,0,0);const realEnd=end>today?today:end;
-    for(let tt=start.getTime();tt<=realEnd.getTime();tt+=86400000){const d=new Date(tt),k=d.toISOString().slice(0,10),dow=d.getUTCDay();const isHol=dow===0||dow===6;const{srv,irn}=info(d);arr.push({k,dow,isHol,srv:hh(srv),irn:hh(irn)});}
+    for(let tt=start.getTime();tt<=end.getTime();tt+=86400000){const d=new Date(tt),k=d.toISOString().slice(0,10),dow=d.getUTCDay();const isHol=dow===0||dow===6;const{srv,irn}=info(d);arr.push({k,dow,isHol,srv:hh(srv),irn:hh(irn)});}
   }
   _daysCache[acc.id]=arr;return arr;
 }
-
 /* ═══ STATS ═══ */
 function computeStats(acc,filter){
   filter=filter||acc.filter||{from:'',to:''};
@@ -626,6 +843,7 @@ function computeStats(acc,filter){
   if(_statsCache[ck])return _statsCache[ck];
   const p=acc.plan;
   const initial=parseFloat(p.initial)||0,mode=p.mode||'lot',compound=!!p.compound;
+  const commission=parseFloat(p.commission)||0,spread=parseFloat(p.spread)||0;
   const lot=parseFloat(p.lot)||0,tpPips=parseFloat(p.tpPips)||0,slPips=parseFloat(p.slPips)||0,pv=parseFloat(p.pipValue)||10,riskPct=parseFloat(p.riskPct)||1;
   const days=getDaysForAccount(acc);
   let equity=initial;const points=[{x:0,y:initial,k:'start'}];let idx=0,tpSum=0,slSum=0,tpCount=0,slCount=0,ntCount=0,tested=0;
@@ -633,6 +851,7 @@ function computeStats(acc,filter){
   const monthPL={},dowStats=Array.from({length:7},()=>({tp:0,sl:0,nt:0,pl:0}));
   const discStats={yes:{total:0,tp:0,sl:0,pl:0},no:{total:0,tp:0,sl:0,pl:0},unset:{total:0,tp:0,sl:0,pl:0}};
   let bullTP=0,bullSL=0,bullNT=0,bullPL=0,bearTP=0,bearSL=0,bearNT=0,bearPL=0;
+  const trades=[];
   for(const d of days){
     if(d.isHol)continue;if(filter.from&&d.k<filter.from)continue;if(filter.to&&d.k>filter.to)continue;
     const entry=acc.days[d.k]||{};
@@ -641,9 +860,20 @@ function computeStats(acc,filter){
     if(r==='NT'){ntCount++;dowStats[d.dow].nt++;if(tr==='bull')bullNT++;else if(tr==='bear')bearNT++;continue;}
     if(r!=='TP'&&r!=='SL')continue;
     let amount;
-    if(mode==='lot'){amount=(r==='TP')?tpPips*lot*pv:-(slPips*lot*pv);}
-    else{const base=compound?Math.max(equity,0):initial;const riskAmt=base*riskPct/100;const ratio=slPips>0?(tpPips/slPips):0;amount=(r==='TP')?riskAmt*ratio:-riskAmt;}
+    if(mode==='lot'){
+      const baseAmt=(r==='TP')?tpPips*lot*pv:-(slPips*lot*pv);
+      const spreadCost=spread*lot*pv;
+      amount=baseAmt-spreadCost-commission;
+    }else{
+      const base=compound?Math.max(equity,0):initial;
+      const riskAmt=base*riskPct/100;
+      const ratio=slPips>0?(tpPips/slPips):0;
+      const spreadCost=slPips>0?riskAmt*spread/slPips:0;
+      const baseAmt=(r==='TP')?riskAmt*ratio:-riskAmt;
+      amount=baseAmt-spreadCost-commission;
+    }
     equity+=amount;idx++;points.push({x:idx,y:equity,k:d.k});
+    trades.push({k:d.k,result:r,amount,dow:d.dow});
     if(r==='TP'){tpSum+=amount;tpCount++;curW++;curL=0;if(curW>maxW)maxW=curW;}else{slSum+=amount;slCount++;curL++;curW=0;if(curL>maxL)maxL=curL;}
     if(equity>peak)peak=equity;const dd=peak>0?(peak-equity)/peak*100:0;if(dd>maxDD){maxDD=dd;maxDDVal=peak-equity;}
     const m=d.k.slice(0,7);monthPL[m]=(monthPL[m]||0)+amount;
@@ -651,20 +881,62 @@ function computeStats(acc,filter){
     const bucket=dv===1?'yes':dv===2?'no':'unset';discStats[bucket].total++;if(r==='TP')discStats[bucket].tp++;else discStats[bucket].sl++;discStats[bucket].pl+=amount;
     if(tr==='bull'){if(r==='TP')bullTP++;else bullSL++;bullPL+=amount;}else if(tr==='bear'){if(r==='TP')bearTP++;else bearSL++;bearPL+=amount;}
   }
-  const finalPeak=Math.max(...points.map(p=>p.y),initial),lastEq=points[points.length-1].y;
+  let finalPeak=initial;
+  for(let _i=0;_i<points.length;_i++){if(points[_i].y>finalPeak)finalPeak=points[_i].y;}
+  const lastEq=points[points.length-1].y;
   const curDD=finalPeak>0?(finalPeak-lastEq)/finalPeak*100:0;
   const totalTrades=tpCount+slCount,net=tpSum+slSum;
   const avgWin=tpCount>0?tpSum/tpCount:0,avgLoss=slCount>0?Math.abs(slSum)/slCount:0;
   const wr=totalTrades>0?tpCount/totalTrades:0;
   const pf=slSum<0?Math.abs(tpSum/slSum):(tpSum>0?Infinity:0);
   const expectancy=totalTrades>0?net/totalTrades:0;
-  const r={initial,final:lastEq,net,tested,tpCount,slCount,ntCount,tpSum,slSum,avgWin,avgLoss,wr,pf,expectancy,points,maxDD,maxDDVal,curDD,maxW,maxL,monthPL,dowStats,discStats,bullTP,bullSL,bullNT,bullPL,bearTP,bearSL,bearNT,bearPL,days,totalDays:days.length};
+  const r={initial,final:lastEq,net,tested,tpCount,slCount,ntCount,tpSum,slSum,avgWin,avgLoss,wr,pf,expectancy,points,maxDD,maxDDVal,curDD,maxW,maxL,monthPL,dowStats,discStats,bullTP,bullSL,bullNT,bullPL,bearTP,bearSL,bearNT,bearPL,days,totalDays:days.length,trades};
   _statsCache[ck]=r;return r;
 }
 function firstTradeAmounts(plan){
-  const initial=parseFloat(plan.initial)||0,mode=plan.mode||'lot',tpPips=parseFloat(plan.tpPips)||0,slPips=parseFloat(plan.slPips)||0,pv=parseFloat(plan.pipValue)||10;
-  if(mode==='lot'){const lot=parseFloat(plan.lot)||0;return{tp:tpPips*lot*pv,sl:slPips*lot*pv};}
-  const riskAmt=initial*(parseFloat(plan.riskPct)||1)/100;const ratio=slPips>0?(tpPips/slPips):0;return{tp:riskAmt*ratio,sl:riskAmt};
+  const initial=parseFloat(plan.initial)||0;
+  const mode=plan.mode||'lot';
+  const tpPips=parseFloat(plan.tpPips)||0;
+  const slPips=parseFloat(plan.slPips)||0;
+  const pv=parseFloat(plan.pipValue)||10;
+  const commission=parseFloat(plan.commission)||0;
+  const spread=parseFloat(plan.spread)||0;
+  if(mode==='lot'){
+    const lot=parseFloat(plan.lot)||0;
+    const spreadCost=spread*lot*pv;
+    return{tp:tpPips*lot*pv-spreadCost-commission,sl:slPips*lot*pv+spreadCost+commission};
+  }
+  const riskAmt=initial*(parseFloat(plan.riskPct)||1)/100;
+  const ratio=slPips>0?(tpPips/slPips):0;
+  const spreadCost=slPips>0?riskAmt*spread/slPips:0;
+  return{tp:riskAmt*ratio-spreadCost-commission,sl:riskAmt+spreadCost+commission};
+}
+
+/* ═══ WEEKLY STATS ═══ */
+function computeWeeklyStats(acc,filter){
+  const stats=computeStats(acc,filter);
+  const days=getDaysForAccount(acc);
+  const weeks={};
+  for(const d of days){
+    if(d.isHol)continue;
+    if(filter.from&&d.k<filter.from)continue;
+    if(filter.to&&d.k>filter.to)continue;
+    const dd=new Date(d.k+'T00:00:00Z');
+    const dow=dd.getUTCDay();
+    const weekStart=new Date(dd);weekStart.setUTCDate(dd.getUTCDate()-((dow+1)%7));
+    const wk=weekStart.toISOString().slice(0,10);
+    if(!weeks[wk])weeks[wk]={start:wk,end:'',days:[],tp:0,sl:0,nt:0,pl:0,trades:[]};
+    if(!weeks[wk].end||d.k>weeks[wk].end)weeks[wk].end=d.k;
+    weeks[wk].days.push(d);
+    const entry=acc.days[d.k]||{};
+    const r=entry.result||'';
+    if(r==='TP'){weeks[wk].tp++;weeks[wk].pl+=(stats.trades.find(tr=>tr.k===d.k)?.amount||0);}
+    else if(r==='SL'){weeks[wk].sl++;weeks[wk].pl+=(stats.trades.find(tr=>tr.k===d.k)?.amount||0);}
+    else if(r==='NT'){weeks[wk].nt++;}
+  }
+  const arr=Object.values(weeks).filter(w=>w.tp+w.sl+w.nt>0);
+  arr.sort((a,b)=>a.start<b.start?-1:1);
+  return arr;
 }
 
 /* ═══ CHART ═══ */
@@ -701,11 +973,11 @@ function drawChart(canvasId,points,initial){
 }
 
 /* ═══ NAV ═══ */
-let currentView='accounts';
+let currentView='home';
 function setView(v){
   currentView=v;
   document.querySelectorAll('.tab-content').forEach(el=>el.hidden=true);
-  const el=document.getElementById('view-'+v);el.hidden=false;
+  const el=document.getElementById('view-'+v);if(el)el.hidden=false;
   document.querySelectorAll('.app-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   if(v==='home'){const i=store.accounts.findIndex(a=>a.id===store.activeAccountId);homeCardIndex=i>=0?i:0;}
   renderCurrentView();
@@ -716,33 +988,68 @@ function renderCurrentView(){
   else if(currentView==='results')renderResults();
   else if(currentView==='accounts')renderAccounts();
   else if(currentView==='settings')renderSettings();
+  else if(currentView==='about')renderAbout();
 }
 
 /* ═══ ACCOUNT SELECTOR ═══ */
 function buildAcctSelector(containerId){
   const acc=getActive();const c=document.getElementById(containerId);
+  if(!acc){c.innerHTML='';return;}
   c.innerHTML=`<span class="as-ico">${acc.icon}</span><span class="as-name">${escapeHtml(acc.name)}</span><span class="as-type ${acc.type}">${t('type_'+acc.type)}</span><button class="as-btn">${t('change')}</button>`;
   c.querySelector('.as-btn').addEventListener('click',()=>setView('accounts'));
 }
 
-/* ═══ HOME (3D stack) ═══ */
+/* ═══ HOME (3D stack with empty card) ═══ */
 let homeCardIndex=0,_homeCards=[];
 function renderHome(){
   const el=document.getElementById('view-home');
   const accounts=store.accounts;
-  if(!accounts.length){el.innerHTML=`<div class="empty-state"><div class="empty-icon">💼</div><div class="empty-title">${t('acc_emptyTitle')}</div><div class="empty-desc">${t('acc_emptyDesc')}</div></div>`;return;}
+  if(!accounts.length){
+    el.innerHTML=`<div class="home-wrap">
+      <div class="card-stack">
+        <div class="empty-card" id="emptyCard">
+          <div class="empty-card-icon">💼</div>
+          <div class="empty-card-title">${t('home_empty_title')}</div>
+          <div class="empty-card-sub">${t('home_empty_desc')}</div>
+          <button class="empty-card-btn" data-action="newAccount">${t('home_empty_btn')}</button>
+          <div class="empty-card-hint">${t('home_empty_hint')}</div>
+        </div>
+      </div>
+      <div class="chart-box home-chart">
+        <div class="chart-empty">
+          <div class="ce-icon">📈</div>
+          <div class="ce-title">${t('home_chart_empty_title')}</div>
+          <div class="ce-desc">${t('home_chart_empty_desc')}</div>
+        </div>
+      </div>
+      <div class="empty-card" style="height:auto;padding:18px;margin-top:12px">
+        <div style="font-size:12px;font-weight:800;color:var(--t2);margin-bottom:4px">${t('home_type_guide_title')}</div>
+        <div style="font-size:10.5px;color:var(--t5);margin-bottom:12px">${t('home_type_guide_sub')}</div>
+        <div class="type-guide">
+          <div class="tg-item"><span class="tg-ico">📊</span><span class="tg-name">${t('home_tg_backtest')}</span><span class="tg-desc">${t('home_tg_backtest_d')}</span></div>
+          <div class="tg-item"><span class="tg-ico">🎮</span><span class="tg-name">${t('home_tg_demo')}</span><span class="tg-desc">${t('home_tg_demo_d')}</span></div>
+          <div class="tg-item"><span class="tg-ico">🚀</span><span class="tg-name">${t('home_tg_forward')}</span><span class="tg-desc">${t('home_tg_forward_d')}</span></div>
+          <div class="tg-item"><span class="tg-ico">💵</span><span class="tg-name">${t('home_tg_real')}</span><span class="tg-desc">${t('home_tg_real_d')}</span></div>
+        </div>
+      </div>
+    </div>`;
+    const ec=el.querySelector('#emptyCard');
+    if(ec)ec.addEventListener('click',()=>openAccountModal(null));
+    return;
+  }
   if(homeCardIndex>=accounts.length)homeCardIndex=accounts.length-1;
   if(homeCardIndex<0)homeCardIndex=0;
   const acc=accounts[homeCardIndex];
   const stats=computeStats(acc,acc.filter);
   const pnl=stats.net,plPct=stats.initial>0?(pnl/stats.initial*100):0;
+  const accEmpty=!acc.days||Object.keys(acc.days).length===0;
   let warnHTML='';
-  if(store.settings.ddWarn&&acc.rules.ddWarn.enabled){
+  if(store.settings.ddWarn&&acc.rules.ddWarn.enabled&&!accEmpty){
     const thresh=acc.rules.ddWarn.threshold||store.settings.ddThresh;
     if(stats.maxDD>=thresh){const sev=stats.maxDD>=thresh*2?'danger':'';warnHTML=`<div class="warn-banner ${sev}"><span class="wi">⚠️</span><div class="wc"><div class="wt">${t('home_warnTitle')}</div><div class="wd">${t('home_warnDesc',{max:stats.maxDD.toFixed(1),lim:thresh})}</div></div></div>`;}
   }
   let capHTML='';
-  if(store.settings.capacity&&acc.rules.capacity.enabled){
+  if(store.settings.capacity&&acc.rules.capacity.enabled&&!accEmpty){
     const rc=acc.rules.capacity;
     const maxLossAmt=stats.initial*(rc.maxLossPct/100);
     const currentLoss=Math.max(0,stats.initial-stats.final);
@@ -758,6 +1065,8 @@ function renderHome(){
       <div class="capacity-row" style="margin-top:8px"><span class="cl">${t('home_curLoss')}</span><span class="cv ${lossCls}">${fmt$(currentLoss)} / ${fmt$(maxLossAmt)}</span></div><div class="capacity-bar ${lossCls}"><i style="width:${Math.min(100,lossPct)}%"></i></div>
       <div class="capacity-row" style="margin-top:8px"><span class="cl">${t('home_remStops')}</span><span class="cv ${remainingStops<=2?'bad':remainingStops<=5?'warn':'good'}">${typeof remainingStops==='number'?t('home_leftN',{n:remainingStops}):'∞'}</span></div>
       <div class="capacity-row"><span class="cl">${t('home_remTrades')}</span><span class="cv ${remainingTrades<=5?'bad':remainingTrades<=10?'warn':'good'}">${t('home_leftN',{n:remainingTrades})}</span></div></div>`;
+  } else if(accEmpty){
+    capHTML=`<div class="capacity-box" style="background:linear-gradient(180deg,#1a212b,#141a23);border-color:var(--bd)"><div class="chart-empty" style="padding:16px 8px"><div class="ce-desc">${t('home_capacity_empty')}</div></div></div>`;
   }
   const cardsHtml=accounts.map((a,i)=>{
     const st=computeStats(a,a.filter);const pn=st.net,pct=st.initial>0?(pn/st.initial*100):0;
@@ -772,11 +1081,12 @@ function renderHome(){
     </div>`;
   }).join('');
   const dots=accounts.length>1?`<div class="card-dots">${accounts.map((_,i)=>`<span class="dot${i===homeCardIndex?' active':''}" data-dot="${i}"></span>`).join('')}</div>`:'';
+  const chartHtml=accEmpty?`<div class="chart-empty"><div class="ce-icon">📈</div><div class="ce-title">${t('home_chart_empty_title')}</div><div class="ce-desc">${t('home_chart_empty_desc2')}</div></div>`:`<canvas id="homeEquityChart"></canvas>`;
   el.innerHTML=`<div class="home-wrap">
     <div class="card-stack" id="homeStack">${cardsHtml}</div>
     ${dots}
     ${warnHTML}
-    <div class="chart-box home-chart"><canvas id="homeEquityChart"></canvas></div>
+    <div class="chart-box home-chart">${chartHtml}</div>
     ${capHTML}
     <div class="home-actions">
       <button class="home-act-btn primary" data-home-act="record">${t('home_recordBtn')}</button>
@@ -791,7 +1101,7 @@ function renderHome(){
   const dotsWrap=el.querySelector('.card-dots');
   if(dotsWrap)dotsWrap.addEventListener('click',e=>{const d=e.target.closest('[data-dot]');if(!d)return;setHomeIndex(parseInt(d.dataset.dot));});
   el.querySelectorAll('[data-home-act]').forEach(b=>b.addEventListener('click',()=>{store.activeAccountId=acc.id;saveStore();setView(b.dataset.homeAct);}));
-  requestAnimationFrame(()=>drawChart('homeEquityChart',stats.points,stats.initial));
+  if(!accEmpty)requestAnimationFrame(()=>drawChart('homeEquityChart',stats.points,stats.initial));
 }
 function positionCards(dx){
   _homeCards.forEach((c,i)=>{
@@ -807,7 +1117,20 @@ function positionCards(dx){
   });
 }
 function updateHomeDots(){document.querySelectorAll('#view-home .card-dots .dot').forEach(d=>d.classList.toggle('active',parseInt(d.dataset.dot)===homeCardIndex));}
-function setHomeIndex(i){const acc=store.accounts[i];if(!acc)return;homeCardIndex=i;store.activeAccountId=acc.id;saveStore();positionCards(0);updateHomeDots();}
+function setHomeIndex(i){
+  const acc=store.accounts[i];
+  if(!acc)return;
+  homeCardIndex=i;
+  store.activeAccountId=acc.id;
+  saveStore();
+  renderHome();
+  const newStack=document.getElementById('homeStack');
+  if(newStack)newStack._justMoved=true;
+  setTimeout(()=>{
+    const s=document.getElementById('homeStack');
+    if(s)s._justMoved=false;
+  },300);
+}
 function bindHomeStack(stack,view){
   let pid=null,startX=0,startY=0,dx=0,moved=false,horizontal=null;
   stack.addEventListener('pointerdown',e=>{
@@ -828,13 +1151,17 @@ function bindHomeStack(stack,view){
     if(pid===null)return;
     _homeCards.forEach(c=>c.classList.remove('dragging'));
     const th=60;
+    let switched=false;
     if(moved){
-      if(dx<-th&&homeCardIndex<store.accounts.length-1)setHomeIndex(homeCardIndex+1);
-      else if(dx>th&&homeCardIndex>0)setHomeIndex(homeCardIndex-1);
+      if(dx<-th&&homeCardIndex<store.accounts.length-1){setHomeIndex(homeCardIndex+1);switched=true;}
+      else if(dx>th&&homeCardIndex>0){setHomeIndex(homeCardIndex-1);switched=true;}
     }
-    pid=null;positionCards(0);
-    stack._justMoved=moved;
-    if(moved)setTimeout(()=>{stack._justMoved=false;},250);
+    pid=null;
+    if(!switched){
+      positionCards(0);
+      stack._justMoved=moved;
+      if(moved)setTimeout(()=>{stack._justMoved=false;},250);
+    }
   };
   stack.addEventListener('pointerup',end);
   stack.addEventListener('pointercancel',end);
@@ -850,22 +1177,20 @@ function bindHomeStack(stack,view){
 /* ═══ RECORD ═══ */
 let currentFilter='all',searchQuery='',focusedRowKey=null;
 function renderRecord(){
-  const acc=getActive();const p=acc.plan;
-  const first=firstTradeAmounts(p);
-  const summary=p.mode==='lot'?t('rec_planLot',{sym:p.symbol,lot:p.lot,tp:p.tpPips,sl:p.slPips,tpAmt:fmt$(first.tp),slAmt:fmt$(first.sl)}):t('rec_planPct',{sym:p.symbol,risk:p.riskPct,tp:p.tpPips,sl:p.slPips});
+  const acc=getActive();
   const el=document.getElementById('view-record');
+  if(!acc){el.innerHTML=`<div class="empty-state"><div class="empty-icon">💼</div><div class="empty-title">${t('acc_emptyTitle')}</div><div class="empty-desc">${t('acc_emptyDesc')}</div></div>`;return;}
+  const p=acc.plan;
+  const first=firstTradeAmounts(p);
+  const rr=p.slPips>0?(p.tpPips/p.slPips):0;
+  const rrClass=rr<1?'r':(rr>=1.5?'g':'');
+  const rrHtml=` · <b class="${rrClass}">${t('rec_rr')} ${rr.toFixed(2)}</b>${rr<1?' <span style="color:var(--orange);font-size:10px">⚠</span>':''}`;
+  const summary=(p.mode==='lot'?t('rec_planLot',{sym:p.symbol,lot:p.lot,tp:p.tpPips,sl:p.slPips,tpAmt:fmt$(first.tp),slAmt:fmt$(first.sl)}):t('rec_planPct',{sym:p.symbol,risk:p.riskPct,tp:p.tpPips,sl:p.slPips}))+rrHtml;
   el.innerHTML=`
     <div class="acct-selector" id="recSelector"></div>
     <div class="plan-info">${summary}</div>
     <div class="bar"><i id="recPb"></i></div>
     <div class="meta"><span id="recCnt"></span><div class="stats"><span class="st-tp">TP: <b id="recTp">0</b></span><span class="st-sl">SL: <b id="recSl">0</b></span><span class="st-nt">NT: <b id="recNt">0</b></span></div></div>
-    <div class="tools">
-      <button data-action="exportCsv">${t('rec_csv')}</button>
-      <button data-action="exportJson">${t('rec_backup')}</button>
-      <button data-action="importBtn">${t('rec_restore')}</button>
-      <button data-action="reset" class="danger">${t('rec_reset')}</button>
-      <input type="file" id="recImportFile" accept=".json" hidden>
-    </div>
     <div class="search-bar">
       <input type="text" id="recSearch" placeholder="${t('rec_searchPh')}" value="${escapeHtml(searchQuery)}">
       ${['all','tp','sl','nt','empty'].map(f=>`<button class="filter-chip${currentFilter===f?' active':''}" data-filter="${f}">${t('chip_'+f)}</button>`).join('')}
@@ -904,7 +1229,7 @@ function buildRow(acc,d){
     <div class="acts"><button class="btn sl${r==='SL'?' on':''}" data-r="SL"${disRes}>${t('row_sl')}</button><button class="btn tp${r==='TP'?' on':''}" data-r="TP"${disRes}>${t('row_tp')}</button><button class="btn nt${r==='NT'?' on':''}" data-r="NT"${disHol}>${t('row_nt')}</button></div></div>`;
 }
 function renderRecList(){
-  const acc=getActive();const days=getDaysForAccount(acc);
+  const acc=getActive();if(!acc)return;const days=getDaysForAccount(acc);
   let html='',cur='',count=0;
   for(const d of days){
     if(!shouldShowDay(acc,d))continue;
@@ -924,7 +1249,7 @@ function updateRow(k){
   old.replaceWith(wrapper.firstElementChild);
 }
 function updateRecHeader(){
-  const acc=getActive();const stats=computeStats(acc,acc.filter);
+  const acc=getActive();if(!acc)return;const stats=computeStats(acc,acc.filter);
   const cnt=document.getElementById('recCnt');if(!cnt)return;
   cnt.textContent=t('rec_days',{t:stats.tested,d:stats.totalDays});
   document.getElementById('recPb').style.width=stats.totalDays>0?Math.min(100,stats.tested/stats.totalDays*100)+'%':'0%';
@@ -933,12 +1258,91 @@ function updateRecHeader(){
   document.getElementById('recNt').textContent=stats.ntCount;
 }
 
+/* ═══ CUSTOM DATE PICKER ═══ */
+let dpState=null;
+function openDatePicker(currentValue,onPick,opts){
+  opts=opts||{};
+  let initDate;
+  if(currentValue&&/^\d{4}-\d{2}-\d{2}$/.test(currentValue)){initDate=new Date(currentValue+'T00:00:00Z');}
+  else initDate=new Date();
+  dpState={selected:currentValue||'',viewYear:initDate.getUTCFullYear(),viewMonth:initDate.getUTCMonth(),onPick,opts};
+  renderDatePicker();
+  document.getElementById('dpModal').hidden=false;
+}
+function renderDatePicker(){
+  if(!dpState)return;
+  const m=document.getElementById('dpModal');
+  const y=dpState.viewYear,mo=dpState.viewMonth;
+  const monthName=LANG==='fa'?GM_FA[mo]:GM_EN[mo];
+  const firstDay=new Date(Date.UTC(y,mo,1));
+  const startDow=firstDay.getUTCDay();
+  const daysInMonth=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  const today=new Date();today.setUTCHours(0,0,0,0);
+  const todayStr2=today.toISOString().slice(0,10);
+  let daysHtml='';
+  for(let i=0;i<startDow;i++)daysHtml+=`<div class="dp-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday=ds===todayStr2;
+    const isSel=ds===dpState.selected;
+    const dowIdx=new Date(Date.UTC(y,mo,d)).getUTCDay();
+    const cls=['dp-day'];if(isToday)cls.push('today');if(isSel)cls.push('selected');
+    const minD=dpState.opts.min,maxD=dpState.opts.max;
+    const dis=(minD&&ds<minD)||(maxD&&ds>maxD);
+    daysHtml+=`<button class="${cls.join(' ')}" data-ds="${ds}"${dis?' disabled':''}>${d}<span class="dp-short">${dowShort(dowIdx)}</span></button>`;
+  }
+  const selFa=dpState.selected?faDate(dpState.selected):'';
+  m.innerHTML=`<div class="dp-bg" data-close></div><div class="dp-box">
+    <div class="dp-head"><h3>${t('dp_title')}</h3><button data-close>✕</button></div>
+    <div class="dp-body">
+      <div class="dp-month">
+        <button class="dp-nav" data-nav="prev">‹</button>
+        <div class="dp-title">${monthName} ${y}<small>${faMonthHeader(y+'-'+String(mo+1).padStart(2,'0'))}</small></div>
+        <button class="dp-nav" data-nav="next">›</button>
+      </div>
+      <div class="dp-weekdays">${[0,1,2,3,4,5,6].map(i=>`<div class="dp-wd">${dowShort(i)}</div>`).join('')}</div>
+      <div class="dp-days">${daysHtml}</div>
+    </div>
+    ${dpState.selected?`<div class="dp-preview">${t('dp_selected')}: <b>${dpState.selected}</b> · ${selFa}</div>`:''}
+    <div class="dp-foot">
+      <button class="dp-cancel" data-close>${t('dp_cancel')}</button>
+      <button class="dp-today" data-today>${t('dp_today')}</button>
+      <button class="dp-confirm" data-confirm>${t('dp_confirm')}</button>
+    </div>
+  </div>`;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;dpState=null;}));
+  m.querySelectorAll('.dp-day[data-ds]').forEach(b=>{
+    if(b.disabled)return;
+    b.addEventListener('click',()=>{dpState.selected=b.dataset.ds;renderDatePicker();});
+  });
+  m.querySelectorAll('.dp-nav').forEach(b=>b.addEventListener('click',()=>{
+    const dir=b.dataset.nav==='prev'?-1:1;
+    let ny=dpState.viewYear,nm=dpState.viewMonth+dir;
+    if(nm<0){nm=11;ny--;}else if(nm>11){nm=0;ny++;}
+    dpState.viewYear=ny;dpState.viewMonth=nm;renderDatePicker();
+  }));
+  const tb=m.querySelector('[data-today]');
+  if(tb)tb.addEventListener('click',()=>{dpState.selected=todayStr2;renderDatePicker();});
+  const cb=m.querySelector('[data-confirm]');
+  if(cb)cb.addEventListener('click',()=>{
+    const v=dpState.selected;
+    const cb2=dpState.onPick;
+    m.hidden=true;dpState=null;
+    if(cb2)cb2(v);
+  });
+}
 /* ═══ RESULTS ═══ */
 function renderResults(){
   const acc=getActive();
   const el=document.getElementById('view-results');
+  if(!acc){el.innerHTML=`<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-title">${t('acc_emptyTitle')}</div><div class="empty-desc">${t('acc_emptyDesc')}</div></div>`;return;}
   el.innerHTML=`
     <div class="acct-selector" id="resSelector"></div>
+    <div class="weekly-section">
+      <h2>${t('res_weekly')}</h2>
+      <div class="wk-sub">${t('res_weeklySub')}</div>
+      <div class="weekly-scroll" id="weeklyScroll"></div>
+    </div>
     <div class="filter-box">
       <h2>${t('res_filterTitle')}</h2>
       <div class="filter-row">
@@ -1016,9 +1420,100 @@ function renderResults(){
     </div>`;
   buildAcctSelector('resSelector');
   updateResultsDisplay();
+  renderWeeklyGrid();
+}
+function renderWeeklyGrid(){
+  const acc=getActive();if(!acc)return;
+  const weeks=computeWeeklyStats(acc,acc.filter);
+  const sc=document.getElementById('weeklyScroll');if(!sc)return;
+  if(!weeks.length){sc.innerHTML=`<div style="text-align:center;color:var(--t5);padding:24px;font-size:12px">${t('res_weeklyEmpty')}</div>`;return;}
+  const byMonth={};
+  weeks.forEach(w=>{const ym=w.start.slice(0,7);if(!byMonth[ym])byMonth[ym]=[];byMonth[ym].push(w);});
+  const months=Object.keys(byMonth).sort();
+  let html='';
+  for(const ym of months){
+    const ws=byMonth[ym];
+    const monthTotal=ws.reduce((s,w)=>s+w.pl,0);
+    const plColor=monthTotal>0?'var(--green)':(monthTotal<0?'var(--red)':'var(--t5)');
+    html+=`<div class="week-month-header"><span>${faMonthHeader(ym)} · ${ym}</span><span class="wm-pl" style="color:${plColor}">${monthTotal>=0?'+':''}${fmt$(monthTotal)}</span></div>`;
+    html+=`<div class="week-grid">`;
+    for(const w of ws){
+      const cls=['week-box'];
+      if(w.pl>0)cls.push('good');else if(w.pl<0)cls.push('bad');else cls.push('neutral');
+      const plCls=w.pl>0?'pos':(w.pl<0?'neg':'zero');
+      const rangeStart=w.start.slice(5);
+      const rangeEnd=w.end.slice(5);
+      html+=`<div class="${cls.join(' ')}" data-wk="${w.start}">
+        <div class="wb-range">${rangeStart} → ${rangeEnd}</div>
+        <div class="wb-range-fa">${faDate(w.start)}</div>
+        <div class="wb-pl ${plCls}">${w.pl>=0?'+':''}${fmt$(w.pl)}</div>
+        <div class="wb-meta">${w.tp+w.sl} ${LANG==='fa'?'معامله':'trades'} · ${w.tp}W/${w.sl}L</div>
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  sc.innerHTML=html;
+  sc.querySelectorAll('.week-box').forEach(b=>{
+    b.addEventListener('click',()=>{openWeekModal(b.dataset.wk);});
+  });
+}
+function openWeekModal(weekStart){
+  const acc=getActive();if(!acc)return;
+  const weeks=computeWeeklyStats(acc,acc.filter);
+  const w=weeks.find(x=>x.start===weekStart);
+  if(!w)return;
+  const stats=computeStats(acc,acc.filter);
+  const startDate=new Date(weekStart+'T00:00:00Z');
+  const days=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(startDate);
+    d.setUTCDate(startDate.getUTCDate()+i);
+    const k=d.toISOString().slice(0,10);
+    const dow=d.getUTCDay();
+    const entry=acc.days[k]||{};
+    const r=entry.result||'';
+    const trade=stats.trades.find(tr=>tr.k===k);
+    days.push({k,dow,dayName:dowName(dow),result:r,amount:trade?trade.amount:0,isHoliday:dow===0||dow===6});
+  }
+  const totalTrades=w.tp+w.sl;
+  const wr=totalTrades>0?(w.tp/totalTrades*100).toFixed(1)+'%':'—';
+  const avg=totalTrades>0?(w.pl/totalTrades):0;
+  const plCls=w.pl>0?'pos':(w.pl<0?'neg':'');
+  let daysHtml='';
+  for(const d of days){
+    const r=d.result;
+    const rLabel=r==='TP'?'TP':(r==='SL'?'SL':(r==='NT'?'NT':'—'));
+    const rClass=r==='TP'?'tp':(r==='SL'?'sl':(r==='NT'?'nt':'none'));
+    const amtStr=d.amount?`${d.amount>=0?'+':''}${fmt$(d.amount)}`:'—';
+    const amtCls=d.amount>0?'pos':(d.amount<0?'neg':'zero');
+    daysHtml+=`<div class="wd-day-row${d.isHoliday?' holiday':''}">
+      <div class="wdd-name">${d.dayName}</div>
+      <div class="wdd-date">${d.k.slice(5)}<small>${faDate(d.k)}</small></div>
+      <div class="wdd-res ${rClass}">${rLabel}</div>
+      <div class="wdd-amt ${amtCls}">${amtStr}</div>
+    </div>`;
+  }
+  const m=document.getElementById('weekModal');
+  m.innerHTML=`<div class="wm-bg" data-close></div><div class="wm-box">
+    <div class="wm-head"><h3>${t('res_weekDetail')} — ${w.start.slice(5)} → ${w.end.slice(5)}</h3><button data-close>✕</button></div>
+    <div class="wm-body">
+      <div class="wm-summary">
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekPL')}</span><span class="wms-val ${plCls}">${w.pl>=0?'+':''}${fmt$(w.pl)}</span></div>
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekWR')}</span><span class="wms-val">${wr}</span></div>
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekWins')}</span><span class="wms-val" style="color:var(--green)">${w.tp}</span></div>
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekLosses')}</span><span class="wms-val" style="color:var(--red)">${w.sl}</span></div>
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekNT')}</span><span class="wms-val" style="color:var(--t4)">${w.nt}</span></div>
+        <div class="wm-sum-item"><span class="wms-lbl">${t('res_weekAvg')}</span><span class="wms-val">${fmt$(avg)}</span></div>
+      </div>
+      <div class="wm-days-title">${t('res_weekDays')}</div>
+      <div class="wm-days">${daysHtml}</div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
 }
 function updateResultsDisplay(){
-  const acc=getActive();const p=acc.plan;const s=computeStats(acc,acc.filter);
+  const acc=getActive();if(!acc)return;const p=acc.plan;const s=computeStats(acc,acc.filter);
   const sym=SYMBOLS[p.symbol]||SYMBOLS.EURUSD;
   const setT=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
   setT('resSymbol',p.symbol);
@@ -1128,50 +1623,129 @@ function renderAccounts(){
   el.innerHTML=`<div class="view-header"><div><div class="vh-title">${t('acc_title')}</div><div class="vh-sub">${t('acc_sub')}</div></div><button class="act-btn primary" data-action="add">${t('acc_add')}</button></div><div class="acc-list">${list}</div>`;
 }
 
-/* ═══ SETTINGS ═══ */
+/* ═══ SETTINGS (with new logout button) ═══ */
 function renderSettings(){
   const el=document.getElementById('view-settings');
   const auth=getAuth();
   const uname=(auth&&auth.loggedIn)?(auth.guest?t('set_guest'):auth.username):t('set_guest');
   const ustate=(auth&&auth.loggedIn&&!auth.guest)?t('set_accountState'):t('set_guestState');
+  const logoutSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
   el.innerHTML=`
     <div class="view-header"><div><div class="vh-title">⚙️ ${t('nav_settings')}</div><div class="vh-sub">${LANG==='fa'?'تنظیمات کلی برنامه':'General settings'}</div></div></div>
     <div class="set-section">
       <h3>${t('set_userAccount')}</h3>
-      <div class="set-row"><div class="sl">👤 ${escapeHtml(uname)}<div class="sd">${ustate}</div></div><button class="act-btn red sm" data-action="logout">${t('set_logout')}</button></div>
+      <div class="set-row"><div class="sico">👤</div><div class="sl">${escapeHtml(uname)}<div class="sd">${ustate}</div></div><button class="logout-btn-sm" data-action="logout">${logoutSvg}<span>${t('set_logout')}</span></button></div>
     </div>
     <div class="set-section">
       <h3>${t('set_appearance')}</h3>
-      <div class="set-row"><div class="sl">${t('set_language')}<div class="sd">${t('set_languageDesc')}</div></div><div style="display:flex;gap:6px"><button class="act-btn sm ${LANG==='fa'?'primary':''}" data-lang="fa">فارسی</button><button class="act-btn sm ${LANG==='en'?'primary':''}" data-lang="en">English</button></div></div>
-      <div class="set-row"><div class="sl">${t('set_theme')}<button class="help-icon" data-help="theme">?</button><div class="sd">${t('set_themeDesc')}</div></div><label class="toggle"><input type="checkbox" id="setTheme"${document.body.classList.contains('light')?' checked':''}><span class="slider"></span></label></div>
+      <div class="set-row"><div class="sico">🌐</div><div class="sl">${t('set_language')}<div class="sd">${t('set_languageDesc')}</div></div><div style="display:flex;gap:6px"><button class="act-btn sm ${LANG==='fa'?'primary':''}" data-lang="fa">فارسی</button><button class="act-btn sm ${LANG==='en'?'primary':''}" data-lang="en">English</button></div></div>
+      <div class="set-row"><div class="sico">🎨</div><div class="sl">${t('set_theme')}<button class="help-icon" data-help="theme">?</button><div class="sd">${t('set_themeDesc')}</div></div><label class="toggle"><input type="checkbox" id="setTheme"${document.body.classList.contains('light')?' checked':''}><span class="slider"></span></label></div>
     </div>
     <div class="set-section">
       <h3>${t('set_helpWarn')}</h3>
-      <div class="set-row"><div class="sl">${t('set_helpIcons')}<div class="sd">${t('set_helpIconsDesc')}</div></div><label class="toggle"><input type="checkbox" id="setShowHelp"${store.settings.showHelp?' checked':''}><span class="slider"></span></label></div>
-      <div class="set-row"><div class="sl">${t('set_ddWarn')}<button class="help-icon" data-help="drawdown">?</button><div class="sd">${t('set_ddWarnDesc')}</div></div><label class="toggle"><input type="checkbox" id="setDDWarn"${store.settings.ddWarn?' checked':''}><span class="slider"></span></label></div>
-      <div class="set-row"><div class="sl">${t('set_ddThreshold')}<div class="sd">${t('set_ddThresholdDesc')}</div></div><input type="number" id="setDDThresh" min="1" max="50" step="1" value="${store.settings.ddThresh}"></div>
-      <div class="set-row"><div class="sl">${t('set_capacity')}<button class="help-icon" data-help="capacity">?</button><div class="sd">${t('set_capacityDesc')}</div></div><label class="toggle"><input type="checkbox" id="setCap"${store.settings.capacity?' checked':''}><span class="slider"></span></label></div>
+      <div class="set-row"><div class="sico">❓</div><div class="sl">${t('set_helpIcons')}<div class="sd">${t('set_helpIconsDesc')}</div></div><label class="toggle"><input type="checkbox" id="setShowHelp"${store.settings.showHelp?' checked':''}><span class="slider"></span></label></div>
+      <div class="set-row"><div class="sico">📉</div><div class="sl">${t('set_ddWarn')}<button class="help-icon" data-help="drawdown">?</button><div class="sd">${t('set_ddWarnDesc')}</div></div><label class="toggle"><input type="checkbox" id="setDDWarn"${store.settings.ddWarn?' checked':''}><span class="slider"></span></label></div>
+      <div class="set-row"><div class="sico">📊</div><div class="sl">${t('set_ddThreshold')}<div class="sd">${t('set_ddThresholdDesc')}</div></div><input type="number" id="setDDThresh" min="1" max="50" step="1" value="${store.settings.ddThresh}"></div>
+      <div class="set-row"><div class="sico">🎯</div><div class="sl">${t('set_capacity')}<button class="help-icon" data-help="capacity">?</button><div class="sd">${t('set_capacityDesc')}</div></div><label class="toggle"><input type="checkbox" id="setCap"${store.settings.capacity?' checked':''}><span class="slider"></span></label></div>
+    </div>
+    <div class="set-section">
+      <h3>${t('set_sub')}</h3>
+      <div class="sub-box"><h3>💎 ${t('set_sub')}</h3><p>${t('set_subDesc')}</p><button class="act-btn blue sm" style="margin-top:10px;width:100%" data-action="sub">${t('set_subBtn')}</button></div>
     </div>
     <div class="set-section">
       <h3>${t('set_about')}</h3>
-      <div class="set-row"><div class="sl">${t('set_reviews')}<div class="sd">${t('set_reviewsDesc')}</div></div><button class="act-btn blue sm" data-action="reviews">${t('set_reviewsBtn')}</button></div>
-      <div class="set-row"><div class="sl">${t('set_version')}<div class="sd">${t('set_versionDesc')}</div></div><span style="font-size:12px;color:var(--t4)">v4.0</span></div>
+      <div class="set-row clickable" data-action="reviews"><div class="sico">💬</div><div class="sl">${t('set_reviews')}<div class="sd">${t('set_reviewsDesc')}</div></div><span style="font-size:16px;color:var(--t4)">‹</span></div>
+      <div class="set-row clickable" data-action="privacy"><div class="sico">📋</div><div class="sl">${t('set_privacy')}<div class="sd">${t('set_privacyDesc')}</div></div><span style="font-size:16px;color:var(--t4)">‹</span></div>
+      <div class="set-row"><div class="sico">ℹ️</div><div class="sl">${t('set_version')}<div class="sd">${t('set_versionDesc')}</div></div><span style="font-size:12px;color:var(--t4)">v4.0</span></div>
     </div>
     <div class="set-section">
       <h3>${t('set_data')}</h3>
-      <div class="set-row"><div class="sl">${t('set_fullBackup')}<div class="sd">${t('set_fullBackupDesc')}</div></div><button class="act-btn sm" data-action="exportAll">📥 ${LANG==='fa'?'دانلود':'Download'}</button></div>
-      <div class="set-row"><div class="sl">${t('set_restore')}<div class="sd">${t('set_restoreDesc')}</div></div><button class="act-btn blue sm" data-action="importAll">📂 ${LANG==='fa'?'آپلود':'Upload'}</button></div>
-      <div class="set-row"><div class="sl">${t('set_resetAll')}<div class="sd">${t('set_resetAllDesc')}</div></div><button class="act-btn red sm" data-action="resetAll">🗑 ${LANG==='fa'?'حذف':'Delete'}</button></div>
+      <div class="set-row clickable" data-action="exportAll"><div class="sico">💾</div><div class="sl">${t('set_fullBackup')}<div class="sd">${t('set_fullBackupDesc')}</div></div><span style="font-size:16px;color:var(--t4)">📥</span></div>
+      <div class="set-row clickable" data-action="importAll"><div class="sico">📂</div><div class="sl">${t('set_restore')}<div class="sd">${t('set_restoreDesc')}</div></div><span style="font-size:16px;color:var(--t4)">📂</span></div>
+      <div class="set-row clickable" data-action="resetAll"><div class="sico">🗑</div><div class="sl">${t('set_resetAll')}<div class="sd">${t('set_resetAllDesc')}</div></div><span style="font-size:16px;color:var(--t4)">‹</span></div>
     </div>`;
 }
 
+/* ═══ ABOUT ═══ */
+function renderAbout(){
+  const el=document.getElementById('view-about');
+  el.innerHTML=`<div class="about-wrap">
+    <div class="about-hero">
+      ${logoSvg('ah-logo','lgabout')}
+      <h2 class="ah-name">${t('appTitle')}</h2>
+      <div class="ah-ver">${t('about_ver')}</div>
+      <div class="ah-tag">${t('about_desc')}</div>
+    </div>
+    <div class="about-section">
+      <h3><span class="as-ico">✨</span>${t('about_features')}</h3>
+      <div class="about-feat">
+        <div class="af"><span class="af-ico">📊</span><div><div class="af-t">${t('about_feat1_t')}</div><div class="af-d">${t('about_feat1_d')}</div></div></div>
+        <div class="af"><span class="af-ico">💼</span><div><div class="af-t">${t('about_feat2_t')}</div><div class="af-d">${t('about_feat2_d')}</div></div></div>
+        <div class="af"><span class="af-ico">🎯</span><div><div class="af-t">${t('about_feat3_t')}</div><div class="af-d">${t('about_feat3_d')}</div></div></div>
+        <div class="af"><span class="af-ico">📈</span><div><div class="af-t">${t('about_feat4_t')}</div><div class="af-d">${t('about_feat4_d')}</div></div></div>
+        <div class="af"><span class="af-ico">🛡</span><div><div class="af-t">${t('about_feat5_t')}</div><div class="af-d">${t('about_feat5_d')}</div></div></div>
+        <div class="af"><span class="af-ico">📝</span><div><div class="af-t">${t('about_feat6_t')}</div><div class="af-d">${t('about_feat6_d')}</div></div></div>
+        <div class="af"><span class="af-ico">📅</span><div><div class="af-t">${t('about_feat7_t')}</div><div class="af-d">${t('about_feat7_d')}</div></div></div>
+        <div class="af"><span class="af-ico">💾</span><div><div class="af-t">${t('about_feat8_t')}</div><div class="af-d">${t('about_feat8_d')}</div></div></div>
+      </div>
+    </div>
+    <div class="about-section">
+      <h3><span class="as-ico">👤</span>${t('about_creator')}</h3>
+      <p><b style="color:var(--t1);font-size:13.5px">${t('about_creator_name')}</b><br><span style="font-size:11px;color:var(--t4)">${t('about_creator_role')}</span></p>
+    </div>
+    <div class="about-section">
+      <h3><span class="as-ico">📬</span>${t('about_contact')}</h3>
+      <p style="font-size:11.5px;margin-bottom:10px">${t('about_contact_desc')}</p>
+      <div class="about-contact">
+        <a href="mailto:hmidhz1996@gmail.com" style="text-decoration:none">
+          <span class="ac-ico">📧</span>
+          <div style="flex:1"><span class="ac-lbl">${t('about_email')}</span><span class="ac-val">hmidhz1996@gmail.com</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="about-section">
+      <h3><span class="as-ico">📜</span>${t('about_license')}</h3>
+      <p>${t('about_license_desc')}</p>
+    </div>
+    <div class="about-footer">
+      ${t('about_footer')} <span class="af-heart">❤</span>
+    </div>
+  </div>`;
+}
+
+/* ═══ PRIVACY MODAL ═══ */
+function openPrivacy(){
+  const m=document.getElementById('privacyModal');
+  m.innerHTML=`<div class="pm-bg" data-close></div><div class="pm-box">
+    <div class="pm-head"><h3>📋 ${t('privacy_title')}</h3><button data-close>✕</button></div>
+    <div class="pm-body">
+      <div class="privacy-content">
+        <p style="font-size:11px;color:var(--t5);margin-bottom:14px">${t('privacy_sub')}</p>
+        <div class="pm-note">${t('privacy_note')}</div>
+        <h4>${t('privacy_h1')}</h4><p>${t('privacy_p1')}</p>
+        <h4>${t('privacy_h2')}</h4><p>${t('privacy_p2')}</p>
+        <h4>${t('privacy_h3')}</h4><p>${t('privacy_p3')}</p>
+        <ul><li>${t('privacy_li1')}</li><li>${t('privacy_li2')}</li><li>${t('privacy_li3')}</li><li>${t('privacy_li4')}</li><li>${t('privacy_li5')}</li><li>${t('privacy_li6')}</li></ul>
+        <h4>${t('privacy_h4')}</h4><p>${t('privacy_p4')}</p>
+        <h4>${t('privacy_h5')}</h4><p>${t('privacy_p5')}</p>
+        <h4>${t('privacy_h6')}</h4><p>${t('privacy_p6')}</p>
+        <h4>${t('privacy_h7')}</h4><p>${t('privacy_p7')}</p>
+        <h4>${t('privacy_h8')}</h4><p>${t('privacy_p8')}</p>
+        <h4>${t('privacy_h9')}</h4><p>${t('privacy_p9')}</p>
+        <h4>${t('privacy_h10')}</h4><p>${t('privacy_p10')} <a href="mailto:hmidhz1996@gmail.com" style="color:var(--blue);text-decoration:none">hmidhz1996@gmail.com</a></p>
+      </div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+}
 /* ═══ EXPORT/IMPORT ═══ */
 function download(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportCurrentCsv(){
-  const acc=getActive();const stats=computeStats(acc,acc.filter);const days=getDaysForAccount(acc);
-  let csv='\uFEFFتاریخ,تاریخ شمسی,روز هفته,روند,وضعیت,سود/ضرر,انضباط,یادداشت\n';
-  const amtMap={};let eq=stats.initial;
-  days.forEach(d=>{if(d.isHol)return;const entry=acc.days[d.k]||{};const r=entry.result||'';if(r==='TP'||r==='SL'){const first=firstTradeAmounts(acc.plan);const amt=r==='TP'?first.tp:-first.sl;amtMap[d.k]=amt;eq+=amt;}});
+  const acc=getActive();if(!acc)return;const stats=computeStats(acc,acc.filter);const days=getDaysForAccount(acc);
+  let csv='\uFEFFنماد,تاریخ,تاریخ شمسی,روز هفته,روند,وضعیت,سود/ضرر,انضباط,یادداشت\n';
+  const amtMap={};
+  days.forEach(d=>{if(d.isHol)return;const entry=acc.days[d.k]||{};const r=entry.result||'';if(r==='TP'||r==='SL'){const tr=stats.trades.find(x=>x.k===d.k);if(tr)amtMap[d.k]=tr.amount;}});
   days.forEach(d=>{
     const entry=acc.days[d.k]||{};const isH=d.isHol,tr=isH?'':(entry.trend||''),r=isH?'':(entry.result||'');
     const n=entry.notes;let nT='';if(n)nT=(n.text||'')+(n.images&&n.images.length?` [${n.images.length} عکس]`:'');
@@ -1183,7 +1757,7 @@ function exportCurrentCsv(){
   download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`${acc.name}-${acc.plan.symbol}-${todayStr()}.csv`);
   toast(t('toast_csvDone'));
 }
-function exportCurrentJson(){const acc=getActive();const data={version:3,exportedAt:new Date().toISOString(),type:'single-account',account:acc};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`${acc.name}-backup-${todayStr()}.json`);toast(t('toast_backupDone'));}
+function exportCurrentJson(){const acc=getActive();if(!acc)return;const data={version:3,exportedAt:new Date().toISOString(),type:'single-account',account:acc};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`${acc.name}-backup-${todayStr()}.json`);toast(t('toast_backupDone'));}
 function exportAllJson(){const data={version:3,exportedAt:new Date().toISOString(),type:'full-backup',store:store};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`bt-app-full-backup-${todayStr()}.json`);toast(t('toast_fullBackupDone'));}
 function importFromFile(file,mode){
   const r=new FileReader();
@@ -1269,6 +1843,8 @@ function openAccountModal(id){
   const acc=id?getById(id):null;
   const a=acc||{name:'',icon:'📊',type:'demo',plan:defaultPlan(),rules:defaultRules(),startDate:daysAgo(30),endDate:todayStr()};
   const p=a.plan;
+  const startVal=a.startDate||daysAgo(30);
+  const endVal=a.endDate||todayStr();
   const symOpts=Object.keys(SYMBOLS).map(k=>`<option value="${k}"${k===p.symbol?' selected':''}>${k} — ${symbolLabel(k)}</option>`).join('');
   const modal=document.getElementById('accModal');
   modal.innerHTML=`<div class="am-bg" data-close></div><div class="am-box">
@@ -1276,10 +1852,22 @@ function openAccountModal(id){
     <div class="am-body">
       <div class="form-row"><label>${t('am_name')}</label><input type="text" id="fName" value="${escapeHtml(a.name)}" placeholder="${t('am_namePh')}"></div>
       <div class="form-row"><label>${t('am_icon')}</label><input type="text" id="fIcon" value="${a.icon}" maxlength="4"></div>
-      ${!acc?`<div class="form-row"><label>${t('am_type')}</label><div class="type-grid" id="fTypeGrid">${['backtest','demo','forward','real'].map(tp=>`<button class="type-opt${a.type===tp?' sel':''}" data-type="${tp}"><span class="toi">${TYPE_INFO[tp].icon}</span><span class="tol">${t('type_'+tp)}</span></button>`).join('')}</div></div>`:''}
+      ${!acc?`<div class="form-row"><label>${t('am_type')}</label><div class="type-grid" id="fTypeGrid">${['backtest','demo','forward','real'].map(tp=>`<button class="type-opt${a.type===tp?' sel':''}" data-type="${tp}"><span class="toi">${TYPE_INFO[tp].icon}</span><span class="tol">${t('type_'+tp)}</span><span class="tod">${t('am_type_'+tp+'_d')}</span></button>`).join('')}</div></div>`:''}
       <div id="fDatesWrap" style="${a.type==='backtest'?'display:none':''}">
-        <div class="form-row"><label>${t('am_start')}</label><input type="date" id="fStart" value="${a.startDate||daysAgo(30)}"></div>
-        <div class="form-row"><label>${t('am_end')}</label><input type="date" id="fEnd" value="${a.endDate||todayStr()}"></div>
+        <div class="form-row"><label>${t('am_start')}</label>
+          <div class="dp-input" data-dp-target="fStart">
+            <input type="text" id="fStart" value="${startVal}" readonly placeholder="${t('am_pickDate')}">
+            <span class="dp-hint">📅</span>
+          </div>
+          <div class="f-fa" id="fStartFa">${faDate(startVal)}</div>
+        </div>
+        <div class="form-row"><label>${t('am_end')}</label>
+          <div class="dp-input" data-dp-target="fEnd">
+            <input type="text" id="fEnd" value="${endVal}" readonly placeholder="${t('am_pickDate')}">
+            <span class="dp-hint">📅</span>
+          </div>
+          <div class="f-fa" id="fEndFa">${faDate(endVal)}</div>
+        </div>
       </div>
       <div class="form-row"><label>${t('am_symbol')}</label><select id="fSymbol">${symOpts}</select></div>
       <div class="form-row"><label>${t('am_initial')}</label><input type="number" id="fInitial" value="${p.initial}" min="1" step="10"></div>
@@ -1290,6 +1878,8 @@ function openAccountModal(id){
       <div class="form-row"><label>${t('am_sl')}</label><input type="number" id="fSl" value="${p.slPips}" min="1"></div>
       <div class="form-row"><label>${t('am_pv')}</label><input type="number" id="fPv" value="${p.pipValue}" step="0.01"></div>
       <div class="form-row"><label>${t('am_compound')}</label><select id="fCompound"><option value="0"${!p.compound?' selected':''}>${t('am_no')}</option><option value="1"${p.compound?' selected':''}>${t('am_yes')}</option></select></div>
+      <div class="form-row"><label>${t('am_commission')}</label><input type="number" id="fCommission" value="${p.commission||0}" min="0" step="0.01"></div>
+      <div class="form-row"><label>${t('am_spread')}</label><input type="number" id="fSpread" value="${p.spread||0}" min="0" step="0.1"></div>
       <div class="form-row"><label>${t('am_ddWarn')}</label><select id="fDDWarn"><option value="1"${a.rules.ddWarn.enabled?' selected':''}>${t('am_on')}</option><option value="0"${!a.rules.ddWarn.enabled?' selected':''}>${t('am_off')}</option></select></div>
       <div class="form-row"><label>${t('am_ddThresh')}</label><input type="number" id="fDDThresh" value="${a.rules.ddWarn.threshold}" min="1" max="50"></div>
       <div class="form-row"><label>${t('am_maxLoss')}</label><input type="number" id="fMaxLoss" value="${a.rules.capacity.maxLossPct}" min="1" max="100"></div>
@@ -1299,6 +1889,18 @@ function openAccountModal(id){
   </div>`;
   modal.hidden=false;
   modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{modal.hidden=true;editingAccountId=null;}));
+  modal.querySelectorAll('.dp-input').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const tid=el.dataset.dpTarget;
+      const inp=document.getElementById(tid);
+      if(!inp)return;
+      openDatePicker(inp.value,d=>{
+        inp.value=d;
+        const fa=document.getElementById(tid+'Fa');
+        if(fa)fa.textContent=faDate(d);
+      });
+    });
+  });
   if(!acc){
     modal.querySelectorAll('#fTypeGrid .type-opt').forEach(b=>{
       b.addEventListener('click',()=>{
@@ -1320,7 +1922,7 @@ function saveAccountFromModal(){
   const name=document.getElementById('fName').value.trim();
   if(!name){toast(t('toast_nameRequired'),'warning');return;}
   const icon=document.getElementById('fIcon').value.trim()||'📊';
-  const plan={symbol:document.getElementById('fSymbol').value,initial:parseFloat(document.getElementById('fInitial').value)||50,lot:parseFloat(document.getElementById('fLot').value)||0.05,tpPips:parseFloat(document.getElementById('fTp').value)||20,slPips:parseFloat(document.getElementById('fSl').value)||10,pipValue:parseFloat(document.getElementById('fPv').value)||10,mode:document.getElementById('fMode').value,riskPct:parseFloat(document.getElementById('fRisk').value)||1,compound:document.getElementById('fCompound').value==='1'};
+  const plan={symbol:document.getElementById('fSymbol').value,initial:parseFloat(document.getElementById('fInitial').value)||50,lot:parseFloat(document.getElementById('fLot').value)||0.05,tpPips:parseFloat(document.getElementById('fTp').value)||20,slPips:parseFloat(document.getElementById('fSl').value)||10,pipValue:parseFloat(document.getElementById('fPv').value)||10,mode:document.getElementById('fMode').value,riskPct:parseFloat(document.getElementById('fRisk').value)||1,compound:document.getElementById('fCompound').value==='1',commission:parseFloat(document.getElementById('fCommission').value)||0,spread:parseFloat(document.getElementById('fSpread').value)||0};
   const rules={ddWarn:{enabled:document.getElementById('fDDWarn').value==='1',threshold:parseFloat(document.getElementById('fDDThresh').value)||5},capacity:{enabled:true,maxLossPct:parseFloat(document.getElementById('fMaxLoss').value)||10,maxTrades:parseFloat(document.getElementById('fMaxTrades').value)||20}};
   const stEl=document.getElementById('fStart'),enEl=document.getElementById('fEnd');
   if(editingAccountId){
@@ -1361,7 +1963,6 @@ function renderReviewsModal(){
     if(!document.getElementById('screen-welcome').hidden)renderWelcome();
   });
 }
-
 /* ═══ AUTH SCREENS ═══ */
 let authMode='login',loginErr='',loginVals={u:'',p:''};
 function langSwitchHtml(){return `<div class="lang-switch"><button data-lang="fa" class="${LANG==='fa'?'on':''}">فارسی</button><button data-lang="en" class="${LANG==='en'?'on':''}">English</button></div>`;}
@@ -1390,10 +1991,13 @@ function enterApp(){
   document.getElementById('main-app').hidden=false;
   loadStore();
   if(store.theme==='light')document.body.classList.add('light');
-  setView('accounts');
+  else document.body.classList.remove('light');
+  document.body.classList.toggle('hide-help',store.settings.showHelp===false);
+  setView('home');
   setupPWA();
 }
 function setupPWA(){
+  if(document.querySelector('link[rel="manifest"]'))return;
   try{
     const iconSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#1a6e3a"/><stop offset="100%" stop-color="#52e08a"/></linearGradient></defs><rect x="10" y="10" width="100" height="100" rx="26" fill="url(#g)"/><path d="M28 78 L48 55 L65 66 L92 34" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="34" r="7" fill="#fff"/></svg>`;
     const iconUri='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(iconSvg)));
@@ -1409,23 +2013,40 @@ function setupPWA(){
 function applyLanguage(){
   document.documentElement.lang=LANG;
   document.documentElement.dir=LANG==='fa'?'rtl':'ltr';
-  const st=document.getElementById('splashTitle'),ss=document.getElementById('splashSub'),hs=document.getElementById('hdrSub'),hl=document.getElementById('hdrLang'),kh=document.getElementById('kbdHint');
+  const st=document.getElementById('splashTitle'),ss=document.getElementById('splashSub'),hs=document.getElementById('hdrSub'),kh=document.getElementById('kbdHint');
   if(st)st.textContent=t('appTitle');
   if(ss)ss.textContent=t('appSub');
   if(hs)hs.textContent=t('headerSub');
-  if(hl)hl.textContent=LANG==='fa'?'EN':'فا';
   if(kh)kh.innerHTML=t('kbd_html');
   document.querySelectorAll('.app-nav button').forEach(b=>{const s=b.querySelector('span:last-child');if(s)s.textContent=t('nav_'+b.dataset.view);});
-  document.querySelectorAll('.note-modal,.help-modal,.acc-modal,.reviews-modal').forEach(m=>m.hidden=true);
+  document.querySelectorAll('.note-modal,.help-modal,.acc-modal,.reviews-modal,.dp-modal,.privacy-modal,.week-modal').forEach(m=>m.hidden=true);
   if(!document.getElementById('screen-welcome').hidden)renderWelcome();
   if(!document.getElementById('screen-login').hidden)renderLogin();
   if(!document.getElementById('main-app').hidden)renderCurrentView();
 }
 function setLang(l){LANG=l;localStorage.setItem('bt-lang',l);applyLanguage();}
 
+/* ═══ RESET ALL (fixed) ═══ */
+function doResetAll(){
+  if(!confirm(t('toast_resetAll1')))return;
+  if(!confirm(t('toast_resetAll2')))return;
+  if(_saveTimer){clearTimeout(_saveTimer);_saveTimer=null;}
+  const emptyStore=defaultStore();
+  emptyStore.accounts=[];
+  emptyStore.activeAccountId=null;
+  emptyStore.settings=Object.assign({},store.settings);
+  emptyStore.theme=store.theme;
+  store=emptyStore;
+  homeCardIndex=0;
+  _daysCache={};_statsCache={};_infoCache={};
+  try{localStorage.setItem(K_STORE,JSON.stringify(emptyStore));}catch(e){}
+  weeklySelectedWeek=null;
+  setView('home');
+  toast(t('toast_resetDone'),'info');
+}
+
 /* ═══ EVENTS (delegated) ═══ */
 function bindEvents(){
-  // welcome
   document.getElementById('screen-welcome').addEventListener('click',e=>{
     const l=e.target.closest('[data-lang]');if(l){setLang(l.dataset.lang);return;}
     const a=e.target.closest('[data-act]');if(!a)return;
@@ -1433,7 +2054,6 @@ function bindEvents(){
     else if(a.dataset.act==='reviews')openReviews();
     else if(a.dataset.act==='skip'){setAuth({loggedIn:true,username:LANG==='fa'?'مهمان':'Guest',guest:true,loggedInAt:new Date().toISOString()});enterApp();}
   });
-  // login
   const scrLogin=document.getElementById('screen-login');
   scrLogin.addEventListener('input',e=>{
     if(e.target.id==='loginUser')loginVals.u=e.target.value;
@@ -1462,19 +2082,13 @@ function bindEvents(){
       }
     }
   });
-  // nav
   document.querySelectorAll('.app-nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-  // header lang
-  document.getElementById('hdrLang').addEventListener('click',()=>setLang(LANG==='fa'?'en':'fa'));
-  // global help
   document.addEventListener('click',e=>{const h=e.target.closest('[data-help]');if(h){e.preventDefault();showHelp(h.dataset.help);}});
-  // record
   const vr=document.getElementById('view-record');
   vr.addEventListener('input',e=>{
     if(e.target.id==='recSearch'){clearTimeout(window._sTimer);const v=e.target.value;window._sTimer=setTimeout(()=>{searchQuery=v.trim();renderRecList();},250);}
   });
   vr.addEventListener('change',e=>{
-    if(e.target.id==='recImportFile'){if(e.target.files[0])importFromFile(e.target.files[0],'single');e.target.value='';return;}
     if(e.target.classList.contains('doneChk')){
       const row=e.target.closest('.row'),k=row.dataset.k;const acc=getActive();
       if(!acc.days[k])acc.days[k]={};
@@ -1486,11 +2100,7 @@ function bindEvents(){
     const act=e.target.closest('[data-action]');
     if(act){
       const a=act.dataset.action;
-      if(a==='exportCsv')exportCurrentCsv();
-      else if(a==='exportJson')exportCurrentJson();
-      else if(a==='importBtn'){const f=document.getElementById('recImportFile');if(f)f.click();}
-      else if(a==='reset'){const acc=getActive();if(confirm(t('rec_resetConfirm',{name:acc.name}))){acc.days={};saveStore();renderRecList();updateRecHeader();toast(t('toast_deleted'),'info');}}
-      else if(a==='jump'){const input=prompt(t('jumpPrompt'));if(!input)return;const row=document.querySelector(`#recList .row[data-k="${input.trim()}"]`);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});focusedRowKey=input.trim();toast(t('toast_wentTo',{d:input}));}else toast(t('toast_dateNotFound'),'warning');}
+      if(a==='jump'){const input=prompt(t('jumpPrompt'));if(!input)return;const row=document.querySelector(`#recList .row[data-k="${input.trim()}"]`);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});focusedRowKey=input.trim();toast(t('toast_wentTo',{d:input}));}else toast(t('toast_dateNotFound'),'warning');}
       return;
     }
     const chip=e.target.closest('.filter-chip');
@@ -1504,31 +2114,39 @@ function bindEvents(){
     const tb=e.target.closest('.tr-mini button');
     if(tb){const tr=tb.dataset.t;if(!acc.days[k])acc.days[k]={};if(acc.days[k].trend===tr)delete acc.days[k].trend;else acc.days[k].trend=tr;saveStore();updateRow(k);return;}
     const btn=e.target.closest('.btn');
-    if(btn){const r=btn.dataset.r;if((r==='TP'||r==='SL')&&(!acc.days[k]||!acc.days[k].trend)){toast(t('toast_firstTrend'),'warning');return;}if(!acc.days[k])acc.days[k]={};if(acc.days[k].result===r){delete acc.days[k].result;delete acc.days[k].done;}else{acc.days[k].result=r;acc.days[k].done=true;}saveStore();row.classList.toggle('on',!!(acc.days[k].done||acc.days[k].result));row.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',acc.days[k].result===b.dataset.r));updateRecHeader();return;}
+    if(btn){
+      const r=btn.dataset.r;
+      if((r==='TP'||r==='SL')&&(!acc.days[k]||!acc.days[k].trend)){toast(t('toast_firstTrend'),'warning');return;}
+      if((r==='TP'||r==='SL')&&acc.plan.slPips>0&&acc.plan.tpPips/acc.plan.slPips<1&&!window._rrWarned){window._rrWarned=true;toast(t('rec_rr_warn'),'warning');setTimeout(()=>{window._rrWarned=false;},4000);}
+      if(!acc.days[k])acc.days[k]={};
+      if(acc.days[k].result===r){delete acc.days[k].result;delete acc.days[k].done;}else{acc.days[k].result=r;acc.days[k].done=true;}
+      saveStore();
+      row.classList.toggle('on',!!(acc.days[k].done||acc.days[k].result));
+      row.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',acc.days[k].result===b.dataset.r));
+      updateRecHeader();
+      return;
+    }
   });
-  // results
   const vres=document.getElementById('view-results');
   vres.addEventListener('click',e=>{
     const act=e.target.closest('[data-action]');if(!act)return;
-    const a=act.dataset.action;const acc=getActive();
-    if(a==='applyFilter'){acc.filter.from=document.getElementById('rFrom').value;acc.filter.to=document.getElementById('rTo').value;saveStore();updateResultsDisplay();toast(t('toast_filterApplied'));}
-    else if(a==='clearFilter'){acc.filter={from:'',to:''};document.getElementById('rFrom').value='';document.getElementById('rTo').value='';document.getElementById('rFromFa').textContent='';document.getElementById('rToFa').textContent='';saveStore();updateResultsDisplay();toast(t('toast_filterCleared'),'info');}
+    const a=act.dataset.action;const acc=getActive();if(!acc)return;
+    if(a==='applyFilter'){acc.filter.from=document.getElementById('rFrom').value;acc.filter.to=document.getElementById('rTo').value;saveStore();updateResultsDisplay();renderWeeklyGrid();toast(t('toast_filterApplied'));}
+    else if(a==='clearFilter'){acc.filter={from:'',to:''};document.getElementById('rFrom').value='';document.getElementById('rTo').value='';document.getElementById('rFromFa').textContent='';document.getElementById('rToFa').textContent='';saveStore();updateResultsDisplay();renderWeeklyGrid();toast(t('toast_filterCleared'),'info');}
   });
   vres.addEventListener('change',e=>{
     if(e.target.id==='rFrom'){const v=document.getElementById('rFromFa');if(v)v.textContent=e.target.value?faDate(e.target.value):'';}
     if(e.target.id==='rTo'){const v=document.getElementById('rToFa');if(v)v.textContent=e.target.value?faDate(e.target.value):'';}
   });
-  // accounts
   const vacc=document.getElementById('view-accounts');
   vacc.addEventListener('click',e=>{
     const add=e.target.closest('[data-action="add"]');
     if(add){openAccountModal(null);return;}
     const edit=e.target.closest('[data-edit]');
-    if(edit){openAccountModal(edit.dataset.edit);return;}
+    if(edit){e.stopPropagation();openAccountModal(edit.dataset.edit);return;}
     const card=e.target.closest('.acc-card');
-    if(card){switchAccount(card.dataset.acc);setView('home');}
+    if(card){switchAccount(card.dataset.acc);setView('record');}
   });
-  // settings
   const vs=document.getElementById('view-settings');
   vs.addEventListener('click',e=>{
     const l=e.target.closest('[data-lang]');if(l){setLang(l.dataset.lang);return;}
@@ -1536,31 +2154,33 @@ function bindEvents(){
     const a=act.dataset.action;
     if(a==='logout'){if(!confirm(t('toast_logoutConfirm')))return;clearAuth();location.reload();}
     else if(a==='reviews')openReviews();
+    else if(a==='privacy')openPrivacy();
+    else if(a==='sub'){toast(LANG==='fa'?'اشتراک ویژه به‌زودی فعال می‌شه 💎':'Premium coming soon 💎','info');}
     else if(a==='exportAll')exportAllJson();
     else if(a==='importAll'){const inp=document.createElement('input');inp.type='file';inp.accept='.json';inp.onchange=ev=>{if(ev.target.files[0])importFromFile(ev.target.files[0],'full');};inp.click();}
-    else if(a==='resetAll'){if(!confirm(t('toast_resetAll1')))return;if(!confirm(t('toast_resetAll2')))return;localStorage.removeItem(K_STORE);location.reload();}
+    else if(a==='resetAll'){doResetAll();}
   });
   vs.addEventListener('change',e=>{
     const id=e.target.id;
     if(id==='setTheme'){const isLight=e.target.checked;document.body.classList.toggle('light',isLight);store.theme=isLight?'light':'dark';saveStore();}
-    else if(id==='setShowHelp'){store.settings.showHelp=e.target.checked;saveStore();toast(e.target.checked?t('toast_helpOn'):t('toast_helpOff'),'info');}
+    else if(id==='setShowHelp'){store.settings.showHelp=e.target.checked;document.body.classList.toggle('hide-help',!e.target.checked);saveStore();toast(e.target.checked?t('toast_helpOn'):t('toast_helpOff'),'info');}
     else if(id==='setDDWarn'){store.settings.ddWarn=e.target.checked;saveStore();toast(e.target.checked?t('toast_ddOn'):t('toast_ddOff'),'info');}
     else if(id==='setDDThresh'){store.settings.ddThresh=parseFloat(e.target.value)||5;saveStore();}
     else if(id==='setCap'){store.settings.capacity=e.target.checked;saveStore();toast(e.target.checked?t('toast_capOn'):t('toast_capOff'),'info');}
   });
-  // keyboard shortcuts (record)
   let kbdTimeout;
   document.addEventListener('keydown',e=>{
     if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
     if(document.getElementById('main-app').hidden)return;
-    if(!document.getElementById('noteModal').hidden||!document.getElementById('helpModal').hidden||!document.getElementById('accModal').hidden||!document.getElementById('reviewsModal').hidden)return;
+    if(!document.getElementById('noteModal').hidden||!document.getElementById('helpModal').hidden||!document.getElementById('accModal').hidden||!document.getElementById('reviewsModal').hidden||!document.getElementById('dpModal').hidden||!document.getElementById('privacyModal').hidden||!document.getElementById('weekModal').hidden)return;
     if(currentView!=='record')return;
-    const acc=getActive();
+    const acc=getActive();if(!acc)return;
     if(['t','s','n','T','S','N'].includes(e.key)){
       let k=focusedRowKey;if(!k){const fr=document.querySelector('#recList .row:not(.holiday)');if(fr)k=fr.dataset.k;}
       if(!k)return;const days=getDaysForAccount(acc);const d=days.find(x=>x.k===k);if(!d||d.isHol)return;
       const r=e.key.toLowerCase()==='t'?'TP':(e.key.toLowerCase()==='s'?'SL':'NT');
       if((r==='TP'||r==='SL')&&(!acc.days[k]||!acc.days[k].trend)){toast(t('toast_firstTrend'),'warning');return;}
+      if((r==='TP'||r==='SL')&&acc.plan.slPips>0&&acc.plan.tpPips/acc.plan.slPips<1&&!window._rrWarned){window._rrWarned=true;toast(t('rec_rr_warn'),'warning');setTimeout(()=>{window._rrWarned=false;},4000);}
       if(!acc.days[k])acc.days[k]={};
       if(acc.days[k].result===r){delete acc.days[k].result;delete acc.days[k].done;}else{acc.days[k].result=r;acc.days[k].done=true;}
       saveStore();const row=document.querySelector(`#recList .row[data-k="${k}"]`);
@@ -1581,12 +2201,11 @@ function bindEvents(){
     }
     if(e.key==='Escape'){focusedRowKey=null;document.querySelectorAll('#recList .row').forEach(r=>r.classList.remove('focused'));}
   });
-  // resize
   let rt;
   window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
     if(document.getElementById('main-app').hidden)return;
     if(currentView==='results')updateResultsDisplay();
-    else if(currentView==='home'){const acc=store.accounts[homeCardIndex];if(acc){const s=computeStats(acc,acc.filter);drawChart('homeEquityChart',s.points,s.initial);}}
+    else if(currentView==='home'){const acc=store.accounts[homeCardIndex];if(acc){const s=computeStats(acc,acc.filter);if(!acc.days||!Object.keys(acc.days).length)return;drawChart('homeEquityChart',s.points,s.initial);}}
   },250);});
 }
 
@@ -1601,13 +2220,6 @@ function boot(){
   },1800);
 }
 boot();
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('service-worker.js');
-    });
-  }
 </script>
 </body>
 </html>
