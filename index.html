@@ -8392,5 +8392,1519 @@ if(typeof currentView!=='undefined'&&currentView==='record'){try{renderRecord();
 if(typeof currentView!=='undefined'&&currentView==='accounts'){try{renderAccounts();}catch(err){}}
 })();
 </script>
+  <script>
+/* ═══ BATCH A — Bugs 1-4 + UI v3 + Modal Desc + FAB ═══ */
+(function(){
+'use strict';
+const W=window;
+
+/* ═══ ۱. FEATURE_ACCESS ═══ */
+W.FEATURE_ACCESS={
+  direction:'free',buySellStats:'free',
+  recycleBin:'free',searchAll:'free',bulkDelete:'free',
+  pdfReport:'premium',abCompare:'premium',importCsv:'premium',
+  filterAdvanced:'premium',multiCurrency:'premium',tagAnalysis:'premium',
+  tags:'premium',partialClose:'premium',maeMfe:'premium',
+  advancedStats:'premium',monteCarlo:'premium',benchmark:'premium',
+  positionSizing:'premium',dailyLossLimit:'premium',rMultiple:'premium'
+};
+
+W.hasFeature=function(key){
+  if(W.FEATURE_ACCESS[key]==='free')return true;
+  return isPremium();
+};
+
+/* ═══ ۲. باگ ۴ — Auto-extend endDate ═══ */
+W.getDaysForAccount=function(acc){
+  if(!acc)return[];
+  const today=todayStr();
+  const isBacktest=acc.type==='backtest';
+  let effEnd=acc.endDate||today;
+  if(!isBacktest&&effEnd<today)effEnd=today;
+  const cached=_daysCache[acc.id];
+  if(cached&&cached._effEnd===effEnd)return cached;
+  const arr=[];
+  const dayMs=86400000;
+  if(isBacktest){
+    for(let tt=START;tt<=END;tt+=dayMs){
+      const d=new Date(tt),k=d.toISOString().slice(0,10),dow=d.getUTCDay();
+      const isHol=dow===0||dow===6||KNOWN_HOLIDAYS.includes(k);
+      const{srv,irn}=info(d);
+      arr.push({k,dow,isHol,srv:hh(srv),irn:hh(irn)});
+    }
+  }else{
+    const startStr=acc.startDate||daysAgo(30);
+    const start=new Date(startStr+'T00:00:00Z');
+    const end=new Date(effEnd+'T00:00:00Z');
+    for(let tt=start.getTime();tt<=end.getTime();tt+=dayMs){
+      const d=new Date(tt),k=d.toISOString().slice(0,10),dow=d.getUTCDay();
+      const isHol=dow===0||dow===6;
+      const{srv,irn}=info(d);
+      arr.push({k,dow,isHol,srv:hh(srv),irn:hh(irn)});
+    }
+  }
+  arr._effEnd=effEnd;
+  _daysCache[acc.id]=arr;
+  return arr;
+};
+
+/* ═══ ۳. باگ ۱ — Auto-delete empty trades ═══ */
+W.normalizeDays=function(acc){
+  if(!acc||!acc.days)return false;
+  let changed=false;
+  for(const k in acc.days){
+    const e=acc.days[k];
+    if(!e)continue;
+    if(!Array.isArray(e.trades)){
+      if(e.result||e.trend||e.notes||e.disc||e.tags||e.partialClose||e.mae||e.mfe||e.done){
+        acc.days[k]={trades:[{trend:e.trend,result:e.result,disc:e.disc,notes:e.notes,tags:e.tags,partialClose:e.partialClose,mae:e.mae,mfe:e.mfe,done:e.done}]};
+        changed=true;
+      }
+      continue;
+    }
+    const before=e.trades.length;
+    e.trades=e.trades.filter(t=>{
+      if(!t)return false;
+      return t.result||t.trend||t.direction||t.notes||t.disc||t.done||
+        (t.tags&&Object.keys(t.tags).length)||
+        (t.partialClose&&Object.keys(t.partialClose).length)||
+        t.mae||t.mfe;
+    });
+    if(e.trades.length!==before)changed=true;
+    if(e.trades.length===0){delete acc.days[k];changed=true;}
+  }
+  return changed;
+};
+
+/* ═══ ۴. باگ ۱ — deleteTrade helper ═══ */
+W.deleteTrade=function(k,ti){
+  const acc=getActive();
+  if(!acc)return false;
+  const trades=getDayTrades(acc.days[k]||{});
+  if(ti<0||ti>=trades.length)return false;
+  trades.splice(ti,1);
+  setDayTrades(acc,k,trades);
+  saveStore();
+  updateRow(k);
+  updateRecHeader();
+  return true;
+};
+
+/* ═══ ۵. باگ ۲ — computeStats با direction ═══ */
+W.computeStats=function(acc,filter){
+  filter=filter||acc.filter||{from:'',to:''};
+  const ck=acc.id+'|'+(filter.from||'')+'|'+(filter.to||'');
+  if(_statsCache[ck])return _statsCache[ck];
+  const p=acc.plan;
+  const initial=parseFloat(p.initial)||0;
+  const mode=p.mode||'lot';
+  const compound=!!p.compound;
+  const commission=parseFloat(p.commission)||0;
+  const spread=parseFloat(p.spread)||0;
+  const lot=parseFloat(p.lot)||0;
+  const tpPips=parseFloat(p.tpPips)||0;
+  const slPips=parseFloat(p.slPips)||0;
+  const pv=parseFloat(p.pipValue)||10;
+  const riskPct=parseFloat(p.riskPct)||1;
+  const days=getDaysForAccount(acc);
+  const dayMs=86400000;
+  const today=todayStr();
+  let rangeStart,rangeEnd;
+  if(acc.type==='backtest'){rangeStart=START;rangeEnd=END;}
+  else{
+    rangeStart=Date.parse((acc.startDate||daysAgo(30))+'T00:00:00Z');
+    let effEnd=acc.endDate||today;
+    if(effEnd<today)effEnd=today;
+    rangeEnd=Date.parse(effEnd+'T00:00:00Z');
+  }
+  const startDay=Math.floor(rangeStart/dayMs);
+  const endDay=Math.floor(rangeEnd/dayMs);
+  const totalDays=Math.max(1,endDay-startDay+1);
+  let tradingDays=0;
+  for(let dayIdx=startDay;dayIdx<=endDay;dayIdx++){
+    const dow=(dayIdx+4)%7;
+    if(dow!==0&&dow!==6){
+      const k=new Date(dayIdx*dayMs).toISOString().slice(0,10);
+      if(!KNOWN_HOLIDAYS.includes(k))tradingDays++;
+    }
+  }
+  let equity=initial;
+  const points=[{x:0,y:initial,k:'start'}];
+  let idx=0,tpSum=0,slSum=0,tpCount=0,slCount=0,ntCount=0,tested=0;
+  let peak=initial,maxDD=0,maxDDVal=0,curW=0,curL=0,maxW=0,maxL=0;
+  const monthPL={};
+  const dowStats=Array.from({length:7},()=>({tp:0,sl:0,nt:0,pl:0}));
+  const discStats={yes:{total:0,tp:0,sl:0,pl:0},no:{total:0,tp:0,sl:0,pl:0},unset:{total:0,tp:0,sl:0,pl:0}};
+  let bullTP=0,bullSL=0,bullNT=0,bullPL=0,bearTP=0,bearSL=0,bearNT=0,bearPL=0;
+  let buyTP=0,buySL=0,buyNT=0,buyPL=0,sellTP=0,sellSL=0,sellNT=0,sellPL=0;
+  const returns=[],rMultiples=[],trades=[];
+  const tradeAmtMap={},tradeDetailsMap={};
+  const keys=Object.keys(acc.days||{}).sort();
+  for(const k of keys){
+    if(filter.from&&k<filter.from)continue;
+    if(filter.to&&k>filter.to)continue;
+    const dayIdx=Math.floor(Date.parse(k+'T00:00:00Z')/dayMs);
+    const dow=(dayIdx+4)%7;
+    if(dow===0||dow===6||KNOWN_HOLIDAYS.includes(k))continue;
+    const entry=acc.days[k];
+    const dayTrades=getDayTrades(entry);
+    if(!dayTrades.length)continue;
+    if(dayTrades.some(t=>t.result||t.done))tested++;
+    for(let ti=0;ti<dayTrades.length;ti++){
+      const trade=dayTrades[ti];
+      const r=trade.result||'';
+      const tr=trade.trend||'';
+      const dr=trade.direction||'';
+      const dv=trade.disc||0;
+      if(r==='NT'){
+        ntCount++;dowStats[dow].nt++;
+        if(tr==='bull')bullNT++;else if(tr==='bear')bearNT++;
+        if(dr==='buy')buyNT++;else if(dr==='sell')sellNT++;
+        continue;
+      }
+      if(r!=='TP'&&r!=='SL')continue;
+      let amount,riskAmount;
+      if(mode==='lot'){
+        const baseAmt=(r==='TP')?tpPips*lot*pv:-(slPips*lot*pv);
+        const spreadCost=spread*lot*pv;
+        amount=baseAmt-spreadCost-commission;
+        riskAmount=slPips*lot*pv+spreadCost+commission;
+      }else{
+        const base=compound?Math.max(equity,0):initial;
+        const maxLoss=base*riskPct/100;
+        riskAmount=maxLoss;
+        const ratio=slPips>0?(tpPips/slPips):0;
+        const baseAmt=(r==='TP')?maxLoss*ratio:-maxLoss;
+        amount=baseAmt;
+      }
+      const pc=trade.partialClose;
+      let effectiveAmount=amount;
+      if(pc&&typeof pc==='object'){
+        let weightedSum=0,weightedPct=0;
+        ['tp1','tp2','tp3'].forEach(kk=>{
+          const cell=pc[kk];
+          if(cell&&cell.pct>0&&cell.hit){
+            const portion=riskAmount*(cell.pct/100);
+            const pctGain=cell.rr!=null?cell.rr:(tpPips/slPips||0);
+            weightedSum+=portion*pctGain;
+            weightedPct+=cell.pct;
+          }
+        });
+        if(weightedPct>0){
+          const remainingPct=100-weightedPct;
+          const baseRemain=amount*(remainingPct/100);
+          effectiveAmount=weightedSum+baseRemain;
+        }
+      }
+      const rMult=riskAmount>0?effectiveAmount/riskAmount:(r==='TP'?1:-1);
+      rMultiples.push(rMult);
+      const prevEq=equity;
+      const retPct=prevEq>0?(effectiveAmount/prevEq):0;
+      returns.push(retPct);
+      equity+=effectiveAmount;
+      idx++;
+      points.push({x:idx,y:equity,k:k});
+      trades.push({k:k,result:r,amount:effectiveAmount,rawAmount:amount,rMult,dow,trend:tr,direction:dr,disc:dv,tags:trade.tags||null,mae:trade.mae,mfe:trade.mfe});
+      tradeAmtMap[k]=(tradeAmtMap[k]||0)+effectiveAmount;
+      if(!tradeDetailsMap[k])tradeDetailsMap[k]=[];
+      tradeDetailsMap[k].push({result:r,amount:effectiveAmount,rMult,idx:ti});
+      if(r==='TP'){tpSum+=effectiveAmount;tpCount++;curW++;curL=0;if(curW>maxW)maxW=curW;}
+      else{slSum+=effectiveAmount;slCount++;curL++;curW=0;if(curL>maxL)maxL=curL;}
+      if(equity>peak)peak=equity;
+      const dd=peak>0?(peak-equity)/peak*100:0;
+      if(dd>maxDD){maxDD=dd;maxDDVal=peak-equity;}
+      const m=k.slice(0,7);
+      monthPL[m]=(monthPL[m]||0)+effectiveAmount;
+      if(r==='TP')dowStats[dow].tp++;else dowStats[dow].sl++;
+      dowStats[dow].pl+=effectiveAmount;
+      const bucket=dv===1?'yes':dv===2?'no':'unset';
+      discStats[bucket].total++;
+      if(r==='TP')discStats[bucket].tp++;else discStats[bucket].sl++;
+      discStats[bucket].pl+=effectiveAmount;
+      if(tr==='bull'){if(r==='TP')bullTP++;else bullSL++;bullPL+=effectiveAmount;}
+      else if(tr==='bear'){if(r==='TP')bearTP++;else bearSL++;bearPL+=effectiveAmount;}
+      if(dr==='buy'){if(r==='TP')buyTP++;else buySL++;buyPL+=effectiveAmount;}
+      else if(dr==='sell'){if(r==='TP')sellTP++;else sellSL++;sellPL+=effectiveAmount;}
+    }
+  }
+  let finalPeak=initial;
+  for(let _i=0;_i<points.length;_i++)if(points[_i].y>finalPeak)finalPeak=points[_i].y;
+  const lastEq=points[points.length-1].y;
+  const curDD=finalPeak>0?(finalPeak-lastEq)/finalPeak*100:0;
+  const totalTrades=tpCount+slCount;
+  const net=tpSum+slSum;
+  const avgWin=tpCount>0?tpSum/tpCount:0;
+  const avgLoss=slCount>0?Math.abs(slSum)/slCount:0;
+  const wr=totalTrades>0?tpCount/totalTrades:0;
+  const pf=slSum<0?Math.abs(tpSum/slSum):(tpSum>0?Infinity:0);
+  const expectancy=totalTrades>0?net/totalTrades:0;
+  const avgR=rMultiples.length?rMultiples.reduce((a,b)=>a+b,0)/rMultiples.length:0;
+  const totalR=rMultiples.reduce((a,b)=>a+b,0);
+  const winR=rMultiples.filter(x=>x>0);
+  const lossR=rMultiples.filter(x=>x<=0);
+  const avgWinR=winR.length?winR.reduce((a,b)=>a+b,0)/winR.length:0;
+  const avgLossR=lossR.length?Math.abs(lossR.reduce((a,b)=>a+b,0)/lossR.length):0;
+  const tradesPerYear=trades.length>0?Math.round(trades.length/(totalDays/365)):252;
+  const sharpe=computeSharpe(returns,tradesPerYear);
+  const sortino=computeSortino(returns,tradesPerYear);
+  const calmar=computeCalmar(returns,maxDD,points,initial,lastEq,tradesPerYear);
+  const tradingDaysCount=trades.length||1;
+  let bhReturn=0;
+  if(trades.length){
+    const dd=tested||trades.length;
+    bhReturn=(Math.pow(1+0.0008,dd)-1)*100;
+  }
+  const rMultMap={};
+  for(const k in tradeDetailsMap)rMultMap[k]=tradeDetailsMap[k].reduce((s,td)=>s+td.rMult,0);
+  const r={
+    initial,final:lastEq,net,tested,
+    tpCount,slCount,ntCount,tpSum,slSum,avgWin,avgLoss,
+    wr,pf,expectancy,
+    points,maxDD,maxDDVal,curDD,maxW,maxL,curW,curL,
+    monthPL,dowStats,discStats,
+    bullTP,bullSL,bullNT,bullPL,bearTP,bearSL,bearNT,bearPL,
+    buyTP,buySL,buyNT,buyPL,sellTP,sellSL,sellNT,sellPL,
+    days:_daysCache[acc.id]||null,
+    totalDays,tradingDays,
+    trades,rMultMap,tradeAmtMap,tradeDetailsMap,
+    rMultiples,avgR,totalR,avgWinR,avgLossR,
+    sharpe,sortino,calmar,bhReturn,tradingDaysCount
+  };
+  _statsCache[ck]=r;
+  return r;
+};
+
+/* ═══ ۶. CSS — کارت v3 + FAB ═══ */
+const style=document.createElement('style');
+style.textContent=`
+/* ═══ TRADE CARD v3 ═══ */
+.trade-card{background:var(--card2);border:1.5px solid var(--bd2);border-radius:20px;padding:16px 14px 14px;margin:0 0 12px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px rgba(0,0,0,.35);transition:all .2s}
+.trade-card.tp{border-color:rgba(46,204,113,.35);background:linear-gradient(145deg,rgba(46,204,113,.08),rgba(46,204,113,.01));box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(46,204,113,.15),0 8px 24px rgba(46,204,113,.1)}
+.trade-card.sl{border-color:rgba(255,92,92,.35);background:linear-gradient(145deg,rgba(255,92,92,.08),rgba(255,92,92,.01));box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(255,92,92,.15),0 8px 24px rgba(255,92,92,.1)}
+.trade-card.nt{border-color:var(--bd2);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
+.trade-card.pending{border-style:dashed;border-color:var(--bd2)}
+.trade-card.sub{margin-inline-start:12px;border-inline-start-width:2.5px}
+body.light .trade-card{background:#ffffff;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 8px rgba(0,0,0,.05)}
+body.light .trade-card.tp{border-color:rgba(30,169,88,.35);background:linear-gradient(145deg,rgba(30,169,88,.05),rgba(30,169,88,.01));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(30,169,88,.15),0 4px 16px rgba(30,169,88,.08)}
+body.light .trade-card.sl{border-color:rgba(230,57,70,.35);background:linear-gradient(145deg,rgba(230,57,70,.05),rgba(230,57,70,.01));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(230,57,70,.15),0 4px 16px rgba(230,57,70,.08)}
+body.light .trade-card.nt{border-color:#dde3ea;background:linear-gradient(145deg,rgba(0,0,0,.02),rgba(0,0,0,.005))}
+
+.tc-head{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tc-chk{width:22px;height:22px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.tc-date{font-size:16px;font-weight:900;color:var(--t1);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.tc-dfa{font-size:10.5px;color:var(--t4);background:rgba(128,128,128,.1);padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.tc-time{font-size:11px;color:var(--t4);font-variant-numeric:tabular-nums;margin-inline-start:auto;font-weight:600}
+.tc-time small{color:var(--t5)}
+.tc-num{font-size:11px;font-weight:900;color:var(--blue);padding:4px 10px;border-radius:20px;background:rgba(93,173,226,.12);border:1px solid rgba(93,173,226,.32);flex-shrink:0}
+.tc-del{background:transparent;border:1px solid var(--bd2);color:var(--t4);width:30px;height:30px;border-radius:10px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.tc-del:hover{border-color:rgba(255,92,92,.4);color:var(--red);background:rgba(255,92,92,.12)}
+
+.tc-block{margin-bottom:12px}
+.tc-block-lbl{font-size:10px;font-weight:800;color:var(--t5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.tc-block-lbl .dot{width:6px;height:6px;border-radius:50%;background:var(--t5)}
+.tc-block-lbl.trend .dot{background:var(--green)}
+.tc-block-lbl.dir .dot{background:var(--blue)}
+.tc-block-lbl.result .dot{background:var(--orange)}
+.tc-seg{display:flex;gap:6px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.2);border-radius:14px;padding:4px}
+.tc-seg button{flex:1;background:transparent;border:none;color:var(--t4);border-radius:10px;padding:9px 8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;white-space:nowrap;min-width:0}
+.tc-seg button:active{transform:scale(.97)}
+.tc-seg button.bull.on{background:rgba(46,204,113,.12);color:#52e08a;border:1px solid rgba(46,204,113,.32)}
+.tc-seg button.bear.on{background:rgba(255,92,92,.12);color:#ff7a7a;border:1px solid rgba(255,92,92,.32)}
+.tc-seg button.buy.on{background:rgba(93,173,226,.12);color:#7dc3ef;border:1px solid rgba(93,173,226,.32)}
+.tc-seg button.sell.on{background:rgba(243,156,18,.12);color:#ffb84d;border:1px solid rgba(243,156,18,.32)}
+.tc-seg button.tp.on{background:rgba(46,204,113,.12);color:#52e08a;border:1px solid rgba(46,204,113,.32)}
+.tc-seg button.sl.on{background:rgba(255,92,92,.12);color:#ff7a7a;border:1px solid rgba(255,92,92,.32)}
+.tc-seg button.nt.on{background:rgba(128,128,128,.15);color:var(--t2);border:1px solid rgba(128,128,128,.3)}
+body.light .tc-seg button.bull.on{background:rgba(30,169,88,.08);color:#1ea958;border-color:rgba(30,169,88,.28)}
+body.light .tc-seg button.bear.on{background:rgba(230,57,70,.08);color:#d63843;border-color:rgba(230,57,70,.28)}
+body.light .tc-seg button.buy.on{background:rgba(44,127,184,.08);color:#2c7fb8;border-color:rgba(44,127,184,.28)}
+body.light .tc-seg button.sell.on{background:rgba(214,137,16,.08);color:#c47a0f;border-color:rgba(214,137,16,.28)}
+body.light .tc-seg button.tp.on{background:rgba(30,169,88,.08);color:#1ea958;border-color:rgba(30,169,88,.28)}
+body.light .tc-seg button.sl.on{background:rgba(230,57,70,.08);color:#d63843;border-color:rgba(230,57,70,.28)}
+body.light .tc-seg button.nt.on{background:rgba(0,0,0,.05);color:var(--t2);border-color:rgba(0,0,0,.12)}
+
+.tc-secondary{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-top:12px;margin-top:4px;border-top:1px dashed var(--bd2);scrollbar-width:none;-ms-overflow-style:none}
+.tc-secondary::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--bd2);background:rgba(128,128,128,.08);color:var(--t4);border-radius:16px;padding:5px 8px;font-size:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0;transition:all .15s;font-family:inherit}
+.chip:hover{border-color:rgba(93,173,226,.32);color:var(--blue)}
+.chip.has-note{color:var(--orange);border-color:rgba(243,156,18,.4);background:rgba(243,156,18,.12)}
+.chip.disc-yes{color:var(--green);border-color:rgba(46,204,113,.4);background:rgba(46,204,113,.12)}
+.chip.disc-no{color:var(--red);border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.12)}
+.chip.vip{border-color:rgba(201,168,76,.5);color:var(--gold)}
+.chip.vip.on{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.4)}
+.chip.disc-unset{color:var(--t4)}
+
+/* Row focus flash */
+.row.focus-flash,.trade-card.focus-flash{animation:focusFlash 1.2s ease}
+@keyframes focusFlash{0%{background:rgba(46,204,113,.35)}100%{background:transparent}}
+
+/* FAB امروز */
+.today-fab{position:fixed;bottom:94px;right:14px;z-index:900;display:flex;align-items:center;gap:8px;padding:11px 16px;background:linear-gradient(180deg,#52e08a,#2ecc71);color:#0a0e14;border:none;border-radius:30px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(46,204,113,.4),0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1)}
+.today-fab.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.today-fab:active{transform:translateY(0) scale(.95)}
+.today-fab .fab-ico{font-size:15px;line-height:1}
+.today-fab .fab-txt{white-space:nowrap}
+
+/* Modal description */
+.modal-desc{background:rgba(93,173,226,.08);border-inline-start:3px solid var(--blue);padding:10px 12px;border-radius:8px;font-size:11.5px;color:var(--t2);line-height:1.8;margin-bottom:14px}
+body.light .modal-desc{background:rgba(44,127,184,.06)}
+`;
+document.head.appendChild(style);
+
+/* ═══ ۷. buildTradeRow جدید (کارت v3) ═══ */
+W.buildTradeRow=function(acc,d,stats,trade,ti,isSub){
+  trade=trade||{};
+  const isHol=d.isHol;
+  const tr=isHol?'':(trade.trend||'');
+  const dr=isHol?'':(trade.direction||'');
+  const r=isHol?'':(trade.result||'');
+  const isDone=!isHol&&(trade.done||trade.result);
+  const note=trade.notes;
+  const hasNote=note&&((note.text&&note.text.trim())||(note.images&&note.images.length));
+  const dv=trade.disc||0;
+  const hasTags=trade.tags&&Object.keys(trade.tags).length>0;
+  const hasPC=trade.partialClose&&Object.keys(trade.partialClose).length>0;
+  const hasMM=!!(trade.mae||trade.mfe);
+  const cardCls=['trade-card'];
+  if(r==='TP')cardCls.push('tp');
+  else if(r==='SL')cardCls.push('sl');
+  else if(r==='NT')cardCls.push('nt');
+  else if(!isHol)cardCls.push('pending');
+  if(isSub)cardCls.push('sub');
+  const disHol=isHol?' disabled':'';
+  const disRes=(isHol||!tr)?' disabled':'';
+  let rBadge='';
+  if(isPremium()&&(r==='TP'||r==='SL')){
+    const details=stats&&stats.tradeDetailsMap&&stats.tradeDetailsMap[d.k];
+    const td=details&&details[ti];
+    if(td&&typeof td.rMult==='number'){
+      const rr=td.rMult;
+      const rCls=rr>0?'pos':(rr<0?'neg':'nt');
+      rBadge=`<span class="row-r ${rCls}">${LRI}${rr>=0?'+':''}${rr.toFixed(2)}R${PDI}</span>`;
+    }
+  }
+  const header=isSub
+    ?`<span class="tc-num">#${ti+1}</span><span class="tc-time">${d.srv} <small>| ${d.irn}</small></span>`
+    :`<span class="tc-date">${d.k}</span><span class="tc-dfa">${faDate(d.k)}</span><span class="tc-time">${d.srv} <small>| ${d.irn}</small></span>`;
+  const L=(fa,en)=>LANG==='fa'?fa:en;
+  const discText=dv===1?L('طبق پلن','On plan'):dv===2?L('خلاف پلن','Off plan'):L('ثبت نشده','Unset');
+  const discIco=dv===1?'✓':dv===2?'✗':'○';
+  const discCls=dv===1?' disc-yes':dv===2?' disc-no':' disc-unset';
+  const premiumChips=isPremium()
+    ?`<button class="chip vip${hasTags?' on':''}" data-tags>🏷 ${L('تگ‌های معامله','Trade Tags')}</button><button class="chip vip${hasMM?' on':''}" data-mm>📐 MAE/MFE</button><button class="chip vip${hasPC?' on':''}" data-pc>📊 Partial Close</button>`
+    :'';
+  return `<div class="${cardCls.join(' ')}" data-k="${d.k}" data-ti="${ti}">
+    <div class="tc-head">
+      <input type="checkbox" class="tc-chk doneChk"${isDone?' checked':''}${disHol}>
+      ${header}
+      ${rBadge}
+      <button class="tc-del" data-delete-trade>🗑</button>
+    </div>
+    <div class="tc-block">
+      <div class="tc-block-lbl trend"><span class="dot"></span>${L('روند بازار','Market Trend')}</div>
+      <div class="tc-seg">
+        <button class="bull${tr==='bull'?' on':''}" data-t="bull"${disHol}>📈 ${L('صعودی','Bullish')}</button>
+        <button class="bear${tr==='bear'?' on':''}" data-t="bear"${disHol}>📉 ${L('نزولی','Bearish')}</button>
+      </div>
+    </div>
+    <div class="tc-block">
+      <div class="tc-block-lbl dir"><span class="dot"></span>${L('جهت معامله','Trade Direction')}</div>
+      <div class="tc-seg">
+        <button class="buy${dr==='buy'?' on':''}" data-d="buy"${disHol}>🟢 ${L('خرید','Buy')}</button>
+        <button class="sell${dr==='sell'?' on':''}" data-d="sell"${disHol}>🔴 ${L('فروش','Sell')}</button>
+      </div>
+    </div>
+    <div class="tc-block">
+      <div class="tc-block-lbl result"><span class="dot"></span>${L('نتیجه','Result')}</div>
+      <div class="tc-seg">
+        <button class="sl${r==='SL'?' on':''}" data-r="SL"${disRes}>✗ ${t('row_sl')}</button>
+        <button class="tp${r==='TP'?' on':''}" data-r="TP"${disRes}>✓ ${t('row_tp')}</button>
+        <button class="nt${r==='NT'?' on':''}" data-r="NT"${disHol}>— ${t('row_nt')}</button>
+      </div>
+    </div>
+    <div class="tc-secondary">
+      <button class="chip${hasNote?' has-note':''}" data-note>📝 ${L('یادداشت','Note')}</button>
+      <button class="chip${discCls}" data-disc>${discIco} ${discText}</button>
+      ${premiumChips}
+    </div>
+  </div>`;
+};
+
+/* ═══ ۸. buildMultiDayHeader (با direction summary) ═══ */
+W.buildMultiDayHeader=function(acc,d,trades,expanded){
+  const isHol=d.isHol;
+  const tp=trades.filter(t=>t.result==='TP').length;
+  const sl=trades.filter(t=>t.result==='SL').length;
+  const nt=trades.filter(t=>t.result==='NT').length;
+  const allDone=trades.length>0&&trades.every(t=>t.result);
+  const cls=['row','multi-day-header'];
+  if(allDone)cls.push('on');
+  if(isHol)cls.push('holiday');
+  if(d.k===focusedRowKey)cls.push('focused');
+  return `<div class="${cls.join(' ')}" data-k="${d.k}">
+    <label class="chk"><input type="checkbox" class="doneChk"${allDone?' checked':''}${isHol?' disabled':''}></label>
+    <div class="info">
+      <div class="date-line">
+        <span class="date">${d.k}</span>
+        <span class="dfa">${faDate(d.k)}</span>
+        <span class="multi-badge">${trades.length} ${LANG==='fa'?'معامله':'trades'}</span>
+        ${tp?`<span class="mini-badge tp">✓${tp}</span>`:''}
+        ${sl?`<span class="mini-badge sl">✗${sl}</span>`:''}
+        ${nt?`<span class="mini-badge nt">—${nt}</span>`:''}
+      </div>
+      <span class="tm">${d.srv} <small>| ${d.irn}</small></span>
+    </div>
+    <button class="expand-btn" data-toggle-expand>${expanded?'▾':'▸'}</button>
+  </div>`;
+};
+
+/* ═══ ۹. buildRow (بدون تغییر — از buildTradeRow جدید استفاده می‌کند) ═══ */
+W.buildRow=function(acc,d,stats){
+  const entry=acc.days[d.k]||{};
+  const trades=getDayTrades(entry);
+  if(trades.length===0)return buildTradeRow(acc,d,stats,null,0,false);
+  if(trades.length===1)return buildTradeRow(acc,d,stats,trades[0],0,false)+buildAddTradeRow(d);
+  const expanded=expandedDays.has(d.k);
+  let html=buildMultiDayHeader(acc,d,trades,expanded);
+  if(expanded){
+    trades.forEach((tr,i)=>{html+=buildTradeRow(acc,d,stats,tr,i,true);});
+    html+=buildAddTradeRow(d);
+  }
+  return html;
+};
+
+/* ═══ ۱۰. bindEvents برای view-record (نسخه جدید) ═══ */
+const vr=document.getElementById('view-record');
+if(vr&&vr.parentNode){
+  const newVr=vr.cloneNode(true);
+  vr.parentNode.replaceChild(newVr,vr);
+  newVr.addEventListener('click',e=>{
+    const jumpAct=e.target.closest('[data-action="jump"]');
+    if(jumpAct){
+      e.preventDefault();e.stopPropagation();
+      openDatePicker('',(pickedDate)=>{
+        if(!pickedDate)return;
+        const row=document.querySelector(`#recList .row[data-k="${pickedDate}"], #recList .trade-card[data-k="${pickedDate}"]`);
+        if(row){
+          row.scrollIntoView({behavior:'smooth',block:'center'});
+          focusedRowKey=pickedDate;
+          row.classList.add('focus-flash');
+          setTimeout(()=>row.classList.remove('focus-flash'),1200);
+          toast(t('toast_wentTo',{d:pickedDate}));
+        }else toast(t('toast_dateNotFound'),'warning');
+      });
+      return;
+    }
+    const chip=e.target.closest('.filter-chip');
+    if(chip){
+      const f=chip.dataset.filter;
+      currentFilter=(currentFilter===f&&f!=='all')?'all':f;
+      newVr.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('active',x.dataset.filter===currentFilter));
+      renderRecList();
+      return;
+    }
+    if(e.target.closest('[data-add-trade]')){
+      const k=e.target.closest('[data-k]').dataset.k;
+      const acc=getActive();
+      const trades=getDayTrades(acc.days[k]||{});
+      trades.push({});
+      setDayTrades(acc,k,trades);
+      expandedDays.add(k);
+      saveStore();updateRow(k);updateRecHeader();
+      return;
+    }
+    if(e.target.closest('.multi-day-header')){
+      const k=e.target.closest('.row').dataset.k;
+      if(expandedDays.has(k))expandedDays.delete(k);else expandedDays.add(k);
+      updateRow(k);
+      return;
+    }
+    /* Delete trade */
+    const delBtn=e.target.closest('[data-delete-trade]');
+    if(delBtn){
+      const card=delBtn.closest('.trade-card');
+      if(!card)return;
+      const k=card.dataset.k,ti=parseInt(card.dataset.ti||'0');
+      const acc=getActive();
+      const trades=getDayTrades(acc.days[k]||{});
+      if(trades.length<=1){
+        showConfirm({icon:'🗑',title:t('cf_deleteAccount'),message:LANG==='fa'?'این معامله حذف بشه؟':'Delete this trade?',okText:t('cf_ok')}).then(ok=>{
+          if(ok){setDayTrades(acc,k,[]);saveStore();updateRow(k);updateRecHeader();toast(t('toast_deleted'),'info');}
+        });
+      }else{
+        showConfirm({icon:'🗑',title:t('cf_deleteAccount'),message:LANG==='fa'?`این معامله (#${ti+1}) حذف بشه؟`:`Delete trade #${ti+1}?`,okText:t('cf_ok')}).then(ok=>{
+          if(ok){deleteTrade(k,ti);toast(t('toast_deleted'),'info');}
+        });
+      }
+      return;
+    }
+    const card=e.target.closest('.trade-card,.row');
+    if(!card)return;
+    const k=card.dataset.k;
+    const ti=parseInt(card.dataset.ti||'0');
+    const acc=getActive();
+    const days=getDaysForAccount(acc);
+    const dd=days.find(d=>d.k===k);
+    if(!dd||dd.isHol)return;
+    focusedRowKey=k;
+    const ensureTrades=()=>{
+      const trades=getDayTrades(acc.days[k]||{});
+      if(trades.length===0)trades.push({});
+      return trades;
+    };
+    if(e.target.closest('[data-tags]')){openTagModal(k,ti);return;}
+    if(e.target.closest('[data-pc]')){openPartialCloseModal(k,ti);return;}
+    if(e.target.closest('[data-mm]')){openMaeMfeModal(k,ti);return;}
+    if(e.target.closest('[data-note]')){openNote(k,ti);return;}
+    const db=e.target.closest('[data-disc]');
+    if(db){
+      const trades=ensureTrades();
+      const cur=trades[ti].disc||0;
+      const nx=(cur+1)%3;
+      if(nx===0)delete trades[ti].disc;else trades[ti].disc=nx;
+      setDayTrades(acc,k,trades);
+      saveStore();updateRow(k);
+      return;
+    }
+    /* Direction buttons */
+    const drBtn=e.target.closest('[data-d]');
+    if(drBtn){
+      const dVal=drBtn.dataset.d;
+      const trades=ensureTrades();
+      if(trades[ti].direction===dVal)delete trades[ti].direction;
+      else trades[ti].direction=dVal;
+      setDayTrades(acc,k,trades);
+      saveStore();updateRow(k);
+      return;
+    }
+    /* Trend buttons */
+    const tb=e.target.closest('[data-t]');
+    if(tb){
+      const trV=tb.dataset.t;
+      const trades=ensureTrades();
+      if(trades[ti].trend===trV)delete trades[ti].trend;
+      else trades[ti].trend=trV;
+      setDayTrades(acc,k,trades);
+      saveStore();updateRow(k);
+      return;
+    }
+    /* Result buttons */
+    const btn=e.target.closest('[data-r]');
+    if(btn){
+      const rV=btn.dataset.r;
+      const trades=ensureTrades();
+      if((rV==='TP'||rV==='SL')&&!trades[ti].trend){toast(t('toast_firstTrend'),'warning');return;}
+      if((rV==='TP'||rV==='SL')&&acc.plan.slPips>0&&acc.plan.tpPips/acc.plan.slPips<1&&!window._rrWarned){
+        window._rrWarned=true;toast(t('rec_rr_warn'),'warning');
+        setTimeout(()=>{window._rrWarned=false;},4000);
+      }
+      if(trades[ti].result===rV){delete trades[ti].result;delete trades[ti].done;}
+      else{trades[ti].result=rV;trades[ti].done=true;}
+      setDayTrades(acc,k,trades);
+      saveStore();updateRow(k);updateRecHeader();
+      return;
+    }
+  });
+  newVr.addEventListener('change',e=>{
+    if(e.target.classList.contains('doneChk')){
+      const card=e.target.closest('.trade-card,.row');
+      if(!card)return;
+      const k=card.dataset.k;
+      const acc=getActive();
+      const trades=getDayTrades(acc.days[k]||{});
+      if(card.classList.contains('multi-day-header')){
+        trades.forEach(t=>{if(e.target.checked)t.done=true;else{delete t.done;delete t.result;}});
+        setDayTrades(acc,k,trades);
+      }else{
+        const ti=parseInt(card.dataset.ti||'0');
+        if(trades.length===0)trades.push({});
+        if(e.target.checked)trades[ti].done=true;else{delete trades[ti].done;delete trades[ti].result;}
+        setDayTrades(acc,k,trades);
+      }
+      saveStore();updateRow(k);updateRecHeader();
+    }
+  });
+  newVr.addEventListener('input',e=>{
+    if(e.target.id==='recSearch'){
+      clearTimeout(window._sTimer);
+      const v=e.target.value;
+      window._sTimer=setTimeout(()=>{searchQuery=v.trim();renderRecList();},180);
+    }
+  });
+}
+
+/* ═══ ۱۱. Swipe-to-delete برای sub-rows ═══ */
+W._bindSwipeDelete=function(){
+  document.querySelectorAll('.trade-card.sub').forEach(card=>{
+    if(card._swipeBound)return;
+    card._swipeBound=true;
+    let startX=0,startY=0,currentX=0,isDragging=false,vertical=null;
+    card.addEventListener('pointerdown',e=>{
+      if(e.target.closest('button,input,label'))return;
+      startX=e.clientX;startY=e.clientY;currentX=0;isDragging=false;vertical=null;
+      card.style.transition='none';
+    });
+    card.addEventListener('pointermove',e=>{
+      if(startX===0)return;
+      const dx=e.clientX-startX,dy=e.clientY-startY;
+      if(vertical===null){if(Math.abs(dx)>8||Math.abs(dy)>8)vertical=Math.abs(dx)>Math.abs(dy);}
+      if(vertical===false)return;
+      if(Math.abs(dx)>10){
+        isDragging=true;currentX=dx;
+        card.style.transform=`translateX(${dx}px)`;
+        card.style.opacity=Math.abs(dx)>80?'0.6':'1';
+      }
+    });
+    const end=()=>{
+      if(startX===0)return;
+      card.style.transition='transform .3s ease,opacity .3s ease';
+      if(isDragging&&Math.abs(currentX)>80){
+        card.style.transform=`translateX(${currentX>0?'100%':'-100%'})`;
+        card.style.opacity='0';
+        setTimeout(()=>{
+          const k=card.dataset.k,ti=parseInt(card.dataset.ti||'0');
+          deleteTrade(k,ti);
+          toast(t('toast_deleted'),'info');
+        },300);
+      }else{
+        card.style.transform='';
+        card.style.opacity='1';
+      }
+      startX=0;isDragging=false;
+    };
+    card.addEventListener('pointerup',end);
+    card.addEventListener('pointercancel',end);
+  });
+};
+const _origUpdateRow=W.updateRow;
+W.updateRow=function(k){_origUpdateRow(k);setTimeout(()=>W._bindSwipeDelete(),50);};
+
+/* ═══ ۱۲. Modal descriptions ═══ */
+W._modalDescs={
+  fa:{
+    tag:'💡 این تگ‌ها برای هر معامله ذخیره می‌شن و در تحلیل تگ‌ها (تب نتایج) استفاده می‌شن. با پر کردنشون می‌تونی بفهمی کدوم استراتژی، سشن، تایم‌فریم یا حالت روانی برات سودده‌تره.',
+    pc:'💡 بستن پله‌ای معامله — درصد بستن در هر TP و R مربوطه. روی محاسبه سود/ضرر و R-Multiple اثر می‌ذاره.',
+    mm:'💡 حداکثر شناوری معامله (به R) — نشان می‌ده معامله چقدر در ضرر/سود شناور بوده.',
+    note:'💡 یادداشت و عکس چارت برای هر معامله — محلی و شخصی (به نتایج نمی‌ره).'
+  },
+  en:{
+    tag:'💡 These tags are saved per trade and used in Tag Analysis (Results tab). Fill them to see which strategy, session, timeframe or mood works best.',
+    pc:'💡 Scale-out close — percentage closed at each TP and its R. Affects P/L and R-Multiple.',
+    mm:'💡 Max adverse/favorable excursion (in R) — shows how far trade went against/for you.',
+    note:'💡 Note and chart photo per trade — local and private (not in results).'
+  }
+};
+function getModalDesc(type){const d=W._modalDescs[LANG]||W._modalDescs.fa;return d[type]||'';}
+const _origOpenTag=W.openTagModal;
+W.openTagModal=function(k,ti){
+  _origOpenTag(k,ti);
+  setTimeout(()=>{
+    const body=document.querySelector('#tagModal .tm-body');
+    if(body&&!body.querySelector('.modal-desc')){
+      body.insertAdjacentHTML('afterbegin',`<div class="modal-desc">${getModalDesc('tag')}</div>`);
+    }
+  },10);
+};
+const _origOpenPC=W.openPartialCloseModal;
+W.openPartialCloseModal=function(k,ti){
+  _origOpenPC(k,ti);
+  setTimeout(()=>{
+    const body=document.querySelector('#tagModal .tm-body');
+    if(body&&!body.querySelector('.modal-desc')){
+      body.insertAdjacentHTML('afterbegin',`<div class="modal-desc">${getModalDesc('pc')}</div>`);
+    }
+  },10);
+};
+const _origOpenMM=W.openMaeMfeModal;
+W.openMaeMfeModal=function(k,ti){
+  _origOpenMM(k,ti);
+  setTimeout(()=>{
+    const body=document.querySelector('#tagModal .tm-body');
+    if(body&&!body.querySelector('.modal-desc')){
+      body.insertAdjacentHTML('afterbegin',`<div class="modal-desc">${getModalDesc('mm')}</div>`);
+    }
+  },10);
+};
+const _origOpenNote=W.openNote;
+W.openNote=function(k,ti){
+  _origOpenNote(k,ti);
+  setTimeout(()=>{
+    const body=document.querySelector('#noteModal .nm-body');
+    if(body&&!body.querySelector('.modal-desc')){
+      body.insertAdjacentHTML('afterbegin',`<div class="modal-desc">${getModalDesc('note')}</div>`);
+    }
+  },10);
+};
+
+/* ═══ ۱۳. FAB امروز + Auto-scroll ═══ */
+const fab=document.createElement('button');
+fab.className='today-fab';
+fab.id='todayFab';
+fab.innerHTML='<span class="fab-ico">📅</span><span class="fab-txt">'+(LANG==='fa'?'امروز':'Today')+'</span>';
+document.body.appendChild(fab);
+let _fabObserver=null;
+W.setupTodayFab=function(){
+  if(_fabObserver){_fabObserver.disconnect();_fabObserver=null;}
+  const today=todayStr();
+  const todayCard=document.querySelector(`#recList .trade-card[data-k="${today}"], #recList .row[data-k="${today}"]`);
+  if(!todayCard){fab.classList.remove('show');return;}
+  _fabObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{fab.classList.toggle('show',!e.isIntersecting);});
+  },{threshold:0.1,rootMargin:'0px 0px -80px 0px'});
+  _fabObserver.observe(todayCard);
+};
+fab.addEventListener('click',()=>{
+  const today=todayStr();
+  const card=document.querySelector(`#recList .trade-card[data-k="${today}"], #recList .row[data-k="${today}"]`);
+  if(card){
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+    card.classList.add('focus-flash');
+    setTimeout(()=>card.classList.remove('focus-flash'),1200);
+  }
+});
+const _origRenderRecList=W.renderRecList;
+W.renderRecList=function(){
+  _origRenderRecList();
+  setTimeout(()=>{W.setupTodayFab();W._bindSwipeDelete();},100);
+};
+W._hasAutoScrolledToday=false;
+W.autoScrollToToday=function(){
+  if(W._hasAutoScrolledToday)return;
+  W._hasAutoScrolledToday=true;
+  const today=todayStr();
+  let target=document.querySelector(`#recList .trade-card[data-k="${today}"], #recList .row[data-k="${today}"]`);
+  if(!target){
+    const acc=getActive();
+    if(acc&&acc.days){
+      const days=Object.keys(acc.days).sort();
+      for(let i=days.length-1;i>=0;i--){
+        if(days[i]<=today){
+          target=document.querySelector(`#recList .trade-card[data-k="${days[i]}"], #recList .row[data-k="${days[i]}"]`);
+          if(target)break;
+        }
+      }
+    }
+  }
+  if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'center'}),100);
+};
+const _origSetView=W.setView;
+W.setView=function(v,skipHistory){
+  const prev=currentView;
+  _origSetView(v,skipHistory);
+  if(v==='record'&&prev!=='record'){
+    W._hasAutoScrolledToday=false;
+    setTimeout(()=>W.autoScrollToToday(),300);
+  }
+};
+const _origSwitchAccount=W.switchAccount;
+W.switchAccount=function(id){
+  _origSwitchAccount(id);
+  W._hasAutoScrolledToday=false;
+};
+
+/* ═══ ۱۴. Direction section در نتایج ═══ */
+const _origRenderResults=W.renderResults;
+W.renderResults=function(){
+  _origRenderResults();
+  addDirectionSection();
+};
+function addDirectionSection(){
+  const view=document.getElementById('view-results');
+  if(!view)return;
+  if(document.getElementById('dirCompareSection'))return;
+  const sections=view.querySelectorAll('.summary');
+  let trendSection=null;
+  sections.forEach(s=>{
+    const h2=s.querySelector('h2');
+    if(h2&&h2.textContent.includes(t('res_trendCompare')))trendSection=s;
+  });
+  if(!trendSection)return;
+  const L=(fa,en)=>LANG==='fa'?fa:en;
+  const dirSection=document.createElement('div');
+  dirSection.className='summary';
+  dirSection.id='dirCompareSection';
+  dirSection.innerHTML=`
+    <h2>🔄 ${L('مقایسه جهت معامله','Direction Comparison')}</h2>
+    <table class="data-table">
+      <thead><tr>
+        <th>${t('th_trend')}</th>
+        <th>${t('th_tp')}</th>
+        <th>${t('th_sl')}</th>
+        <th>${t('th_nt')}</th>
+        <th>${t('th_total')}</th>
+        <th>${t('th_rate')}</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="name col-tr" style="color:var(--blue)">🟢 ${L('خرید','Buy')}</td>
+          <td id="cBuyTP" style="color:var(--green);font-weight:700">0</td>
+          <td id="cBuySL" style="color:var(--red);font-weight:700">0</td>
+          <td id="cBuyNT" class="muted">0</td>
+          <td id="cBuyTot">0</td>
+          <td id="cBuyWR" class="rate">—</td>
+        </tr>
+        <tr>
+          <td class="name col-tr" style="color:var(--orange)">🔴 ${L('فروش','Sell')}</td>
+          <td id="cSellTP" style="color:var(--green);font-weight:700">0</td>
+          <td id="cSellSL" style="color:var(--red);font-weight:700">0</td>
+          <td id="cSellNT" class="muted">0</td>
+          <td id="cSellTot">0</td>
+          <td id="cSellWR" class="rate">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="dirVerdict" style="margin-top:14px;padding:16px;background:var(--card);border-radius:12px;border:1px solid var(--bd2);font-size:12px;line-height:2;color:var(--t2)"></div>`;
+  trendSection.parentNode.insertBefore(dirSection,trendSection.nextSibling);
+}
+const _origUpdateResultsDisplay=W.updateResultsDisplay;
+W.updateResultsDisplay=function(){
+  _origUpdateResultsDisplay();
+  updateDirectionStats();
+};
+function updateDirectionStats(){
+  const acc=getActive();
+  if(!acc)return;
+  const s=computeStats(acc,acc.filter);
+  const setT=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const buyTot=(s.buyTP||0)+(s.buySL||0);
+  const sellTot=(s.sellTP||0)+(s.sellSL||0);
+  setT('cBuyTP',String(s.buyTP||0));
+  setT('cBuySL',String(s.buySL||0));
+  setT('cBuyNT',String(s.buyNT||0));
+  setT('cBuyTot',String(buyTot));
+  setT('cBuyWR',buyTot>0?((s.buyTP||0)/buyTot*100).toFixed(1)+'%':'—');
+  setT('cSellTP',String(s.sellTP||0));
+  setT('cSellSL',String(s.sellSL||0));
+  setT('cSellNT',String(s.sellNT||0));
+  setT('cSellTot',String(sellTot));
+  setT('cSellWR',sellTot>0?((s.sellTP||0)/sellTot*100).toFixed(1)+'%':'—');
+  const v=document.getElementById('dirVerdict');
+  if(v){
+    const L=(fa,en)=>LANG==='fa'?fa:en;
+    if(buyTot===0&&sellTot===0){
+      v.innerHTML=`<div style="padding:8px 0;color:var(--t4);font-size:11.5px">${L('هنوز معامله‌ای با جهت مشخص ثبت نشده','No trades with direction set')}</div>`;
+    }else{
+      const buyPL=s.buyPL||0,sellPL=s.sellPL||0;
+      const lines=[];
+      if(buyPL>sellPL)lines.push(`<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--blue);font-weight:800">🟢 ${L('خرید','Buy')} (${fmtSigned$(buyPL-sellPL)})</span></div>`);
+      else if(sellPL>buyPL)lines.push(`<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--orange);font-weight:800">🔴 ${L('فروش','Sell')} (${fmtSigned$(sellPL-buyPL)})</span></div>`);
+      else lines.push(`<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--orange);font-weight:800">${L('مساوی','Equal')}</span></div>`);
+      v.innerHTML=lines.join('');
+    }
+  }
+}
+
+/* ═══ Init ═══ */
+if(store&&store.accounts)store.accounts.forEach(a=>normalizeDays(a));
+if(typeof currentView!=='undefined'&&currentView==='record'){try{renderRecord();setTimeout(()=>{W._bindSwipeDelete();W.setupTodayFab();},100);}catch(e){}}
+})();
+</script>
+  <script>
+/* ═══ BATCH B — 9 Features (A,B,C,D,E1,E2,F1,F2,G) ═══ */
+(function(){
+'use strict';
+const W=window;
+const L=(fa,en)=>LANG==='fa'?fa:en;
+
+/* ═══ C) Recycle Bin ═══ */
+W._trash=[];
+function _trashKey(){
+  const uk=typeof currentUserKey==='function'?(currentUserKey()||'guest'):'guest';
+  return 'bt-trash-'+uk;
+}
+function loadTrash(){
+  try{const raw=safeGet(_trashKey());W._trash=raw?JSON.parse(raw):[];}catch(e){W._trash=[];}
+}
+function saveTrash(){
+  try{safeSet(_trashKey(),JSON.stringify(W._trash));}catch(e){}
+}
+loadTrash();
+
+W._origDeleteTrade=W.deleteTrade;
+W.deleteTrade=function(k,ti){
+  const acc=getActive();
+  if(!acc)return false;
+  const trades=getDayTrades(acc.days[k]||{});
+  if(ti<0||ti>=trades.length)return false;
+  const del={...trades[ti],_deletedAt:new Date().toISOString(),_date:k,_account:acc.id};
+  W._trash.push(del);
+  if(W._trash.length>50)W._trash.shift();
+  saveTrash();
+  return W._origDeleteTrade(k,ti);
+};
+
+function openRecycleBin(){
+  const m=document.getElementById('reviewsModal');
+  const items=W._trash.length?W._trash.slice().reverse().map((t,i)=>{
+    const idx=W._trash.length-1-i;
+    return `<div class="review-item">
+      <div class="review-head">
+        <span class="review-name">${t._date}${t.trend?' · '+(t.trend==='bull'?'📈':'📉'):''}${t.result?' · '+t.result:''}${t.direction?' · '+(t.direction==='buy'?'🟢':'🔴'):''}</span>
+        <button class="act-btn sm primary" data-restore="${idx}">↩</button>
+      </div>
+      ${t.notes&&t.notes.text?`<div class="review-text">${escapeHtml(t.notes.text.slice(0,80))}</div>`:''}
+    </div>`;
+  }).join(''):`<div style="text-align:center;color:var(--t5);padding:20px">${L('سطل زباله خالی است','Recycle bin empty')}</div>`;
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>🗑 ${L('سطل زباله','Recycle Bin')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 معاملات حذف‌شده (آخرین ۵۰) — قابل بازیابی','💡 Deleted trades (last 50) — restorable')}</div>
+      <div class="rm-list">${items}</div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  m.querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click',()=>{
+    const idx=parseInt(b.dataset.restore);
+    const t=W._trash[idx];if(!t)return;
+    const acc=getActive();
+    const k=t._date;
+    const trades=getDayTrades(acc.days[k]||{});
+    const r={...t};delete r._deletedAt;delete r._date;delete r._account;
+    trades.push(r);
+    setDayTrades(acc,k,trades);
+    W._trash.splice(idx,1);
+    saveTrash();saveStore();
+    m.hidden=true;
+    toast(L('بازیابی شد','Restored'),'success');
+    if(currentView==='record')renderRecord();
+  }));
+}
+
+/* ═══ D) Import CSV ═══ */
+function parseCsvDate(s){
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  if(/^\d{2}\/\d{2}\/\d{4}$/.test(s)){
+    const[m,d,y]=s.split('/');
+    return y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');
+  }
+  return null;
+}
+function openImportCsv(){
+  if(!hasFeature('importCsv')){openPremiumUpsell();return;}
+  const m=document.getElementById('reviewsModal');
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>📥 ${L('ورود CSV','Import CSV')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 ستون‌های Date و Result الزامی · Trend و Direction اختیاری · هر خط یک معامله','💡 Date & Result required · Trend & Direction optional · one trade per line')}</div>
+      <input type="file" id="csvImportFile" accept=".csv,text/csv" style="margin-bottom:12px;width:100%">
+      <div id="csvImportResult" style="font-size:12px;color:var(--t3);margin-top:10px"></div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  document.getElementById('csvImportFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const text=await f.text();
+    const lines=text.split(/\r?\n/).filter(l=>l.trim());
+    if(lines.length<2){document.getElementById('csvImportResult').textContent=L('فایل خالی','Empty file');return;}
+    const hdr=lines[0].split(',').map(h=>h.trim().toLowerCase());
+    const di=hdr.findIndex(h=>h.includes('date'));
+    const ri=hdr.findIndex(h=>h.includes('result'));
+    const ti=hdr.findIndex(h=>h.includes('trend'));
+    const dri=hdr.findIndex(h=>h.includes('direction')||h==='dir');
+    if(di===-1||ri===-1){document.getElementById('csvImportResult').textContent=L('ستون Date و Result الزامی','Date & Result required');return;}
+    const acc=getActive();
+    let count=0,skipped=0;
+    for(let i=1;i<lines.length;i++){
+      const cols=lines[i].split(',').map(c=>c.trim());
+      const d=parseCsvDate(cols[di]||'');
+      const r=(cols[ri]||'').toUpperCase();
+      if(!d||!['TP','SL','NT','STOP'].includes(r)){skipped++;continue;}
+      const trades=getDayTrades(acc.days[d]||{});
+      const nt={result:r==='STOP'?'SL':r,done:true};
+      if(ti>=0&&cols[ti]){
+        const tv=cols[ti].toLowerCase();
+        if(tv.includes('bull')||tv.includes('صعودی'))nt.trend='bull';
+        else if(tv.includes('bear')||tv.includes('نزولی'))nt.trend='bear';
+      }
+      if(dri>=0&&cols[dri]){
+        const dv=cols[dri].toLowerCase();
+        if(dv.includes('buy')||dv.includes('long')||dv.includes('خرید'))nt.direction='buy';
+        else if(dv.includes('sell')||dv.includes('short')||dv.includes('فروش'))nt.direction='sell';
+      }
+      trades.push(nt);
+      setDayTrades(acc,d,trades);
+      count++;
+    }
+    saveStore();
+    document.getElementById('csvImportResult').innerHTML=L(`✅ ${count} معامله وارد شد${skipped?` · ${skipped} رد شد`:''}`,`✅ ${count} imported${skipped?` · ${skipped} skipped`:''}`);
+    toast(L('ورود کامل شد','Import done'),'success');
+    if(currentView==='record')renderRecord();
+  });
+}
+
+/* ═══ E1) Search all accounts ═══ */
+W._searchAllAccounts=false;
+
+/* ═══ E2) Advanced Filter ═══ */
+function openAdvFilter(){
+  if(!hasFeature('filterAdvanced')){openPremiumUpsell();return;}
+  const acc=getActive();
+  const cur=acc.advFilter||{};
+  const m=document.getElementById('reviewsModal');
+  const strategies=['Breakout','Pullback','Reversal','Trend Follow','Scalp','News','Range','Other'];
+  const sessions=[['Asia',t('tag_session_asia')],['London',t('tag_session_london')],['NY',t('tag_session_ny')]];
+  const moods=[['calm',t('tag_mood_calm')],['greed',t('tag_mood_greed')],['fear',t('tag_mood_fear')],['revenge',t('tag_mood_revenge')]];
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>🎯 ${L('فیلتر پیشرفته','Advanced Filter')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 فیلتر معاملات بر اساس تگ‌های ذخیره‌شده','💡 Filter trades by saved tags')}</div>
+      <div class="tm-group"><h4>${t('tag_strategy')}</h4><div class="tm-chips" data-afg="strategy">${strategies.map(s=>`<button class="tm-chip${cur.strategy===s?' on':''}" data-val="${s}">${s}</button>`).join('')}</div></div>
+      <div class="tm-group"><h4>${t('tag_session')}</h4><div class="tm-chips" data-afg="session">${sessions.map(([c,l])=>`<button class="tm-chip${cur.session===l?' on':''}" data-val="${l}">${l}</button>`).join('')}</div></div>
+      <div class="tm-group"><h4>${t('tag_mood')}</h4><div class="tm-chips" data-afg="mood">${moods.map(([c,l])=>`<button class="tm-chip${cur.mood===l?' on':''}" data-val="${l}">${l}</button>`).join('')}</div></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="act-btn" id="afClear" style="flex:1">${L('پاک کردن','Clear')}</button>
+        <button class="act-btn primary" id="afApply" style="flex:1">${L('اعمال','Apply')}</button>
+      </div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-afg]').forEach(g=>{
+    g.addEventListener('click',e=>{
+      const c=e.target.closest('.tm-chip');if(!c)return;
+      const on=c.classList.contains('on');
+      g.querySelectorAll('.tm-chip').forEach(x=>x.classList.remove('on'));
+      if(!on)c.classList.add('on');
+    });
+  });
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  document.getElementById('afClear').addEventListener('click',()=>{
+    acc.advFilter=null;saveStore();m.hidden=true;
+    toast(L('فیلتر پاک شد','Cleared'),'info');
+    if(currentView==='record')renderRecord();
+  });
+  document.getElementById('afApply').addEventListener('click',()=>{
+    const nf={};
+    m.querySelectorAll('[data-afg]').forEach(g=>{
+      const s=g.querySelector('.tm-chip.on');
+      if(s)nf[g.dataset.afg]=s.dataset.val;
+    });
+    acc.advFilter=Object.keys(nf).length?nf:null;
+    saveStore();m.hidden=true;
+    toast(L('فیلتر اعمال شد','Applied'),'success');
+    if(currentView==='record')renderRecord();
+  });
+}
+
+const _origShouldShowDayB=W.shouldShowDay;
+W.shouldShowDay=function(acc,d){
+  if(!_origShouldShowDayB(acc,d))return false;
+  const af=acc.advFilter;
+  if(!af)return true;
+  const trades=getDayTrades(acc.days[d.k]||{});
+  return trades.some(t=>{
+    const tg=t.tags||{};
+    if(af.strategy&&tg.strategy!==af.strategy)return false;
+    if(af.session&&tg.session!==af.session)return false;
+    if(af.mood&&tg.mood!==af.mood)return false;
+    return true;
+  });
+};
+
+/* ═══ F1) Bulk Delete ═══ */
+W._bulkMode=false;
+W._bulkSelected=new Set();
+
+function updateBulkBar(){
+  const bar=document.getElementById('bulkBar');
+  if(!bar)return;
+  if(!W._bulkMode){bar.style.display='none';return;}
+  bar.style.display='flex';
+  bar.innerHTML=`<span style="font-size:12px;font-weight:700;color:var(--t2);flex:1">${W._bulkSelected.size} ${L('انتخاب شده','selected')}</span>
+    <button class="act-btn sm" id="bulkCancel">${L('لغو','Cancel')}</button>
+    <button class="act-btn red sm" id="bulkDelete">🗑 ${L('حذف','Delete')}</button>`;
+  document.getElementById('bulkCancel').addEventListener('click',()=>{
+    W._bulkMode=false;W._bulkSelected.clear();
+    const b=document.getElementById('bulkBar');if(b)b.remove();
+    renderRecList();
+  });
+  document.getElementById('bulkDelete').addEventListener('click',async()=>{
+    if(!W._bulkSelected.size)return;
+    const ok=await showConfirm({icon:'🗑',title:L('حذف گروهی','Bulk Delete'),message:L(`${W._bulkSelected.size} معامله حذف بشه؟`,`Delete ${W._bulkSelected.size} trades?`),okText:t('cf_ok')});
+    if(!ok)return;
+    const acc=getActive();
+    const byDay={};
+    W._bulkSelected.forEach(key=>{
+      const[k,ti]=key.split('|');
+      if(!byDay[k])byDay[k]=[];
+      byDay[k].push(parseInt(ti));
+    });
+    let totalDel=0;
+    for(const k in byDay){
+      const trades=getDayTrades(acc.days[k]||{});
+      const idxs=byDay[k].sort((a,b)=>b-a);
+      idxs.forEach(i=>{
+        if(i>=0&&i<trades.length){
+          W._trash.push({...trades[i],_deletedAt:new Date().toISOString(),_date:k,_account:acc.id});
+          trades.splice(i,1);
+          totalDel++;
+        }
+      });
+      setDayTrades(acc,k,trades);
+    }
+    saveTrash();saveStore();
+    W._bulkSelected.clear();
+    toast(L(`${totalDel} معامله حذف شد`,`${totalDel} deleted`),'info');
+    renderRecList();
+  });
+}
+
+/* ═══ renderRecord wrapper (E1 + E2 + F1 buttons) ═══ */
+const _origRenderRecordB=W.renderRecord;
+W.renderRecord=function(){
+  _origRenderRecordB();
+  const bar=document.querySelector('#view-record .search-bar');
+  if(!bar)return;
+  const mk=(id,txt,cls,fn)=>{
+    if(document.getElementById(id))return;
+    const b=document.createElement('button');
+    b.className='filter-chip'+(cls||'');
+    b.id=id;b.textContent=txt;
+    b.addEventListener('click',fn);
+    bar.appendChild(b);
+  };
+  mk('searchAllBtn','🔍 '+L('همه حساب‌ها','All'),W._searchAllAccounts?' active':'',()=>{
+    W._searchAllAccounts=!W._searchAllAccounts;
+    const b=document.getElementById('searchAllBtn');
+    if(b)b.classList.toggle('active',W._searchAllAccounts);
+    renderRecList();
+  });
+  mk('afBtn','🎯 '+L('فیلتر','Filter'),(getActive()&&getActive().advFilter)?' active':'',openAdvFilter);
+  mk('bulkBtn','🗂 '+L('حذف گروهی','Bulk'),W._bulkMode?' active':'',()=>{
+    W._bulkMode=!W._bulkMode;
+    W._bulkSelected.clear();
+    const b=document.getElementById('bulkBtn');
+    if(b)b.classList.toggle('active',W._bulkMode);
+    if(!W._bulkMode){const bb=document.getElementById('bulkBar');if(bb)bb.remove();}
+    renderRecList();
+  });
+};
+
+/* ═══ renderRecList wrapper (E1 + F1) ═══ */
+const _origRenderRecListB=W.renderRecList;
+W.renderRecList=function(){
+  if(W._searchAllAccounts&&searchQuery){
+    const accounts=store.accounts;
+    let frag=[],totalCount=0;
+    for(const acc of accounts){
+      const days=getDaysForAccount(acc);
+      const stats=computeStats(acc,acc.filter);
+      let accCount=0,accHtml='';
+      for(const d of days){
+        if(d.isHol)continue;
+        if(!shouldShowDay(acc,d))continue;
+        accCount++;totalCount++;
+        accHtml+=buildRow(acc,d,stats);
+      }
+      if(accCount>0){
+        frag.push(`<div class="mh">${acc.icon} ${escapeHtml(acc.name)} <span class="fa-m">(${accCount})</span></div>`);
+        frag.push(accHtml);
+      }
+    }
+    const list=document.getElementById('recList');
+    if(!list)return;
+    if(totalCount===0){
+      list.innerHTML=`<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-title">${L('نتیجه‌ای پیدا نشد','Nothing found')}</div></div>`;
+    }else{
+      list.innerHTML=frag.join('');
+    }
+    return;
+  }
+  _origRenderRecListB();
+  if(!W._bulkMode)return;
+  const list=document.getElementById('recList');
+  if(!list)return;
+  list.querySelectorAll('.trade-card').forEach(card=>{
+    const k=card.dataset.k;
+    const ti=parseInt(card.dataset.ti||'0');
+    const key=k+'|'+ti;
+    if(card.querySelector('.bulk-chk'))return;
+    const chk=document.createElement('input');
+    chk.type='checkbox';
+    chk.className='bulk-chk';
+    chk.checked=W._bulkSelected.has(key);
+    chk.style.cssText='position:absolute;top:14px;inset-inline-start:14px;width:22px;height:22px;accent-color:var(--red);z-index:10;cursor:pointer';
+    chk.addEventListener('change',ev=>{
+      ev.stopPropagation();
+      if(ev.target.checked)W._bulkSelected.add(key);
+      else W._bulkSelected.delete(key);
+      updateBulkBar();
+    });
+    card.style.position='relative';
+    card.appendChild(chk);
+  });
+  if(!document.getElementById('bulkBar')){
+    const bar=document.createElement('div');
+    bar.id='bulkBar';
+    bar.style.cssText='position:sticky;top:0;z-index:50;background:var(--section-bg);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:8px';
+    list.parentNode.insertBefore(bar,list);
+  }
+  updateBulkBar();
+};
+
+/* ═══ F2) Multi-currency ═══ */
+const CURRENCIES=[['USD','$','دلار'],['EUR','€','یورو'],['GBP','£','پوند'],['IRR','﷼','ریال'],['AED','د.إ','درهم']];
+W.getCurrencySymbol=function(acc){
+  if(!acc||!acc.currency)return '$';
+  const c=CURRENCIES.find(x=>x[0]===acc.currency);
+  return c?c[1]:'$';
+};
+
+const _origOpenAccountModalB=W.openAccountModal;
+W.openAccountModal=function(id){
+  _origOpenAccountModalB(id);
+  setTimeout(()=>{
+    const acc=id?getById(id):null;
+    const cur=(acc&&acc.currency)||'USD';
+    const body=document.querySelector('#accModal .am-body');
+    if(!body||body.querySelector('#fCurrency'))return;
+    const div=document.createElement('div');
+    div.className='form-row';
+    if(!hasFeature('multiCurrency')){
+      div.innerHTML=`<label>${L('ارز','Currency')} 💎</label><div style="padding:10px;background:var(--card);border-radius:10px;color:var(--t4);font-size:12px;cursor:pointer" id="fCurrencyUpsell">${L('اشتراک ویژه برای چند ارز','Premium for multi-currency')}</div>`;
+      body.appendChild(div);
+      setTimeout(()=>{const el=document.getElementById('fCurrencyUpsell');if(el)el.addEventListener('click',openPremiumUpsell);},10);
+      return;
+    }
+    div.innerHTML=`<label>${L('ارز','Currency')}</label><select id="fCurrency">${CURRENCIES.map(([c,s,n])=>`<option value="${c}"${c===cur?' selected':''}>${s} ${c} — ${n}</option>`).join('')}</select>`;
+    body.appendChild(div);
+  },20);
+};
+
+const _origSaveAccountB=W.saveAccountFromModal;
+W.saveAccountFromModal=function(){
+  const curEl=document.getElementById('fCurrency');
+  const cur=curEl?curEl.value:null;
+  const editId=editingAccountId;
+  _origSaveAccountB();
+  if(cur&&editId){
+    const acc=getById(editId);
+    if(acc){acc.currency=cur;saveStore();}
+  }
+};
+
+/* ═══ G) Tag Analysis ═══ */
+function addTagAnalysisSection(){
+  if(!hasFeature('tagAnalysis'))return;
+  const view=document.getElementById('view-results');
+  if(!view||document.getElementById('tagAnalysisSection'))return;
+  const sections=view.querySelectorAll('.summary');
+  let lastSec=null;
+  sections.forEach(s=>{lastSec=s;});
+  if(!lastSec)return;
+  const sec=document.createElement('div');
+  sec.className='summary';
+  sec.id='tagAnalysisSection';
+  sec.innerHTML=`<h2>🏷 ${L('تحلیل تگ‌ها','Tag Analysis')}</h2>
+    <div class="modal-desc">${L('💡 آمار بر اساس تگ‌های هر معامله — کدوم استراتژی، سشن یا حالت روانی برات سودده‌تره؟','💡 Stats by trade tags — which strategy, session or mood is most profitable?')}</div>
+    <div id="tagAnalysisContent"></div>`;
+  lastSec.parentNode.insertBefore(sec,lastSec.nextSibling);
+  updateTagAnalysis();
+}
+function updateTagAnalysis(){
+  const content=document.getElementById('tagAnalysisContent');
+  if(!content)return;
+  const acc=getActive();
+  if(!acc){content.innerHTML='';return;}
+  const s=computeStats(acc,acc.filter);
+  const groups={strategy:{},session:{},tf:{},mood:{}};
+  const lbls={strategy:L('استراتژی','Strategy'),session:L('سشن','Session'),tf:L('تایم‌فریم','Timeframe'),mood:L('روان‌شناسی','Mood')};
+  for(const tr of (s.trades||[])){
+    if(!tr.tags)continue;
+    for(const g in groups){
+      const val=tr.tags[g];
+      if(!val)continue;
+      if(!groups[g][val])groups[g][val]={tp:0,sl:0,pl:0,total:0};
+      groups[g][val].total++;
+      if(tr.result==='TP')groups[g][val].tp++;
+      else if(tr.result==='SL')groups[g][val].sl++;
+      groups[g][val].pl+=tr.amount||0;
+    }
+  }
+  let html='';
+  for(const g in groups){
+    const vals=Object.entries(groups[g]);
+    if(!vals.length)continue;
+    vals.sort((a,b)=>b[1].pl-a[1].pl);
+    html+=`<h3 style="margin-top:14px">${lbls[g]}</h3><table class="data-table"><thead><tr><th>${L('مقدار','Value')}</th><th>${t('th_total')}</th><th>${t('th_tp')}</th><th>${t('th_sl')}</th><th>${t('th_rate')}</th><th>${t('th_profit')}</th></tr></thead><tbody>`;
+    for(const[val,st]of vals){
+      const tot=st.tp+st.sl;
+      const wr=tot>0?(st.tp/tot*100).toFixed(1)+'%':'—';
+      const plC=st.pl>0?'var(--green)':(st.pl<0?'var(--red)':'var(--t4)');
+      html+=`<tr><td class="name">${escapeHtml(val)}</td><td>${st.total}</td><td style="color:var(--green);font-weight:700">${st.tp}</td><td style="color:var(--red);font-weight:700">${st.sl}</td><td class="rate">${wr}</td><td style="color:${plC};font-weight:700">${fmtSigned$(st.pl)}</td></tr>`;
+    }
+    html+=`</tbody></table>`;
+  }
+  if(!html)html=`<div style="text-align:center;color:var(--t5);padding:20px;font-size:12px">${L('هنوز تگی ثبت نشده','No tags yet')}</div>`;
+  content.innerHTML=html;
+}
+
+const _origRenderResultsB=W.renderResults;
+W.renderResults=function(){
+  _origRenderResultsB();
+  addTagAnalysisSection();
+};
+const _origUpdateResultsB=W.updateResultsDisplay;
+W.updateResultsDisplay=function(){
+  _origUpdateResultsB();
+  updateTagAnalysis();
+};
+
+/* ═══ A) PDF Report ═══ */
+function exportPdf(){
+  if(!hasFeature('pdfReport')){openPremiumUpsell();return;}
+  const acc=getActive();
+  if(!acc){toast(L('حسابی انتخاب نشده','No account'),'warning');return;}
+  const s=computeStats(acc,acc.filter);
+  const sym=symbolLabel(acc.plan.symbol);
+  const win=window.open('','_blank');
+  if(!win){toast(L('پنجره باز نشد — پاپ‌آپ را اجازه بده','Popup blocked'),'error');return;}
+  const dir=LANG==='fa'?'rtl':'ltr';
+  win.document.write('<!DOCTYPE html><html lang="'+LANG+'" dir="'+dir+'"><head><meta charset="utf-8"><title>'+escapeHtml(acc.name)+' — Report</title>'
+  +'<style>body{font-family:system-ui,Tahoma,sans-serif;padding:24px;color:#1a2332;background:#fff;line-height:1.8}'
+  +'h1{font-size:20px;margin-bottom:8px}h2{font-size:14px;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8ef}'
+  +'table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:12px}th,td{padding:8px;border:1px solid #e2e8ef;text-align:center}th{background:#f5f7fa;font-weight:800}'
+  +'.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}'
+  +'.metric{padding:12px;border:1px solid #e2e8ef;border-radius:8px;text-align:center}'
+  +'.metric .lbl{font-size:10px;color:#6b7a8f;text-transform:uppercase;font-weight:700}'
+  +'.metric .val{font-size:18px;font-weight:900;margin-top:4px}.pos{color:#1ea958}.neg{color:#e63946}'
+  +'.footer{margin-top:24px;text-align:center;font-size:10px;color:#8b97a8}@media print{body{padding:0}}</style></head><body>'
+  +'<h1>'+escapeHtml(acc.name)+' — '+(acc.icon||'')+'</h1>'
+  +'<div style="color:#6b7a8f;font-size:12px">'+sym+' · '+t('type_'+acc.type)+' · '+(acc.startDate||'—')+' → '+(acc.endDate||'—')+'</div>'
+  +'<h2>'+L('آمار کلیدی','Key Stats')+'</h2>'
+  +'<div class="metrics">'
+  +'<div class="metric"><div class="lbl">'+t('res_initial')+'</div><div class="val">'+fmt$(s.initial)+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_current')+'</div><div class="val">'+fmt$(s.final)+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_pl')+'</div><div class="val '+(s.net>=0?'pos':'neg')+'">'+fmtSigned$(s.net)+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_winRate')+'</div><div class="val">'+(s.wr*100).toFixed(1)+'%</div></div>'
+  +'<div class="metric"><div class="lbl">PF</div><div class="val">'+(s.pf===Infinity?'∞':s.pf.toFixed(2))+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_dd')+'</div><div class="val">'+s.maxDD.toFixed(1)+'%</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_exp')+'</div><div class="val '+(s.expectancy>=0?'pos':'neg')+'">'+fmt$(s.expectancy)+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_tp')+'</div><div class="val pos">'+s.tpCount+'</div></div>'
+  +'<div class="metric"><div class="lbl">'+t('res_sl')+'</div><div class="val neg">'+s.slCount+'</div></div>'
+  +'</div>'
+  +'<h2>'+L('تفکیک روند','Trend Breakdown')+'</h2>'
+  +'<table><thead><tr><th>'+t('th_trend')+'</th><th>'+t('th_tp')+'</th><th>'+t('th_sl')+'</th><th>'+t('th_profit')+'</th></tr></thead>'
+  +'<tbody><tr><td>📈 '+t('res_bull')+'</td><td>'+s.bullTP+'</td><td>'+s.bullSL+'</td><td class="'+(s.bullPL>=0?'pos':'neg')+'">'+fmtSigned$(s.bullPL)+'</td></tr>'
+  +'<tr><td>📉 '+t('res_bear')+'</td><td>'+s.bearTP+'</td><td>'+s.bearSL+'</td><td class="'+(s.bearPL>=0?'pos':'neg')+'">'+fmtSigned$(s.bearPL)+'</td></tr></tbody></table>'
+  +'<h2>'+L('تفکیک جهت','Direction Breakdown')+'</h2>'
+  +'<table><thead><tr><th>'+t('th_trend')+'</th><th>'+t('th_tp')+'</th><th>'+t('th_sl')+'</th><th>'+t('th_profit')+'</th></tr></thead>'
+  +'<tbody><tr><td>🟢 '+L('خرید','Buy')+'</td><td>'+(s.buyTP||0)+'</td><td>'+(s.buySL||0)+'</td><td class="'+((s.buyPL||0)>=0?'pos':'neg')+'">'+fmtSigned$(s.buyPL||0)+'</td></tr>'
+  +'<tr><td>🔴 '+L('فروش','Sell')+'</td><td>'+(s.sellTP||0)+'</td><td>'+(s.sellSL||0)+'</td><td class="'+((s.sellPL||0)>=0?'pos':'neg')+'">'+fmtSigned$(s.sellPL||0)+'</td></tr></tbody></table>'
+  +'<div class="footer">'+L('تولید شده با ژورنال معاملاتی','Generated with Trading Journal')+' · '+todayStr()+'</div>'
+  +'<script>setTimeout(function(){window.print();},300);<\/script></body></html>');
+  win.document.close();
+}
+
+/* ═══ B) A/B Comparison ═══ */
+function openABCompare(){
+  if(!hasFeature('abCompare')){openPremiumUpsell();return;}
+  if(store.accounts.length<2){toast(L('حداقل ۲ حساب لازم','Need 2+ accounts'),'warning');return;}
+  const m=document.getElementById('reviewsModal');
+  const optsA=store.accounts.map(a=>`<option value="${a.id}">${a.icon} ${escapeHtml(a.name)}</option>`).join('');
+  const optsB=store.accounts.map((a,i)=>`<option value="${a.id}"${i===1?' selected':''}>${a.icon} ${escapeHtml(a.name)}</option>`).join('');
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>⚔️ ${L('مقایسه A/B','A/B Comparison')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 دو حساب را از نظر آمار کلیدی مقایسه کنید','💡 Compare two accounts on key stats')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <select id="abA" class="inp">${optsA}</select>
+        <select id="abB" class="inp">${optsB}</select>
+      </div>
+      <button class="act-btn primary" id="abCompareBtn" style="width:100%;margin-bottom:12px">${L('مقایسه','Compare')}</button>
+      <div id="abResult"></div>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  document.getElementById('abCompareBtn').addEventListener('click',()=>{
+    const aId=document.getElementById('abA').value,bId=document.getElementById('abB').value;
+    if(aId===bId){document.getElementById('abResult').innerHTML=`<div style="color:var(--orange);text-align:center;padding:12px">${L('دو حساب مختلف انتخاب کن','Pick two different accounts')}</div>`;return;}
+    const accA=getById(aId),accB=getById(bId);
+    const sA=computeStats(accA,accA.filter),sB=computeStats(accB,accB.filter);
+    const metrics=[
+      ['Net P/L',sA.net,sB.net,'money'],
+      ['WR',sA.wr*100,sB.wr*100,'pct'],
+      ['PF',sA.pf,sB.pf,'ratio'],
+      ['Expectancy',sA.expectancy,sB.expectancy,'money'],
+      ['Max DD',-sA.maxDD,-sB.maxDD,'pct'],
+      ['Sharpe',sA.sharpe,sB.sharpe,'ratio'],
+      ['Sortino',sA.sortino,sB.sortino,'ratio'],
+      ['Calmar',sA.calmar,sB.calmar,'ratio'],
+      ['TP',sA.tpCount,sB.tpCount,'int'],
+      ['SL',sA.slCount,sB.slCount,'int']
+    ];
+    let aW=0,bW=0;
+    let html='<table class="data-table"><thead><tr><th>'+L('متریک','Metric')+'</th><th>'+accA.icon+' '+escapeHtml(accA.name)+'</th><th>'+accB.icon+' '+escapeHtml(accB.name)+'</th></tr></thead><tbody>';
+    for(const[name,vA,vB,type]of metrics){
+      let fA,fB;
+      if(type==='money'){fA=fmtSigned$(vA);fB=fmtSigned$(vB);}
+      else if(type==='pct'){fA=vA.toFixed(1)+'%';fB=vB.toFixed(1)+'%';}
+      else if(type==='ratio'){fA=vA===Infinity?'∞':vA.toFixed(2);fB=vB===Infinity?'∞':vB.toFixed(2);}
+      else{fA=String(vA);fB=String(vB);}
+      const w=vA>vB?'a':vB>vA?'b':'';
+      if(w==='a')aW++;else if(w==='b')bW++;
+      html+='<tr><td class="name">'+name+'</td><td style="'+(w==='a'?'color:var(--green);font-weight:800':'')+'">'+fA+'</td><td style="'+(w==='b'?'color:var(--green);font-weight:800':'')+'">'+fB+'</td></tr>';
+    }
+    html+='</tbody></table>';
+    const winner=aW>bW?accA:bW>aW?accB:null;
+    html+='<div style="margin-top:14px;padding:16px;background:var(--card);border-radius:12px;text-align:center;font-size:13px;font-weight:800">';
+    if(winner)html+='🏆 '+L('برنده','Winner')+': '+winner.icon+' '+escapeHtml(winner.name)+' ('+Math.max(aW,bW)+' - '+Math.min(aW,bW)+')';
+    else html+=L('مساوی','Equal')+' ('+aW+' - '+bW+')';
+    html+='</div>';
+    document.getElementById('abResult').innerHTML=html;
+  });
+}
+
+/* ═══ Settings — Add new tools section ═══ */
+const _origRenderSettingsB=W.renderSettings;
+W.renderSettings=function(){
+  _origRenderSettingsB();
+  const el=document.getElementById('view-settings');
+  if(!el||document.getElementById('newSettingsSec'))return;
+  const sec=document.createElement('div');
+  sec.className='set-section';
+  sec.id='newSettingsSec';
+  const vipTag=k=>hasFeature(k)?'':' 💎';
+  sec.innerHTML=`<h3>${L('ابزارهای جدید','New Tools')}</h3>
+    <div class="set-row clickable" data-new-action="recycleBin">
+      <div class="sico">🗑</div>
+      <div class="sl">${L('سطل زباله','Recycle Bin')}<div class="sd">${L('معاملات حذف‌شده — قابل بازیابی','Deleted trades — restorable')}</div></div>
+      <span class="chev">‹</span>
+    </div>
+    <div class="set-row clickable" data-new-action="importCsv">
+      <div class="sico">📥</div>
+      <div class="sl">${L('ورود CSV','Import CSV')}${vipTag('importCsv')}<div class="sd">${L('ورود معاملات از فایل CSV','Import trades from CSV')}</div></div>
+      <span class="chev">‹</span>
+    </div>
+    <div class="set-row clickable" data-new-action="abCompare">
+      <div class="sico">⚔️</div>
+      <div class="sl">${L('مقایسه A/B','A/B Comparison')}${vipTag('abCompare')}<div class="sd">${L('مقایسه دو حساب کنار هم','Compare two accounts')}</div></div>
+      <span class="chev">‹</span>
+    </div>
+    <div class="set-row clickable" data-new-action="pdfReport">
+      <div class="sico">📄</div>
+      <div class="sl">${L('گزارش PDF','PDF Report')}${vipTag('pdfReport')}<div class="sd">${L('گزارش کامل حساب برای پرینت','Full account report for print')}</div></div>
+      <span class="chev">‹</span>
+    </div>`;
+  el.appendChild(sec);
+  sec.addEventListener('click',e=>{
+    const row=e.target.closest('[data-new-action]');
+    if(!row)return;
+    const act=row.dataset.newAction;
+    if(act==='recycleBin')openRecycleBin();
+    else if(act==='importCsv')openImportCsv();
+    else if(act==='abCompare')openABCompare();
+    else if(act==='pdfReport')exportPdf();
+  });
+};
+
+/* ═══ Init ═══ */
+try{if(typeof currentView!=='undefined'&&currentView==='record')renderRecord();}catch(e){}
+try{if(typeof currentView!=='undefined'&&currentView==='settings')renderSettings();}catch(e){}
+try{if(typeof currentView!=='undefined'&&currentView==='results')renderResults();}catch(e){}
+})();
+</script>
 </body>
 </html>
