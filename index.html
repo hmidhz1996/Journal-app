@@ -11049,6 +11049,1148 @@ setTimeout(()=>{
 })();
 </script>
 <style>
+/* ═══ BATCH C CSS ═══ */
+/* ═══ ۱. تم Aqua Splash (روشن) — جایگزین تم قدیمی ═══ */
+body.light{
+  --bd:#a9d6d1 !important;--bd2:#86c4be !important;
+  --t1:#0a2e2c !important;--t2:#164743 !important;--t3:#2b6762 !important;--t4:#4d8782 !important;--t5:#6fa5a0 !important;
+  --green:#36b3ae !important;--green-2:#58cec9 !important;--red:#e5484d !important;--blue:#2b8f8c !important;
+  --orange:#d98218 !important;--gold:#c29b38 !important;--purple:#7c6ee6 !important;
+  --bg:#d2edea !important;--bg2:#c4e4e0 !important;--card:#ffffff !important;--card2:#e9f6f4 !important;
+  --card-bg:#ffffff !important;--cell-bg:#ffffff !important;--section-bg:#ffffff !important;
+  --table-bg:#ffffff !important;--table-row:#eefaf8 !important;
+  --input-bg:linear-gradient(180deg,#ffffff,#e9f6f4) !important;
+  --btn-bg:linear-gradient(180deg,#ffffff,#e3f4f2) !important;
+  --primary-bg:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;
+  --blue-bg:linear-gradient(180deg,#c7efec,#aee5e1) !important;
+  --danger-bg:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;
+  --hdr-bg:linear-gradient(180deg,#f5fdfc,#e9f6f4) !important;
+  --nav-bg:rgba(255,255,255,.98) !important;
+  --acct-sel-bg:linear-gradient(180deg,#ffffff,#f5fdfc) !important;
+  --set-row-bg:linear-gradient(180deg,#ffffff,#eaf7f5) !important;
+  --set-sico-bg:linear-gradient(135deg,rgba(54,179,174,.2),rgba(54,179,174,.05)) !important;
+  --set-sico-bd:rgba(54,179,174,.38) !important;
+  --app-screen-bg:radial-gradient(ellipse 80% 60% at 20% 0%,#c4e4e0 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#d2edea 0%,transparent 60%),linear-gradient(180deg,#d2edea,#c4e4e0 40%,#bde1dd) !important;
+  --body-bg:radial-gradient(ellipse 80% 60% at 20% 0%,#c4e4e0 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 100% 100%,#d2edea 0%,transparent 60%),linear-gradient(180deg,#d2edea,#c4e4e0 40%,#bde1dd) !important;
+  --row-hover:linear-gradient(180deg,#ffffff,#f0fbf9) !important;
+  --row-hol-bg:linear-gradient(180deg,#f0fbf9,#e6f4f1) !important;
+  --row-hol-color:#7fa5a0 !important;
+  --cell-tp-bg:linear-gradient(180deg,#ffffff,#e9f6f4) !important;
+  --cell-bull-bg:linear-gradient(180deg,#c7efec,#aee5e1) !important;--cell-bull-bd:#86c4be !important;
+  --cell-bear-bg:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;--cell-bear-bd:#f0a8a8 !important;
+  --cell-cur-bg:linear-gradient(180deg,#c7efec,#aee5e1) !important;--cell-cur-bd:#86c4be !important;
+  --dd-cell-bg:linear-gradient(180deg,#fef3d7,#fde5b8) !important;--dd-cell-bd:#e6c98a !important;
+  --modal-head-bg:linear-gradient(180deg,#e0f5f3,#ccecea) !important;--modal-head-bd:#86c4be !important;
+  --acc-card-bg:linear-gradient(180deg,#ffffff,#f0fbf9) !important;
+  --acc-card-active:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;
+  --acc-ai-bg:linear-gradient(135deg,rgba(54,179,174,.15),rgba(54,179,174,.03)) !important;
+  --acc-ai-bd:rgba(54,179,174,.32) !important;
+  --acc-ai-active-bg:linear-gradient(135deg,rgba(54,179,174,.28),rgba(54,179,174,.06)) !important;
+  --acc-ai-active-bd:rgba(54,179,174,.5) !important;
+  --about-hero-bg:linear-gradient(135deg,#e0f5f3,#ccecea) !important;--about-hero-bd:#86c4be !important;
+  --about-sec-bg:linear-gradient(180deg,#ffffff,#f0fbf9) !important;
+  --about-feat-bg:rgba(54,179,174,.03) !important;
+  --about-contact-bg:rgba(54,179,174,.03) !important;
+  --wf-bg:linear-gradient(180deg,#ffffff,#f0fbf9) !important;--wf-border:#a9d6d1 !important;
+  --empty-card-bg:linear-gradient(135deg,#e0f5f3 0%,#ffffff 50%,#f0fbf9 100%) !important;
+  --empty-card-bd:#86c4be !important;
+  --week-box-bg:linear-gradient(180deg,#ffffff,#f0fbf9) !important;
+  --week-box-good:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;
+  --week-box-bad:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;
+  --week-box-good-bd:rgba(54,179,174,.5) !important;
+  --week-box-bad-bd:rgba(229,72,77,.5) !important;
+  --cap-bg:linear-gradient(180deg,#c7efec,#aee5e1) !important;--cap-border:#86c4be !important;
+  --warn-bg:linear-gradient(135deg,#fef3d7,#fde5b8) !important;
+  --warn-danger-bg:linear-gradient(135deg,#fcdcdc,#f8b8b8) !important;
+  --warn-border:#d4a04a !important;--warn-danger-border:#d44a4a !important;
+  --wm-bg:rgba(10,46,44,.4) !important;
+  --toast-success:linear-gradient(135deg,#58cec9,#36b3ae) !important;
+  --toast-info:linear-gradient(135deg,#7fd9d4,#36b3ae) !important;
+  --card-tp-bg:linear-gradient(145deg,rgba(54,179,174,.09),rgba(54,179,174,.015)) !important;
+  --card-tp-bd:rgba(54,179,174,.45) !important;
+  --card-sl-bg:linear-gradient(145deg,rgba(229,72,77,.06),rgba(229,72,77,.01)) !important;
+  --card-sl-bd:rgba(229,72,77,.35) !important;
+}
+/* کارت بانکی Aqua */
+body.light .bank-card{background:linear-gradient(135deg,#5fd0cb 0%,#36b3ae 45%,#1e7b77 100%) !important;border-color:rgba(255,255,255,.35) !important;color:#fff !important;box-shadow:0 8px 26px rgba(30,123,119,.35) !important}
+body.light .bank-card .bc-name,body.light .bank-card .bc-balance{color:#fff !important;text-shadow:0 2px 10px rgba(0,0,0,.15) !important}
+body.light .bank-card .bc-label{color:rgba(255,255,255,.82) !important}
+body.light .bank-card .bc-type{background:rgba(255,255,255,.22) !important;color:#fff !important}
+body.light .bank-card .bc-pl.pos{color:#d7fffb !important}
+body.light .bank-card .bc-pl.neg{color:#ffd5d5 !important}
+body.light .bank-card::after{background:linear-gradient(90deg,transparent,#d8fffc,transparent) !important}
+body.light .bank-card.purple{background:linear-gradient(135deg,#9b7fd4 0%,#7c6ee6 45%,#5a4bb8 100%) !important;border-color:rgba(255,255,255,.3) !important}
+body.light .bank-card.green{background:linear-gradient(135deg,#5fd0cb 0%,#36b3ae 45%,#1e7b77 100%) !important;border-color:rgba(255,255,255,.3) !important}
+body.light .bank-card.orange{background:linear-gradient(135deg,#ffa940 0%,#e69a18 45%,#b57810 100%) !important;border-color:rgba(255,255,255,.3) !important}
+body.light .bank-card .bc-chip{background:linear-gradient(135deg,#c9a84c,#8b7a2c) !important}
+body.light .toggle .slider{background:#a8cdc9 !important}
+body.light .toggle input:checked+.slider{background:var(--green) !important}
+body.light .btn.tp.on{background:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;border-color:var(--green) !important;color:var(--t1) !important}
+body.light .btn.sl.on{background:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;border-color:var(--red) !important;color:#a8242a !important}
+body.light .tr-mini .bull.on{background:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;border-color:var(--green) !important;color:var(--t1) !important}
+body.light .tr-mini .bear.on{background:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;border-color:var(--red) !important;color:#a8242a !important}
+body.light .wr.win{background:linear-gradient(180deg,#b5ebe7,#8fe0da) !important;border-color:#86c4be !important}
+body.light .wr.lose{background:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;border-color:#f0a8a8 !important}
+body.light .wr.win .val{color:var(--t1) !important}
+body.light .wr.lose .val{color:#a8242a !important}
+body.light .logout-btn{background:linear-gradient(180deg,#fde3e3,#f8d4d4) !important;border-color:var(--red) !important;color:#a8242a !important}
+body.light .row.on{background:linear-gradient(90deg,rgba(54,179,174,.1),rgba(54,179,174,.02) 30%,transparent) !important}
+body.light .bar{background:#b8dfdb !important}
+body.light .capacity-bar{background:rgba(0,0,0,.08) !important}
+body.light .set-row{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 3px rgba(12,90,86,.05) !important}
+body.light .card,body.light .cell{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2px 8px rgba(12,90,86,.06) !important}
+body.light .btn-primary{box-shadow:0 4px 16px rgba(54,179,174,.35) !important}
+body.light .home-act-btn.primary{box-shadow:0 4px 16px rgba(54,179,174,.3) !important}
+body.light .app-nav button.active .ni{filter:drop-shadow(0 0 8px rgba(54,179,174,.6)) !important}
+body.light .app-nav button.active::before{background:var(--green) !important}
+body.light .acc-list .bank-card.active{box-shadow:0 0 0 2px var(--green),0 8px 32px rgba(54,179,174,.35) !important}
+body.light .acc-list .bank-card .badge-active{background:var(--green) !important;color:#fff !important}
+body.light .search-bar input[type="text"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234d8782' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") !important}
+body.light .toast.success,body.light .toast.warning,body.light .toast.info,body.light .toast.error{color:#fff !important}
+body.light .kbd-hint{background:rgba(255,255,255,.95) !important;border-color:#a9d6d1 !important;color:var(--t3) !important}
+body.light .kbd-hint kbd{background:rgba(54,179,174,.1) !important;border-color:#a9d6d1 !important;color:var(--t2) !important}
+
+/* ═══ ۲. FAB فقط در تب ثبت ═══ */
+body:not(.view-record) .today-fab{display:none !important}
+
+/* ═══ ۳. کوتاه‌تر شدن چیپ‌های ردیف ثبت تا جا بشن ═══ */
+.tc-secondary{gap:3px !important;padding-top:10px !important;margin-top:4px !important}
+.tc-secondary .chip{padding:4px 7px !important;font-size:9.5px !important;gap:2px !important;border-radius:14px !important}
+.tc-secondary .chip.has-note,.tc-secondary .chip.disc-yes,.tc-secondary .chip.disc-no,.tc-secondary .chip.disc-unset{padding:4px 7px !important}
+/* اجازهٔ اسکرول افقی اگر خیلی طول شد */
+.tc-secondary{overflow-x:auto !important;scrollbar-width:thin !important}
+.tc-secondary::-webkit-scrollbar{height:3px}
+.tc-secondary::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+
+/* ═══ ۴. VIP Grid طلایی ═══ */
+.vip-grid-box{
+  background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.04));
+  border:1px solid rgba(201,168,76,.5);
+  border-radius:16px;
+  padding:14px;
+  margin:12px 0;
+  position:relative;
+  overflow:hidden;
+}
+.vip-grid-box::before{
+  content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(201,168,76,.18) 0%,transparent 60%);
+  pointer-events:none;
+}
+body.light .vip-grid-box{
+  background:linear-gradient(135deg,rgba(194,155,56,.15),rgba(194,155,56,.05));
+  border-color:rgba(194,155,56,.55);
+}
+.vip-grid-head{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  position:relative;z-index:1;
+}
+.vip-grid-head h3{
+  font-size:12px;color:var(--gold);font-weight:900;
+  margin:0;display:flex;align-items:center;gap:6px;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.vip-grid-head .vgb-ico{font-size:18px}
+.vip-grid-head .vgb-count{
+  font-size:9px;padding:2px 6px;border-radius:4px;
+  background:rgba(201,168,76,.2);color:var(--gold);font-weight:800;
+  margin-inline-start:auto;
+}
+.vip-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  position:relative;z-index:1;
+}
+.vip-tile{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:10px;
+  padding:10px 8px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .15s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.vip-tile:hover{
+  border-color:var(--gold);
+  background:linear-gradient(180deg,rgba(201,168,76,.15),rgba(201,168,76,.05));
+  transform:translateY(-1px);
+}
+.vip-tile:active{transform:scale(.96)}
+.vip-tile .vt-ico{font-size:20px;line-height:1;margin-bottom:2px}
+.vip-tile .vt-t{font-size:10.5px;font-weight:800;color:var(--t2);line-height:1.3}
+.vip-tile .vt-d{font-size:8.5px;color:var(--t5);line-height:1.4;font-weight:600}
+body.light .vip-tile{
+  background:linear-gradient(180deg,#fffdf5,#fff9e6);
+  border-color:rgba(194,155,56,.45);
+}
+body.light .vip-tile:hover{background:linear-gradient(180deg,#fff8e1,#fff3c7)}
+body.light .vip-tile .vt-t{color:var(--t1)}
+body.light .vip-tile .vt-d{color:var(--t4)}
+
+/* ═══ ۵. کارت ماشین‌حساب در خانه ═══ */
+.ps-home-card{
+  background:var(--card2);
+  border:1px solid var(--bd2);
+  border-radius:14px;
+  padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .15s;
+  margin-bottom:12px;
+}
+.ps-home-card:hover{border-color:var(--blue);background:var(--card)}
+.ps-home-card:active{transform:scale(.98)}
+.ps-home-card .phc-ico{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+body.light .ps-home-card .phc-ico{
+  background:linear-gradient(135deg,rgba(54,179,174,.2),rgba(54,179,174,.05));
+  border-color:rgba(54,179,174,.38);
+}
+.ps-home-card .phc-body{flex:1;min-width:0}
+.ps-home-card .phc-title{font-size:12.5px;font-weight:800;color:var(--t1);margin-bottom:2px}
+.ps-home-card .phc-desc{font-size:10.5px;color:var(--t4);line-height:1.5}
+.ps-home-card .phc-chev{font-size:18px;color:var(--t4);flex-shrink:0}
+
+/* مودال ماشین‌حساب */
+.psm-box{background:var(--section-bg);border:1px solid var(--bd2);border-radius:18px;max-width:480px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;max-height:90vh}
+.psm-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--modal-head-bg);border-bottom:1px solid var(--modal-head-bd)}
+.psm-head h3{font-size:14px;font-weight:800;color:var(--t1);display:flex;align-items:center;gap:8px}
+.psm-head button{background:rgba(128,128,128,.15);border:1px solid var(--bd2);color:var(--t3);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.psm-body{padding:14px;overflow-y:auto;flex:1}
+.psm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.psm-row.single{grid-template-columns:1fr}
+.psm-field{display:flex;flex-direction:column;gap:4px}
+.psm-field label{font-size:10px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:.3px}
+.psm-field input{width:100%;background:var(--input-bg);border:1px solid var(--bd2);color:var(--t1);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;font-family:inherit;font-variant-numeric:tabular-nums}
+.psm-field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(54,179,174,.18)}
+.psm-result{background:linear-gradient(135deg,rgba(54,179,174,.12),rgba(54,179,174,.03));border:1px solid rgba(54,179,174,.4);border-radius:14px;padding:14px;margin-top:10px;position:relative;overflow:hidden}
+.psm-result::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.psm-result .pr-lbl{font-size:10px;color:var(--t4);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.psm-result .pr-main{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.psm-result .pr-val{font-size:30px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.psm-result .pr-unit{font-size:13px;font-weight:800;color:var(--green)}
+.psm-result .pr-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid rgba(54,179,174,.2)}
+.psm-result .pr-detail .lbl{font-size:9.5px;color:var(--t5);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.psm-result .pr-detail .val{font-size:12.5px;font-weight:800;color:var(--t2);font-variant-numeric:tabular-nums;margin-top:2px}
+.psm-result.warn{background:linear-gradient(135deg,rgba(243,156,18,.12),rgba(243,156,18,.03));border-color:rgba(243,156,18,.4)}
+.psm-result.warn::before{background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.psm-result.warn .pr-val,.psm-result.warn .pr-unit{color:var(--orange)}
+.psm-foot{padding:12px 14px;border-top:1px solid var(--bd);display:flex;gap:8px}
+.psm-foot button{flex:1;padding:11px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid}
+.psm-cancel{background:var(--btn-bg);border-color:var(--bd2);color:var(--t3)}
+.psm-apply{background:var(--primary-bg);border-color:var(--green);color:var(--green)}
+.psm-context{display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(93,173,226,.08);border:1px solid rgba(93,173,226,.25);border-radius:10px;font-size:10.5px;margin-bottom:12px;color:var(--t3)}
+.psm-context b{color:var(--t1);font-weight:800}
+body.light .psm-context{background:rgba(54,179,174,.08);border-color:rgba(54,179,174,.28)}
+.psm-presets{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.psm-preset{background:var(--btn-bg);border:1px solid var(--bd2);color:var(--t4);border-radius:20px;padding:5px 11px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.psm-preset:hover{border-color:var(--blue);color:var(--blue)}
+</style>
+
+<script>
+/* ═══ BATCH C — JS ═══ */
+(function(){
+'use strict';
+const W=window;
+const L=(fa,en)=>LANG==='fa'?fa:en;
+
+/* ═══ ۱. نسخه ۹.۱ ═══ */
+try{
+  if(typeof I18N!=='undefined'){
+    if(I18N.fa){
+      I18N.fa.about_ver='نسخه ۹.۱';
+      I18N.fa.set_versionDesc='نسخه ۹.۱ · ساخته شده با ❤️';
+    }
+    if(I18N.en){
+      I18N.en.about_ver='Version 9.1';
+      I18N.en.set_versionDesc='Version 9.1 · Made with ❤️';
+    }
+  }
+}catch(e){}
+
+const _origRenderSettingsC1=W.renderSettings;
+W.renderSettings=function(){
+  _origRenderSettingsC1();
+  setTimeout(()=>{
+    const el=document.getElementById('view-settings');
+    if(!el)return;
+    el.innerHTML=el.innerHTML.replace(/>v5\.0</g,'>v9.1<').replace(/>v6\.0</g,'>v9.1<');
+  },30);
+};
+
+/* ═══ ۲. FAB فقط در تب ثبت ═══ */
+const _origSetViewC=W.setView;
+W.setView=function(v,skipHistory){
+  _origSetViewC(v,skipHistory);
+  document.body.classList.toggle('view-record',v==='record');
+  if(v!=='record'){
+    const fab=document.getElementById('todayFab');
+    if(fab)fab.classList.remove('show');
+  }
+};
+/* init */
+setTimeout(()=>{
+  document.body.classList.toggle('view-record',currentView==='record');
+},100);
+
+/* ═══ ۳. فیلتر بازه اول تب نتایج ═══ */
+const _origRenderResultsC=W.renderResults;
+W.renderResults=function(){
+  _origRenderResultsC();
+  setTimeout(()=>{
+    const view=document.getElementById('view-results');
+    if(!view)return;
+    const filter=view.querySelector('.filter-box');
+    const weekly=view.querySelector('.weekly-section');
+    const selector=view.querySelector('.acct-selector');
+    if(filter&&weekly&&weekly.previousElementSibling!==filter){
+      // move filter right after account selector (before weekly)
+      if(selector&&selector.parentNode){
+        selector.parentNode.insertBefore(filter,selector.nextSibling);
+      }
+    }
+  },30);
+};
+
+/* ═══ ۴. VIP Grid — Welcome ═══ */
+const VIP_ITEMS=[
+  ['💎','حساب‌های نامحدود','بیش از ۲ حساب','vip_f1'],
+  ['📊','R-Multiple','سود بر حسب R','vip_f2'],
+  ['🏷','تگ‌های معامله','استراتژی/سشن/تایم‌فریم/مودی','vip_f3'],
+  ['📐','MAE/MFE','حداکثر شناوری','vip_f5'],
+  ['📈','Partial Close','بستن پله‌ای','vip_f4'],
+  ['🎯','آمار پیشرفته','Sharpe/Sortino/Calmar','vip_f6'],
+  ['🎲','Monte Carlo','شبیه‌سازی ۱۰۰۰ بار','vip_f7'],
+  ['⚖️','Benchmark','مقایسه با B&H','vip_f8'],
+  ['🛑','حد ضرر روزانه','هشدار لحظه‌ای','vip_f9'],
+  ['🔻','باخت متوالی','هشدار بعد از N','vip_f10'],
+  ['🧮','ماشین‌حساب حجم','محاسبه لات','vip_f11'],
+  ['📄','PDF / A/B / CSV','گزارش و مقایسه','vip_extra']
+];
+const VIP_ITEMS_EN=[
+  ['💎','Unlimited Accounts','More than 2','vip_f1'],
+  ['📊','R-Multiple','P/L in R','vip_f2'],
+  ['🏷','Trade Tags','Strategy/Session/TF/Mood','vip_f3'],
+  ['📐','MAE/MFE','Max excursion','vip_f5'],
+  ['📈','Partial Close','Scale-out','vip_f4'],
+  ['🎯','Advanced Stats','Sharpe/Sortino/Calmar','vip_f6'],
+  ['🎲','Monte Carlo','1000-run simulation','vip_f7'],
+  ['⚖️','Benchmark','Compare to B&H','vip_f8'],
+  ['🛑','Daily Loss Limit','Real-time warn','vip_f9'],
+  ['🔻','Consec Losses','Warn after N','vip_f10'],
+  ['🧮','Position Sizing','Lot calculator','vip_f11'],
+  ['📄','PDF / A/B / CSV','Reports & compare','vip_extra']
+];
+function buildVipGridHtml(){
+  const items=LANG==='fa'?VIP_ITEMS:VIP_ITEMS_EN;
+  return `<div class="vip-grid-box">
+    <div class="vip-grid-head">
+      <span class="vgb-ico">💎</span>
+      <h3>${L('امکانات VIP','VIP Features')}</h3>
+      <span class="vgb-count">${items.length} ${L('قابلیت','items')}</span>
+    </div>
+    <div class="vip-grid">
+      ${items.map(([ico,t,d,key])=>`<div class="vip-tile" data-vip-tile="${key}">
+        <span class="vt-ico">${ico}</span>
+        <span class="vt-t">${t}</span>
+        <span class="vt-d">${d}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* Welcome — add VIP grid */
+const _origRenderWelcomeC=W.renderWelcome;
+W.renderWelcome=function(){
+  _origRenderWelcomeC();
+  setTimeout(()=>{
+    const el=document.getElementById('screen-welcome');
+    if(!el)return;
+    if(el.querySelector('.vip-grid-box'))return;
+    const content=el.querySelector('.welcome-content');
+    if(!content)return;
+    const actions=content.querySelector('.welcome-actions');
+    if(actions){
+      actions.insertAdjacentHTML('beforebegin',buildVipGridHtml());
+    }
+  },10);
+};
+
+/* About — add VIP grid */
+const _origRenderAboutC=W.renderAbout;
+W.renderAbout=function(){
+  _origRenderAboutC();
+  setTimeout(()=>{
+    const el=document.getElementById('view-about');
+    if(!el)return;
+    if(el.querySelector('.vip-grid-box'))return;
+    const featBox=el.querySelector('.about-feat');
+    if(featBox&&featBox.parentNode){
+      featBox.parentNode.insertAdjacentHTML('afterend',buildVipGridHtml());
+    }
+  },10);
+};
+
+/* VIP tile click handler */
+document.addEventListener('click',e=>{
+  const tile=e.target.closest('[data-vip-tile]');
+  if(!tile)return;
+  const key=tile.dataset.vipTile;
+  if(key==='vip_extra'){
+    // Show feature modal for PDF (or general)
+    if(typeof openFeatureModal==='function'&&typeof FEATURE_DETAILS!=='undefined'&&FEATURE_DETAILS.export){
+      openFeatureModal('export');return;
+    }
+  }
+  if(typeof openVipModal==='function'){openVipModal();return;}
+},true);
+
+/* ═══ ۵. کارت ماشین‌حساب در Home ═══ */
+const _origRenderHomeC=W.renderHome;
+W.renderHome=function(){
+  _origRenderHomeC();
+  setTimeout(()=>{
+    const el=document.getElementById('view-home');
+    if(!el)return;
+    if(el.querySelector('.ps-home-card'))return;
+    const chartBox=el.querySelector('.home-chart');
+    if(!chartBox)return;
+    chartBox.insertAdjacentHTML('afterend',`<div class="ps-home-card" id="psHomeCard">
+      <div class="phc-ico">🧮</div>
+      <div class="phc-body">
+        <div class="phc-title">${L('ماشین‌حساب حجم','Position Sizing')}</div>
+        <div class="phc-desc">${L('محاسبه لات بر اساس ریسک — از حساب فعال','Lot calc by risk — active account')}</div>
+      </div>
+      <span class="phc-chev">‹</span>
+    </div>`);
+    const card=document.getElementById('psHomeCard');
+    if(card)card.addEventListener('click',openPsModal);
+  },30);
+};
+
+/* Remove PS section from settings */
+const _origRenderSettingsC2=W.renderSettings;
+W.renderSettings=function(){
+  _origRenderSettingsC2();
+  setTimeout(()=>{
+    const el=document.getElementById('view-settings');
+    if(!el)return;
+    el.querySelectorAll('.set-section').forEach(sec=>{
+      const h=sec.querySelector('h3');
+      if(!h)return;
+      const txt=h.textContent||'';
+      if(txt.includes('ماشین‌حساب')||txt.toLowerCase().includes('position')){
+        sec.remove();
+      }
+    });
+  },60);
+};
+
+/* PS Modal */
+function openPsModal(){
+  const acc=typeof getActive==='function'?getActive():null;
+  const p=acc?acc.plan:{};
+  const initCap=p.initial||1000;
+  const initRisk=p.riskPct||1;
+  const initStop=p.slPips||20;
+  const initSpread=p.spread||0;
+  const initPv=p.pipValue||10;
+  const sym=acc?acc.plan.symbol:'EURUSD';
+  const accName=acc?acc.name:'—';
+  let m=document.getElementById('psModal');
+  if(!m){
+    m=document.createElement('div');
+    m.id='psModal';
+    m.className='note-modal';
+    m.hidden=true;
+    document.body.appendChild(m);
+    if(typeof MODAL_IDS!=='undefined'&&Array.isArray(MODAL_IDS)&&!MODAL_IDS.includes('psModal')){
+      MODAL_IDS.push('psModal');
+    }
+  }
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="psm-box">
+    <div class="psm-head">
+      <h3>🧮 ${L('ماشین‌حساب حجم','Position Sizing')}</h3>
+      <button data-close>✕</button>
+    </div>
+    <div class="psm-body">
+      <div class="modal-desc">${L('💡 محاسبه لات بر اساس سرمایه، ریسک و استاپ. مقادیر از حساب فعال پر شده‌اند.','💡 Lot calc by capital, risk and stop. Values auto-filled from active account.')}</div>
+      <div class="psm-context">
+        <span style="font-size:14px">${acc?acc.icon:'💵'}</span>
+        <span>${L('حساب فعال:','Active account:')} <b>${escapeHtml(accName)}</b> · ${sym}</span>
+      </div>
+      <div class="psm-presets">
+        <button class="psm-preset" data-preset="0.5,10">${L('ریسک ۰.۵٪ · SL ۱۰','Risk 0.5% · SL 10')}</button>
+        <button class="psm-preset" data-preset="1,20">${L('ریسک ۱٪ · SL ۲۰','Risk 1% · SL 20')}</button>
+        <button class="psm-preset" data-preset="2,30">${L('ریسک ۲٪ · SL ۳۰','Risk 2% · SL 30')}</button>
+      </div>
+      <div class="psm-row">
+        <div class="psm-field"><label>${L('سرمایه ($)','Capital ($)')}</label><input type="number" id="psCap" value="${initCap}" step="10" min="1"></div>
+        <div class="psm-field"><label>${L('ریسک (%)','Risk (%)')}</label><input type="number" id="psRisk" value="${initRisk}" step="0.1" min="0.1"></div>
+      </div>
+      <div class="psm-row">
+        <div class="psm-field"><label>${L('استاپ (پیپ)','Stop (pips)')}</label><input type="number" id="psStop" value="${initStop}" step="1" min="1"></div>
+        <div class="psm-field"><label>${L('اسپرد (پیپ)','Spread (pips)')}</label><input type="number" id="psSpread" value="${initSpread}" step="0.1" min="0"></div>
+      </div>
+      <div class="psm-row single">
+        <div class="psm-field"><label>${L('ارزش پیپ ($ / pip / lot)','Pip value ($ / pip / lot)')}</label><input type="number" id="psPv" value="${initPv}" step="0.01" min="0.01"></div>
+      </div>
+      <div class="psm-result" id="psResult">
+        <div class="pr-lbl">${L('لات پیشنهادی','Suggested lot')}</div>
+        <div class="pr-main">
+          <span class="pr-val" id="psLot">—</span>
+          <span class="pr-unit">lots</span>
+        </div>
+        <div class="pr-details">
+          <div class="pr-detail"><span class="lbl">${L('مبلغ ریسک','Risk amount')}</span><span class="val" id="psRiskAmt">—</span></div>
+          <div class="pr-detail"><span class="lbl">${L('سود در TP','Profit at TP')}</span><span class="val" id="psTpAmt">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="psm-foot">
+      <button class="psm-cancel" data-close>${t('am_cancel')}</button>
+      <button class="psm-apply" id="psApply">${L('اعمال در حساب','Apply to account')}</button>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  function calc(){
+    const cap=parseFloat(document.getElementById('psCap').value)||0;
+    const risk=parseFloat(document.getElementById('psRisk').value)||0;
+    const stop=parseFloat(document.getElementById('psStop').value)||0;
+    const sp=parseFloat(document.getElementById('psSpread').value)||0;
+    const pv=parseFloat(document.getElementById('psPv').value)||0;
+    const box=document.getElementById('psResult');
+    const lotEl=document.getElementById('psLot');
+    const rEl=document.getElementById('psRiskAmt');
+    const tpEl=document.getElementById('psTpAmt');
+    if(cap<=0||risk<=0||stop<=0||pv<=0){
+      lotEl.textContent='—';rEl.textContent='—';tpEl.textContent='—';
+      box.className='psm-result';return;
+    }
+    const riskAmt=cap*risk/100;
+    const lot=riskAmt/((stop+sp)*pv);
+    lotEl.textContent=lot.toFixed(3);
+    rEl.textContent=fmt$(riskAmt);
+    tpEl.textContent=fmt$(lot*stop*pv);
+    if(lot>5||lot<0.01)box.className='psm-result warn';else box.className='psm-result';
+  }
+  ['psCap','psRisk','psStop','psSpread','psPv'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('input',calc);
+  });
+  m.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+    const[risk,stop]=b.dataset.preset.split(',').map(Number);
+    document.getElementById('psRisk').value=risk;
+    document.getElementById('psStop').value=stop;
+    m.querySelectorAll('.psm-preset').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    calc();
+  }));
+  const apply=document.getElementById('psApply');
+  if(apply)apply.addEventListener('click',()=>{
+    const acc2=getActive();if(!acc2)return;
+    acc2.plan.initial=parseFloat(document.getElementById('psCap').value)||acc2.plan.initial;
+    acc2.plan.riskPct=parseFloat(document.getElementById('psRisk').value)||acc2.plan.riskPct;
+    acc2.plan.slPips=parseFloat(document.getElementById('psStop').value)||acc2.plan.slPips;
+    acc2.plan.spread=parseFloat(document.getElementById('psSpread').value)||0;
+    acc2.plan.pipValue=parseFloat(document.getElementById('psPv').value)||acc2.plan.pipValue;
+    saveStore();
+    m.hidden=true;
+    toast(L('در حساب ذخیره شد','Saved to account'),'success');
+    if(currentView==='home')renderHome();
+    if(currentView==='settings')renderSettings();
+  });
+  calc();
+}
+
+/* ═══ ۶. Performance — content-visibility برای ردیف‌ها ═══ */
+const perfStyle=document.createElement('style');
+perfStyle.textContent=`
+.trade-card{content-visibility:auto;contain-intrinsic-size:auto 200px}
+.day-group{content-visibility:auto;contain-intrinsic-size:auto 200px}
+`;
+document.head.appendChild(perfStyle);
+
+/* ═══ ۷. init renders ═══ */
+try{if(currentView==='home')renderHome();}catch(e){}
+try{if(currentView==='settings')renderSettings();}catch(e){}
+try{if(currentView==='results')renderResults();}catch(e){}
+try{if(currentView==='about')renderAbout();}catch(e){}
+setTimeout(()=>{
+  if(currentView==='record'){try{renderRecord();}catch(e){}}
+  document.body.classList.toggle('view-record',currentView==='record');
+},200);
+
+})();
+</script>
+  <style>
+/* ═══ BATCH D CSS ═══ */
+
+/* ═══ ۱. Font size (zoom on body) ═══ */
+body{zoom:1}
+body[data-font="sm"]{zoom:.92}
+body[data-font="md"]{zoom:1}
+body[data-font="lg"]{zoom:1.08}
+
+/* ═══ ۲. رنگ‌بندی بخش‌های تنظیمات ═══ */
+.set-section.sec-account h3::before{background:var(--green)}
+.set-section.sec-appearance h3::before{background:var(--purple,#b29be0)}
+.set-section.sec-warn h3::before{background:var(--orange)}
+.set-section.sec-security h3::before{background:var(--red)}
+.set-section.sec-tools h3::before{background:var(--blue)}
+.set-section.sec-data h3::before{background:var(--gold)}
+.set-section.sec-prem h3::before{background:var(--gold)}
+.set-section.sec-about h3::before{background:var(--t4)}
+
+/* ═══ ۳. Font size segmented ═══ */
+.font-seg{
+  display:flex;gap:3px;
+  background:rgba(128,128,128,.08);
+  border:1px solid var(--bd2);border-radius:9px;
+  padding:3px;flex-shrink:0;
+}
+.font-seg button{
+  background:transparent;border:none;
+  color:var(--t4);border-radius:6px;
+  padding:5px 10px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:inherit;
+  transition:all .15s;
+  min-width:28px;
+}
+.font-seg button.on{
+  background:rgba(93,173,226,.15);color:var(--blue);
+  font-weight:800;
+}
+
+/* ═══ ۴. بج VIP/Free inline ═══ */
+.vip-tag-inline{
+  font-size:8.5px;font-weight:800;
+  padding:1px 5px;border-radius:4px;
+  background:linear-gradient(135deg,#c9a84c,#8b6b21);
+  color:#0a0e14;
+  margin-inline-end:4px;
+  vertical-align:middle;
+}
+.free-tag-inline{
+  font-size:8.5px;font-weight:800;
+  padding:1px 5px;border-radius:4px;
+  background:rgba(46,204,113,.18);
+  color:var(--green);
+  margin-inline-end:4px;
+  vertical-align:middle;
+}
+
+/* ═══ ۵. PIN screen ═══ */
+.pin-screen{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--bg,#0a0e14);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px;
+  animation:fadeIn .25s ease;
+}
+.pin-screen.dark{background:#0a0e14;color:#e6e9ef}
+.pin-screen.light{background:#d2edea;color:#0a2e2c}
+.pin-screen .pin-ico{font-size:56px;margin-bottom:14px;line-height:1}
+.pin-screen .pin-title{font-size:17px;font-weight:900;margin-bottom:6px}
+.pin-screen .pin-sub{font-size:12px;opacity:.7;margin-bottom:24px;font-weight:600}
+.pin-inputs{display:flex;gap:10px;margin-bottom:16px;direction:ltr}
+.pin-inputs input{
+  width:52px;height:64px;text-align:center;
+  font-size:26px;font-weight:800;
+  background:rgba(128,128,128,.1);
+  border:2px solid var(--bd2);border-radius:12px;
+  color:var(--t1);font-family:inherit;
+  outline:none;transition:all .15s;
+}
+.pin-inputs input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(46,204,113,.2);
+  background:rgba(46,204,113,.05);
+}
+.pin-err{color:var(--red);font-size:12px;font-weight:700;min-height:18px;margin-bottom:12px}
+.pin-submit{
+  background:linear-gradient(180deg,#52e08a,#2ecc71);
+  border:1px solid #2ecc71;color:#0a0e14;
+  padding:12px 40px;border-radius:12px;
+  font-size:14px;font-weight:800;cursor:pointer;
+  font-family:inherit;
+  box-shadow:0 4px 16px rgba(46,204,113,.35);
+}
+.pin-submit:active{transform:scale(.97)}
+
+/* ═══ ۶. PIN setup modal inputs ═══ */
+.pin-input-lg{
+  width:100%;background:var(--input-bg);
+  border:1px solid var(--bd2);color:var(--t1);
+  padding:12px;border-radius:10px;
+  font-size:15px;text-align:center;
+  font-family:inherit;letter-spacing:8px;
+  font-weight:800;font-variant-numeric:tabular-nums;
+}
+.pin-input-lg:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,204,113,.15)}
+
+.pin-active-banner{
+  background:rgba(46,204,113,.12);
+  border:1px solid rgba(46,204,113,.4);
+  border-radius:10px;padding:12px;
+  margin-bottom:14px;
+  font-size:12px;color:var(--green);
+  font-weight:700;text-align:center;
+}
+
+/* ═══ ۷. Faster animations ═══ */
+.trade-card,.day-row,.set-row{transition-duration:.12s !important}
+.modal-box,.nm-box,.am-box,.reviews-modal-box,.psm-box{animation-duration:.15s !important}
+
+/* ═══ ۸. Prevent overscroll jank ═══ */
+html,body{overscroll-behavior-y:none}
+#view-record{min-height:100vh}
+
+/* ═══ ۹. Reduce reflow on scroll ═══ */
+.day-group{contain:layout style paint}
+.trade-card{contain:layout style}
+</style>
+
+<script>
+/* ═══ BATCH D — JS ═══ */
+(function(){
+'use strict';
+const W=window;
+const L=(fa,en)=>LANG==='fa'?fa:en;
+
+/* ═══ ۱. Font size + settings defaults ═══ */
+const _origLoadStoreD=W.loadStore;
+W.loadStore=function(){
+  _origLoadStoreD();
+  setTimeout(()=>{
+    if(store&&store.settings){
+      if(!store.settings.fontSize)store.settings.fontSize='md';
+      if(store.settings.haptic===undefined)store.settings.haptic=true;
+      if(store.settings.reminder===undefined)store.settings.reminder=false;
+      if(store.settings.reminderTime===undefined)store.settings.reminderTime='21:00';
+    }
+    document.body.dataset.font=(store&&store.settings&&store.settings.fontSize)||'md';
+  },80);
+};
+
+/* Apply on load if store already loaded */
+setTimeout(()=>{
+  if(store&&store.settings){
+    if(!store.settings.fontSize)store.settings.fontSize='md';
+    if(store.settings.haptic===undefined)store.settings.haptic=true;
+    if(store.settings.reminder===undefined)store.settings.reminder=false;
+    if(store.settings.reminderTime===undefined)store.settings.reminderTime='21:00';
+  }
+  document.body.dataset.font=(store&&store.settings&&store.settings.fontSize)||'md';
+},300);
+
+/* ═══ ۲. Haptic on TP/SL ═══ */
+document.addEventListener('click',e=>{
+  if(!store||!store.settings)return;
+  if(store.settings.haptic===false)return;
+  if(!navigator.vibrate)return;
+  const btn=e.target.closest('[data-r]');
+  if(btn){
+    const r=btn.dataset.r;
+    if(r==='TP')navigator.vibrate([20,40,20]);
+    else if(r==='SL')navigator.vibrate([60,30,60]);
+    else navigator.vibrate(15);
+  }
+},true);
+
+/* ═══ ۳. PIN system ═══ */
+const PIN_KEY='bt-pin-v1';
+function hashPin(pin){return hashPw(pin,'bt-pin-salt-v1');}
+function hasPin(){return!!safeGet(PIN_KEY);}
+function setPin(pin){safeSet(PIN_KEY,hashPin(pin));}
+function clearPin(){safeRemove(PIN_KEY);}
+function checkPin(pin){return hashPin(pin)===safeGet(PIN_KEY);}
+
+function showPinScreen(onSuccess){
+  const isLight=document.body.classList.contains('light');
+  const screen=document.createElement('div');
+  screen.className='pin-screen '+(isLight?'light':'dark');
+  screen.id='pinScreen';
+  screen.innerHTML=`
+    <div class="pin-ico">🔐</div>
+    <div class="pin-title">${L('قفل برنامه','App Lock')}</div>
+    <div class="pin-sub">${L('PIN را وارد کنید','Enter PIN')}</div>
+    <div class="pin-inputs">
+      <input type="password" inputmode="numeric" maxlength="1" data-pin-idx="0" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" data-pin-idx="1" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" data-pin-idx="2" autocomplete="off">
+      <input type="password" inputmode="numeric" maxlength="1" data-pin-idx="3" autocomplete="off">
+    </div>
+    <div class="pin-err" id="pinErr"></div>
+    <button class="pin-submit" id="pinSubmit">${L('تأیید','Confirm')}</button>
+  `;
+  document.body.appendChild(screen);
+  const inputs=screen.querySelectorAll('[data-pin-idx]');
+  inputs[0].focus();
+  inputs.forEach((inp,i)=>{
+    inp.addEventListener('input',()=>{
+      inp.value=inp.value.replace(/\D/g,'');
+      if(inp.value.length===1&&i<3)inputs[i+1].focus();
+      const pin=[...inputs].map(x=>x.value).join('');
+      if(pin.length===4)setTimeout(submitPin,80);
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&inp.value===''&&i>0)inputs[i-1].focus();
+    });
+    inp.addEventListener('paste',e=>{
+      const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'');
+      if(t.length===4){
+        e.preventDefault();
+        t.split('').forEach((ch,j)=>{if(inputs[j])inputs[j].value=ch;});
+        setTimeout(submitPin,100);
+      }
+    });
+  });
+  function submitPin(){
+    const pin=[...inputs].map(x=>x.value).join('');
+    if(pin.length!==4){
+      document.getElementById('pinErr').textContent=L('PIN را کامل وارد کنید','Enter full PIN');
+      return;
+    }
+    if(checkPin(pin)){
+      screen.remove();
+      onSuccess();
+    }else{
+      document.getElementById('pinErr').textContent=L('PIN اشتباه است','Wrong PIN');
+      inputs.forEach(x=>x.value='');
+      inputs[0].focus();
+      if(navigator.vibrate)navigator.vibrate(100);
+    }
+  }
+  document.getElementById('pinSubmit').addEventListener('click',submitPin);
+}
+
+/* PIN in boot flow */
+let _pinVerified=false;
+const _origEnterAppD=W.enterApp;
+W.enterApp=function(){
+  if(hasPin()&&!_pinVerified){
+    showPinScreen(()=>{_pinVerified=true;_origEnterAppD();});
+    return;
+  }
+  _origEnterAppD();
+};
+
+/* ═══ ۴. PIN setup modal ═══ */
+function openPinSetup(){
+  const m=document.getElementById('reviewsModal');
+  const active=hasPin();
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>🔐 ${L('قفل برنامه','App Lock')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 PIN چهار رقمی برای قفل برنامه. هر بار که اپ باز می‌شه باید PIN رو وارد کنی.','💡 4-digit PIN. You must enter it each time the app opens.')}</div>
+      ${active?`
+        <div class="pin-active-banner">✅ ${L('قفل فعال است','Lock is active')}</div>
+        <button id="pinDisable" class="act-btn red" style="width:100%;padding:12px">${L('غیرفعال کردن قفل','Disable lock')}</button>
+      `:`
+        <input type="password" id="pinNew1" class="pin-input-lg" inputmode="numeric" maxlength="4" placeholder="${L('PIN جدید','New PIN')}" style="margin-bottom:10px">
+        <input type="password" id="pinNew2" class="pin-input-lg" inputmode="numeric" maxlength="4" placeholder="${L('تکرار PIN','Repeat PIN')}" style="margin-bottom:10px">
+        <div id="pinSetupErr" style="color:var(--red);font-size:11.5px;text-align:center;min-height:16px;margin-bottom:10px;font-weight:700"></div>
+        <button id="pinSave" class="act-btn primary" style="width:100%;padding:12px">${L('فعال‌سازی قفل','Enable lock')}</button>
+      `}
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  if(active){
+    const dis=document.getElementById('pinDisable');
+    if(dis)dis.addEventListener('click',()=>{
+      const p=prompt(L('PIN فعلی را وارد کن','Enter current PIN'));
+      if(p&&checkPin(p)){clearPin();m.hidden=true;toast(L('قفل غیرفعال شد','Lock disabled'),'info');}
+      else if(p)toast(L('PIN اشتباه','Wrong PIN'),'error');
+    });
+  }else{
+    const save=document.getElementById('pinSave');
+    if(save)save.addEventListener('click',()=>{
+      const p1=document.getElementById('pinNew1').value;
+      const p2=document.getElementById('pinNew2').value;
+      const err=document.getElementById('pinSetupErr');
+      if(!/^\d{4}$/.test(p1)){err.textContent=L('PIN باید ۴ رقم باشد','PIN must be 4 digits');return;}
+      if(p1!==p2){err.textContent=L('PIN مطابقت ندارد','PINs do not match');return;}
+      setPin(p1);m.hidden=true;
+      toast(L('قفل فعال شد','Lock enabled'),'success');
+    });
+  }
+}
+
+/* ═══ ۵. Export date range ═══ */
+function exportDateRange(from,to){
+  const acc=getActive();
+  if(!acc)return;
+  const days=getDaysForAccount(acc).filter(d=>d.k>=from&&d.k<=to);
+  let csv='\uFEFFSymbol,Date,DateFa,Dow,Trade#,Trend,Direction,Result,P/L,Discipline,Note\n';
+  const stats=computeStats(acc,acc.filter);
+  days.forEach(d=>{
+    const entry=acc.days[d.k]||{};
+    const trades=getDayTrades(entry);
+    if(d.isHol||!trades.length)return;
+    const details=(stats.tradeDetailsMap&&stats.tradeDetailsMap[d.k])||[];
+    trades.forEach((trade,ti)=>{
+      const tr=trade.trend||'';
+      const dr=trade.direction||'';
+      const r=trade.result||'';
+      const n=trade.notes;let nT='';
+      if(n)nT=(n.text||'')+(n.images&&n.images.length?` [${n.images.length} photos]`:'');
+      const dv=trade.disc||0;
+      const dL=dv===1?'On plan':(dv===2?'Off plan':'—');
+      const trl=tr==='bull'?'Bull':(tr==='bear'?'Bear':'—');
+      const drl=dr==='buy'?'Buy':(dr==='sell'?'Sell':'—');
+      const lb=r==='TP'?'TP':(r==='SL'?'Stop':(r==='NT'?'NT':'—'));
+      const td=details.find(x=>x.idx===ti);
+      const pl=td?td.amount:0;
+      csv+=`${acc.plan.symbol},${d.k},${faDate(d.k)},${dowName(d.dow)},${ti+1},${trl},${drl},${lb},${pl?pl.toFixed(2):'0'},${dL},"${nT.replace(/"/g,'""')}"\n`;
+    });
+  });
+  download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`${acc.name}-${from}_${to}.csv`);
+  toast(L('خروجی دانلود شد','Export downloaded'),'success');
+}
+
+/* ═══ ۶. Daily reminder ═══ */
+let _reminderTimer=null;
+function scheduleReminder(){
+  if(_reminderTimer){clearInterval(_reminderTimer);_reminderTimer=null;}
+  if(!store||!store.settings||!store.settings.reminder)return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  _reminderTimer=setInterval(()=>{
+    const now=new Date();
+    const hh=String(now.getHours()).padStart(2,'0');
+    const mm=String(now.getMinutes()).padStart(2,'0');
+    const time=store.settings.reminderTime||'21:00';
+    if(`${hh}:${mm}`===time){
+      const lastKey='bt-reminder-last';
+      const today=todayStr();
+      if(safeGet(lastKey)===today)return;
+      safeSet(lastKey,today);
+      try{
+        new Notification(L('ژورنال معاملاتی','Trading Journal'),{
+          body:L('معاملات امروزت رو ثبت کردی؟','Did you record today\'s trades?'),
+          icon:'data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="26" fill="#2ecc71"/><path d="M28 78 L48 55 L65 66 L92 34" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'),
+          tag:'trading-journal-reminder'
+        });
+      }catch(e){}
+    }
+  },60000);
+}
+
+/* ═══ ۷. Settings redesign — reorder + new items ═══ */
+const _origRenderSettingsD=W.renderSettings;
+W.renderSettings=function(){
+  _origRenderSettingsD();
+  setTimeout(()=>{
+    const el=document.getElementById('view-settings');
+    if(!el)return;
+    const sections=Array.from(el.querySelectorAll('.set-section'));
+    let account,appearance,warn,prem,about,data,tools;
+    sections.forEach(s=>{
+      const h=s.querySelector('h3');
+      const txt=h?h.textContent:'';
+      if(s.id==='newSettingsSec'||/ابزارهای جدید|New Tools|Tools/i.test(txt))tools=s;
+      else if(/حساب کاربری|User account/i.test(txt))account=s;
+      else if(/ظاهر|Appearance/i.test(txt))appearance=s;
+      else if(/راهنما|Help & warn/i.test(txt))warn=s;
+      else if(/اشتراک|Premium/i.test(txt))prem=s;
+      else if(/درباره|About & info|About/i.test(txt))about=s;
+      else if(/داده|Data/i.test(txt))data=s;
+    });
+
+    /* --- appearance: add Font size row --- */
+    if(appearance&&!appearance.querySelector('[data-font-size]')){
+      const fs=(store&&store.settings&&store.settings.fontSize)||'md';
+      const row=document.createElement('div');
+      row.className='set-row';
+      row.innerHTML=`
+        <div class="sico">🔤</div>
+        <div class="sl">${L('اندازه فونت','Font size')}<div class="sd">${L('کوچک، متوسط، بزرگ','Small, Medium, Large')}</div></div>
+        <div class="font-seg">
+          <button data-font-size="sm"${fs==='sm'?' class="on"':''}>ص</button>
+          <button data-font-size="md"${fs==='md'?' class="on"':''}>م</button>
+          <button data-font-size="lg"${fs==='lg'?' class="on"':''}>ب</button>
+        </div>`;
+      appearance.appendChild(row);
+      row.querySelectorAll('[data-font-size]').forEach(b=>{
+        b.addEventListener('click',()=>{
+          const sz=b.dataset.fontSize;
+          document.body.dataset.font=sz;
+          if(store&&store.settings){store.settings.fontSize=sz;saveStore();}
+          row.querySelectorAll('[data-font-size]').forEach(x=>x.classList.remove('on'));
+          b.classList.add('on');
+        });
+      });
+    }
+
+    /* --- appearance: add Haptic row --- */
+    if(appearance&&!appearance.querySelector('#setHaptic')){
+      const haptic=store&&store.settings&&store.settings.haptic!==false;
+      const row=document.createElement('div');
+      row.className='set-row';
+      row.innerHTML=`
+        <div class="sico">📳</div>
+        <div class="sl">${L('لرزش و صدا','Haptic & sound')}<div class="sd">${L('بازخورد لمسی هنگام TP/SL','Haptic on TP/SL')}</div></div>
+        <label class="toggle"><input type="checkbox" id="setHaptic"${haptic?' checked':''}><span class="slider"></span></label>`;
+      appearance.appendChild(row);
+      document.getElementById('setHaptic').addEventListener('change',e=>{
+        if(store&&store.settings){store.settings.haptic=e.target.checked;saveStore();}
+        if(e.target.checked&&navigator.vibrate)navigator.vibrate(30);
+      });
+    }
+
+    /* --- warn: add Daily reminder row --- */
+    if(warn&&!warn.querySelector('#setReminder')){
+      const reminder=store&&store.settings&&store.settings.reminder;
+      const row=document.createElement('div');
+      row.className='set-row';
+      row.innerHTML=`
+        <div class="sico">🔔</div>
+        <div class="sl">${L('یادآور روزانه','Daily reminder')}<div class="sd">${L('ساعت ۹ شب — ثبت معاملات امروز','9 PM — record today\'s trades')}</div></div>
+        <label class="toggle"><input type="checkbox" id="setReminder"${reminder?' checked':''}><span class="slider"></span></label>`;
+      warn.appendChild(row);
+      document.getElementById('setReminder').addEventListener('change',async e=>{
+        if(e.target.checked){
+          if('Notification' in window){
+            const perm=await Notification.requestPermission();
+            if(perm==='granted'){
+              if(store&&store.settings){store.settings.reminder=true;saveStore();}
+              scheduleReminder();
+              toast(L('یادآور فعال شد','Reminder enabled'),'success');
+            }else{
+              e.target.checked=false;
+              toast(L('دسترسی رد شد','Permission denied'),'warning');
+            }
+          }else{
+            toast(L('پشتیبانی نمی‌شه','Not supported'),'warning');
+            e.target.checked=false;
+          }
+        }else{
+          if(store&&store.settings){store.settings.reminder=false;saveStore();}
+          if(_reminderTimer){clearInterval(_reminderTimer);_reminderTimer=null;}
+        }
+      });
+    }
+
+    /* --- security section (PIN) --- */
+    let security=null;
+    if(!el.querySelector('.sec-security')){
+      security=document.createElement('div');
+      security.className='set-section sec-security';
+      security.innerHTML=`
+        <h3>${L('امنیت','Security')}</h3>
+        <div class="set-row clickable" id="pinLockRow">
+          <div class="sico">🔐</div>
+          <div class="sl">${L('قفل برنامه','App lock')}<div class="sd">${L('PIN — برای ورود به اپ','PIN — to open the app')}</div></div>
+          <span class="chev">‹</span>
+        </div>`;
+      el.appendChild(security);
+      const row=document.getElementById('pinLockRow');
+      if(row)row.addEventListener('click',openPinSetup);
+      if(hasPin()){
+        const sd=row.querySelector('.sd');
+        if(sd)sd.textContent=L('قفل فعال است ✅','Lock active ✅');
+      }
+    }else{
+      security=el.querySelector('.sec-security');
+    }
+
+    /* --- data: add export range row --- */
+    if(data&&!data.querySelector('[data-action="exportRange"]')){
+      const row=document.createElement('div');
+      row.className='set-row clickable';
+      row.setAttribute('data-action','exportRange');
+      row.innerHTML=`
+        <div class="sico">📤</div>
+        <div class="sl">${L('خروجی بازه خاص','Export date range')}<div class="sd">${L('خروجی از تاریخ X تا Y','Export from X to Y')}</div></div>
+        <span class="chev">‹</span>`;
+      const resetRow=data.querySelector('[data-action="resetAll"]');
+      if(resetRow)data.insertBefore(row,resetRow);
+      else data.appendChild(row);
+      row.addEventListener('click',()=>{
+        if(typeof openDatePicker==='function'){
+          openDatePicker('',(fromDate)=>{
+            if(!fromDate)return;
+            openDatePicker('',(toDate)=>{
+              if(!toDate)return;
+              exportDateRange(fromDate,toDate);
+            });
+          });
+        }
+      });
+    }
+
+    /* --- add VIP/Free badges to tools --- */
+    if(tools){
+      tools.querySelectorAll('[data-new-action]').forEach(row=>{
+        const act=row.dataset.newAction;
+        const sl=row.querySelector('.sl');
+        if(!sl)return;
+        if(act==='importCsv'||act==='abCompare'||act==='pdfReport'){
+          if(!sl.querySelector('.vip-tag-inline'))
+            sl.insertAdjacentHTML('afterbegin','<span class="vip-tag-inline">VIP</span>');
+        }else if(act==='recycleBin'){
+          if(!sl.querySelector('.free-tag-inline'))
+            sl.insertAdjacentHTML('afterbegin',`<span class="free-tag-inline">${L('رایگان','Free')}</span>`);
+        }
+      });
+    }
+
+    /* --- reorder: 8 sections --- */
+    const order=[account,appearance,warn,security,tools,data,prem,about];
+    order.forEach(s=>{if(s)el.appendChild(s);});
+
+    /* --- add color classes --- */
+    if(account)account.classList.add('sec-account');
+    if(appearance)appearance.classList.add('sec-appearance');
+    if(warn)warn.classList.add('sec-warn');
+    if(tools)tools.classList.add('sec-tools');
+    if(data)data.classList.add('sec-data');
+    if(prem)prem.classList.add('sec-prem');
+    if(about)about.classList.add('sec-about');
+  },80);
+};
+
+/* ═══ ۸. Performance tweaks ═══ */
+/* Defer renderRecord via rAF */
+const _origRenderRecordD=W.renderRecord;
+W.renderRecord=function(){
+  if(W._renderRecordPending)return;
+  W._renderRecordPending=true;
+  requestAnimationFrame(()=>{
+    W._renderRecordPending=false;
+    _origRenderRecordD();
+  });
+};
+
+/* Throttle chart redraws */
+let _chartThrottle=null;
+const _origDrawChartD=W.drawChart;
+W.drawChart=function(id,pts,init){
+  if(_chartThrottle)clearTimeout(_chartThrottle);
+  _chartThrottle=setTimeout(()=>{_origDrawChartD(id,pts,init);},16);
+};
+
+/* ═══ ۹. Schedule reminder on load ═══ */
+setTimeout(()=>{
+  scheduleReminder();
+},1000);
+
+/* ═══ ۱۰. Re-render settings if open ═══ */
+setTimeout(()=>{
+  if(typeof currentView!=='undefined'&&currentView==='settings'){
+    try{renderSettings();}catch(e){}
+  }
+},200);
+
+})();
+</script>
+  <style>
 /* ═══ BATCH E CSS ═══ */
 
 /* ═══ ۱. فونت وزیر ═══ */
