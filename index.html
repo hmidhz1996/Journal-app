@@ -12864,5 +12864,337 @@ setTimeout(()=>{
 
 })();
 </script>
+  <style>
+/* ═══ FIX 1: Login/Welcome scroll ═══ */
+#screen-login .login-content,
+#screen-welcome .welcome-content{
+  margin-top:auto !important;
+  margin-bottom:auto !important;
+}
+
+/* ═══ FIX 2: چیپ‌های فشرده + حذف لیبل‌ها ═══ */
+.tc-block-lbl{display:none !important}
+.tc-block{margin-bottom:8px !important}
+.tc-block:last-of-type{margin-bottom:0 !important}
+.tc-head{margin-bottom:10px !important}
+.tc-secondary{gap:4px !important;padding-top:10px !important;margin-top:4px !important}
+.tc-secondary .chip{padding:4px 7px !important;font-size:9.5px !important;gap:2px !important;border-radius:14px !important}
+
+/* Active states — تم تاریک */
+body:not(.light) .tc-seg button.bull.on,
+body:not(.light) .tc-seg button.tp.on{
+  background:linear-gradient(180deg,rgba(46,204,113,.28),rgba(46,204,113,.14)) !important;
+  color:#52e08a !important;border:1px solid rgba(46,204,113,.55) !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(46,204,113,.2) !important;
+}
+body:not(.light) .tc-seg button.bear.on,
+body:not(.light) .tc-seg button.sl.on{
+  background:linear-gradient(180deg,rgba(255,92,92,.28),rgba(255,92,92,.14)) !important;
+  color:#ff7a7a !important;border:1px solid rgba(255,92,92,.55) !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(255,92,92,.2) !important;
+}
+body:not(.light) .tc-seg button.buy.on{
+  background:linear-gradient(180deg,rgba(93,173,226,.28),rgba(93,173,226,.14)) !important;
+  color:#7dc3ef !important;border:1px solid rgba(93,173,226,.55) !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(93,173,226,.2) !important;
+}
+body:not(.light) .tc-seg button.sell.on{
+  background:linear-gradient(180deg,rgba(243,156,18,.28),rgba(243,156,18,.14)) !important;
+  color:#ffb84d !important;border:1px solid rgba(243,156,18,.55) !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(243,156,18,.2) !important;
+}
+body:not(.light) .tc-seg button.nt.on{
+  background:linear-gradient(180deg,rgba(128,128,128,.25),rgba(128,128,128,.12)) !important;
+  color:var(--t1) !important;border:1px solid rgba(128,128,128,.45) !important;
+  font-weight:800 !important;
+}
+
+/* Active states — تم روشن Aqua */
+body.light .tc-seg{background:linear-gradient(180deg,#ffffff,#f3fcfa) !important;border-color:#a9d6d1 !important}
+body.light .tc-seg button{color:#4d8782 !important;font-weight:700 !important}
+body.light .tc-seg button.bull.on,
+body.light .tc-seg button.buy.on,
+body.light .tc-seg button.tp.on{
+  background:linear-gradient(180deg,#a8e8e4,#7fdcd6) !important;
+  color:#0a2e2c !important;border-color:#36b3ae !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(54,179,174,.28) !important;
+}
+body.light .tc-seg button.bear.on,
+body.light .tc-seg button.sl.on{
+  background:linear-gradient(180deg,#ffd6d6,#ffb8b8) !important;
+  color:#8a1d22 !important;border-color:#e5484d !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(229,72,77,.28) !important;
+}
+body.light .tc-seg button.sell.on{
+  background:linear-gradient(180deg,#ffe8b8,#ffd080) !important;
+  color:#8a5200 !important;border-color:#d98218 !important;
+  font-weight:800 !important;box-shadow:0 2px 8px rgba(217,130,24,.28) !important;
+}
+body.light .tc-seg button.nt.on{
+  background:linear-gradient(180deg,#dceee9,#c8e5e0) !important;
+  color:#164743 !important;border-color:#86c4be !important;
+  font-weight:800 !important;
+}
+
+/* عمق کارت‌ها — Aqua */
+body.light .trade-card{
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 12px rgba(12,90,86,.08),0 1px 3px rgba(12,90,86,.04) !important;
+}
+body.light .trade-card.tp{
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(54,179,174,.28),0 4px 18px rgba(54,179,174,.18) !important;
+}
+body.light .trade-card.sl{
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(229,72,77,.28),0 4px 18px rgba(229,72,77,.18) !important;
+}
+
+/* ═══ FIX 3: VIP tile detail modal ═══ */
+.vtd-ico{font-size:56px;text-align:center;margin-bottom:12px;display:block;line-height:1}
+.vtd-use-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.vtd-use-item{
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:10px;padding:10px 12px;
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;line-height:1.7;color:var(--t2);
+}
+body.light .vtd-use-item{
+  background:linear-gradient(135deg,rgba(194,155,56,.1),rgba(194,155,56,.03));
+  border-color:rgba(194,155,56,.4);
+}
+.vtd-use-item .vtd-check{color:var(--gold);font-weight:900;flex-shrink:0;font-size:14px}
+.vtd-example{
+  margin-top:14px;
+  background:rgba(201,168,76,.08);
+  border-inline-start:3px solid var(--gold);
+  padding:10px 14px;border-radius:8px;
+  font-size:11.5px;color:var(--t2);line-height:1.8;
+}
+body.light .vtd-example{background:rgba(194,155,56,.1)}
+.vtd-example b{color:var(--t1)}
+</style>
+
+<script>
+/* ═══ BATCH F — 4 Final Fixes ═══ */
+(function(){
+'use strict';
+const W=window;
+const L=(fa,en)=>LANG==='fa'?fa:en;
+
+/* ═══ FIX 1: Login/Welcome scroll ═══ */
+const _origRenderLogin=W.renderLogin;
+W.renderLogin=function(){
+  _origRenderLogin();
+  setTimeout(()=>{
+    const scr=document.getElementById('screen-login');
+    if(scr){scr.scrollTop=0;}
+  },30);
+};
+const _origRenderWelcome=W.renderWelcome;
+W.renderWelcome=function(){
+  _origRenderWelcome();
+  setTimeout(()=>{
+    const scr=document.getElementById('screen-welcome');
+    if(scr){scr.scrollTop=0;}
+  },30);
+};
+
+/* ═══ FIX 2: چیپ‌ها کوتاه + حذف لیبل‌ها ═══ */
+const _origBuildTradeRow=W.buildTradeRow;
+if(_origBuildTradeRow){
+  W.buildTradeRow=function(acc,d,stats,trade,ti,isSub){
+    let html=_origBuildTradeRow(acc,d,stats,trade,ti,isSub);
+    /* کوتاه کردن نام چیپ‌ها */
+    html=html.replace(/🏷 تگ‌های معامله/g,'🏷 تگ‌ها');
+    html=html.replace(/🏷 Trade Tags/g,'🏷 Tags');
+    html=html.replace(/📊 Partial Close/g,'📊 PC');
+    /* حذف لیبل‌های بخش */
+    html=html.replace(/<div class="tc-block-lbl[^"]*"><span class="dot"><\/span>[^<]*<\/div>/g,'');
+    return html;
+  };
+}
+
+/* ═══ FIX 3: VIP Tile Details ═══ */
+const VIP_TILE_DETAILS={
+  vip_f1:{
+    ico:'💎',
+    faTitle:'حساب‌های نامحدود',enTitle:'Unlimited Accounts',
+    faDesc:'در نسخه رایگان فقط ۲ حساب می‌تونی بسازی. با اشتراک ویژه، هر تعداد حساب که می‌خوای داشته باشی — برای تست استراتژی‌های مختلف روی نمادها و تایم‌فریم‌های متفاوت.',
+    enDesc:'Free version allows 2 accounts. Premium unlocks unlimited — test different strategies on multiple symbols and timeframes.',
+    faUses:['چند حساب برای استراتژی‌های موازی','تفکیک بک‌تست، دمو، فوروارد و ریل','تست هر نماد در حساب جداگانه','مقایسه عملکرد استراتژی‌ها'],
+    enUses:['Multiple accounts for parallel strategies','Separate backtest, demo, forward & real','Test each symbol in its own account','Compare strategy performance'],
+    faEx:'<b>مثال:</b> یک حساب برای Breakout EURUSD، یک حساب برای Pullback GBPUSD، یک حساب دمو، و یک حساب ریل — همه با هم.'
+  },
+  vip_f2:{
+    ico:'📊',
+    faTitle:'R-Multiple',enTitle:'R-Multiple',
+    faDesc:'نمایش سود/ضرر هر معامله بر حسب واحد ریسک (R). مثلاً اگر ۱٪ ریسک کردی و ۲٪ سود کردی → ۲R. این نشون می‌ده استراتژی‌ات چند برابر ریسک، پاداش می‌ده.',
+    enDesc:'Show P/L in R-multiples. If you risk 1% and gain 2% → 2R. Shows how many times your risk you earn.',
+    faUses:['مقایسه معاملات با ریسک متفاوت','میانگین R برای ارزیابی استراتژی','Total R (جمع همه R)','Avg Win R vs Avg Loss R'],
+    enUses:['Compare trades with different risk','Average R for strategy evaluation','Total R (sum of all R)','Avg Win R vs Avg Loss R'],
+    faEx:'<b>مثال:</b> اگر میانگین R معاملاتت ۱.۵ باشه، یعنی به‌طور متوسط هر معامله ۱.۵ برابر ریسکت سود می‌ده.'
+  },
+  vip_f3:{
+    ico:'🏷',
+    faTitle:'تگ‌های معامله',enTitle:'Trade Tags',
+    faDesc:'برای هر معامله، استراتژی، سشن، تایم‌فریم و حالت روانی رو ثبت کن. بعداً در «تحلیل تگ‌ها» می‌بینی کدوم ترکیب برات سودده‌تره.',
+    enDesc:'Record strategy, session, timeframe and mood per trade. Later in "Tag Analysis" see which combination is most profitable.',
+    faUses:['استراتژی (Breakout, Pullback, ...)','سشن (Asia, London, NY)','تایم‌فریم (M5, H1, D1, ...)','روان‌شناسی (آرام، طمع، ترس، انتقام)'],
+    enUses:['Strategy (Breakout, Pullback, ...)','Session (Asia, London, NY)','Timeframe (M5, H1, D1, ...)','Mood (Calm, Greed, Fear, Revenge)'],
+    faEx:'<b>مثال:</b> اگه ببینی معاملات «طمع» همیشه ضررده هستن، یاد می‌گیری موقع طمع وارد نشی.'
+  },
+  vip_f4:{
+    ico:'📈',
+    faTitle:'Partial Close',enTitle:'Partial Close',
+    faDesc:'بستن پله‌ای معامله در چند TP. مثلاً ۵۰٪ در TP1 (1R)، ۳۰٪ در TP2 (2R)، ۲۰٪ در TP3 (3R). سود واقعی به‌صورت وزنی حساب می‌شه.',
+    enDesc:'Scale-out closing at multiple TPs. e.g. 50% at TP1 (1R), 30% at TP2 (2R), 20% at TP3 (3R). Profit is weighted.',
+    faUses:['TP1 / TP2 / TP3 با درصد دلخواه','R محاسبه‌شده برای هر TP','Hit checkbox برای هر پله','محاسبه دقیق سود نهایی'],
+    enUses:['TP1 / TP2 / TP3 with custom %','R per TP level','Hit checkbox per level','Accurate weighted P/L'],
+    faEx:'<b>مثال:</b> ورود با ریسک $۱۰، بستن ۵۰٪ در 1R (+$۵)، ۵۰٪ در 2R (+$۱۰) → مجموع +$۱۵.'
+  },
+  vip_f5:{
+    ico:'📐',
+    faTitle:'MAE / MFE',enTitle:'MAE / MFE',
+    faDesc:'MAE = حداکثر ضرر شناور معامله. MFE = حداکثر سود شناور. با این دو می‌فهمی معامله چقدر در ضرر/سود بوده — یعنی استاپت بهینه هست یا نه.',
+    enDesc:'MAE = max adverse excursion. MFE = max favorable excursion. Helps optimize stop-loss and take-profit.',
+    faUses:['بهینه‌سازی حد ضرر (SL)','تنظیم نقاط برداشت سود (TP)','تحلیل معاملات ازدست‌رفته','مقایسه رفتار معاملات برنده/بازنده'],
+    enUses:['Optimize stop-loss','Set take-profit levels','Analyze missed trades','Compare winners vs losers'],
+    faEx:'<b>مثال:</b> اگه MAE یک معامله -۱.۵R باشه ولی SL تو ۱R باشه → یعنی SL خیلی نزدیک بوده.'
+  },
+  vip_f6:{
+    ico:'🎯',
+    faTitle:'آمار پیشرفته',enTitle:'Advanced Stats',
+    faDesc:'Sharpe (بازده به نوسان)، Sortino (فقط نوسان منفی)، Calmar (بازده به دراودان)، Avg R و Total R. برای ارزیابی حرفه‌ای استراتژی.',
+    enDesc:'Sharpe, Sortino, Calmar, Avg R & Total R. For pro strategy evaluation.',
+    faUses:['Sharpe Ratio — بازده به نوسان','Sortino Ratio — فقط نوسان منفی','Calmar Ratio — بازده به دراودان','Avg R / Total R — عملکرد بر حسب R'],
+    enUses:['Sharpe Ratio — return/volatility','Sortino Ratio — downside only','Calmar Ratio — return/drawdown','Avg R / Total R — performance in R'],
+    faEx:'<b>مثال:</b> Sharpe بالای ۲ یعنی استراتژی بازده خوبی نسبت به نوسانش داره.'
+  },
+  vip_f7:{
+    ico:'🎲',
+    faTitle:'Monte Carlo',enTitle:'Monte Carlo',
+    faDesc:'ترتیب معاملات ۱۰۰۰ بار مخلوط می‌شه تا بازه احتمالی سود، احتمال سوددهی، ریسک نابودی و میانه حداکثر دراودان رو تخمین بزنه.',
+    enDesc:'Trade order shuffled 1000 times — estimates profit range, probability of profit, risk of ruin, median max drawdown.',
+    faUses:['سود میانه / بدترین / بهترین حالت','احتمال سوددهی (Profit Probability)','ریسک نابودی (Risk of Ruin)','میانه حداکثر دراودان'],
+    enUses:['Median / Worst / Best profit','Probability of profit','Risk of ruin','Median max drawdown'],
+    faEx:'<b>مثال:</b> اگر Risk of Ruin بالای ۵٪ باشه، یعنی احتمال از دست دادن کل حساب زیاده.'
+  },
+  vip_f8:{
+    ico:'⚖️',
+    faTitle:'Benchmark',enTitle:'Benchmark',
+    faDesc:'مقایسه استراتژی تو با Buy & Hold (اگر فقط نماد رو نگه می‌داشتی چطور می‌شد؟). نشون می‌ده آیا ترید واقعاً ارزش افزوده داره.',
+    enDesc:'Compare your strategy to Buy & Hold. Shows if trading adds value.',
+    faUses:['بازده استراتژی تو','بازده Buy & Hold','تفاوت (میانگین)','Verdict متنی'],
+    enUses:['Your strategy return','Buy & Hold return','Difference (avg)','Text verdict'],
+    faEx:'<b>مثال:</b> اگر Buy & Hold ۲۰٪ بهتر باشه → شاید استراتژی‌ات پیچیده‌تر از حد لازمه.'
+  },
+  vip_f9:{
+    ico:'🛑',
+    faTitle:'حد ضرر روزانه',enTitle:'Daily Loss Limit',
+    faDesc:'حد مطلقی که اگر در یک روز به آن برسی، هشدار می‌گیری. مانع از تصمیم‌های احساسی و انتقام‌گیری در روزهای بد می‌شه.',
+    enDesc:'If you reach this daily loss limit, get a warning. Prevents emotional or revenge trading on bad days.',
+    faUses:['هشدار در صورت رسیدن به حد ضرر','بستن خودکار ثبت معامله','محافظت از حساب در روزهای بد','نمایش «امروز: X از Y» در خانه'],
+    enUses:['Warning when limit reached','Auto-block trade entry','Protect account on bad days','Show "today: X of Y" on home'],
+    faEx:'<b>مثال:</b> حد ضرر ۲٪ → اگر امروز ۲٪ ضرر کردی، برنامه نمی‌ذاره بیشتر معامله کنی.'
+  },
+  vip_f10:{
+    ico:'🔻',
+    faTitle:'باخت متوالی',enTitle:'Consecutive Losses',
+    faDesc:'هشدار بعد از N باخت پشت‌سرهم. نشانه‌ای از اینکه استراتژی یا شرایطت با بازار هماهنگ نیست — وقت استراحته.',
+    enDesc:'Warning after N consecutive losses. A sign that your strategy or state isn\'t aligned with the market — time for a break.',
+    faUses:['شمارش باخت‌های فعلی','هشدار خودکار بعد از N باخت','پیشنهاد استراحت','تحلیل streak'],
+    enUses:['Count current loss streak','Auto-warning after N losses','Break suggestion','Streak analysis'],
+    faEx:'<b>مثال:</b> اگر N=۳ باشه، بعد از ۳ باخت پشت‌سرهم هشدار می‌گیری که «استراحت کن».'
+  },
+  vip_f11:{
+    ico:'🧮',
+    faTitle:'ماشین‌حساب حجم',enTitle:'Position Sizing',
+    faDesc:'محاسبه لات بر اساس سرمایه، درصد ریسک و حد ضرر. با پیش‌فرض از حساب فعال و presets سریع (۰.۵٪ / ۱٪ / ۲٪).',
+    enDesc:'Calculate lot by capital, risk % and stop loss. Auto-filled from active account + quick presets.',
+    faUses:['لات پیشنهادی','مبلغ ریسک','سود در TP','اعمال در حساب','پیش‌فرض از حساب فعال','Presets سریع'],
+    enUses:['Suggested lot','Risk amount','TP profit','Apply to account','Auto-fill from active account','Quick presets'],
+    faEx:'<b>مثال:</b> سرمایه $۱۰۰۰، ریسک ۱٪، استاپ ۲۰ پیپ → لات ۰.۰۵ (بدون اسپرد).'
+  },
+  vip_extra:{
+    ico:'📄',
+    faTitle:'PDF / A/B / CSV',enTitle:'PDF / A/B / CSV',
+    faDesc:'ابزارهای حرفه‌ای برای گزارش‌گیری و مقایسه: PDF Report برای پرینت، A/B Comparison برای مقایسه ۲ حساب، Import CSV برای ورود سریع معاملات.',
+    enDesc:'Pro tools: PDF Report, A/B Comparison, CSV Import — all in Settings → Tools.',
+    faUses:['📄 PDF Report — گزارش کامل حساب','⚔️ A/B Comparison — مقایسه ۲ حساب کنار هم','📥 Import CSV — ورود معاملات از فایل','همه در Settings → ابزارها'],
+    enUses:['📄 PDF Report — full account report','⚔️ A/B Comparison — 2 accounts side-by-side','📥 Import CSV — fast trade import','All in Settings → Tools'],
+    faEx:'<b>مثال:</b> PDF برای اشتراک‌گذاری با مربی، A/B برای انتخاب استراتژی برتر، CSV برای انتقال داده.'
+  }
+};
+
+function openVipTileDetail(key){
+  const d=VIP_TILE_DETAILS[key];
+  if(!d){if(typeof openVipModal==='function')openVipModal();return;}
+  const isFa=LANG==='fa';
+  const title=isFa?d.faTitle:d.enTitle;
+  const desc=isFa?d.faDesc:d.enDesc;
+  const uses=isFa?d.faUses:d.enUses;
+  const ex=d.faEx;
+  const m=document.getElementById('featureModal');
+  if(!m)return;
+  const isPrem=typeof isPremium==='function'?isPremium():false;
+  m.innerHTML=`<div class="fm-bg" data-close></div><div class="fm-box">
+    <div class="fm-head"><h3>${d.ico} ${title}</h3><button data-close>✕</button></div>
+    <div class="fm-body">
+      <span class="vtd-ico">${d.ico}</span>
+      <div class="fm-desc" style="text-align:center;font-size:12.5px;line-height:1.9">${desc}</div>
+      <div class="vtd-use-list">
+        ${uses.map(u=>`<div class="vtd-use-item"><span class="vtd-check">✓</span><span>${u}</span></div>`).join('')}
+      </div>
+      ${ex?`<div class="vtd-example">${ex}</div>`:''}
+    </div>
+    <div class="fm-foot">
+      <button class="fm-close" data-close>${L('بستن','Close')}</button>
+      ${!isPrem?`<button class="btn-primary" id="vtdActivate" style="flex:1">${L('فعال‌سازی اشتراک ویژه','Activate Premium')}</button>`:''}
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  const act=document.getElementById('vtdActivate');
+  if(act)act.addEventListener('click',()=>{
+    if(typeof setPremium==='function'){setPremium(true);}
+    m.hidden=true;
+    toast(t('toast_premActive'),'success');
+    if(typeof renderCurrentView==='function')renderCurrentView();
+  });
+}
+
+/* Override openVipModal + openFeatureModal to intercept VIP tile clicks */
+function makeInterceptor(origFn){
+  return function(){
+    const now=Date.now();
+    if(W._lastVipTileKey && (now-(W._lastVipTileClick||0))<500){
+      const key=W._lastVipTileKey;
+      W._lastVipTileKey=null;
+      W._lastVipTileClick=0;
+      openVipTileDetail(key);
+      return;
+    }
+    if(origFn)return origFn.apply(this,arguments);
+  };
+}
+if(W.openVipModal)W.openVipModal=makeInterceptor(W.openVipModal);
+if(W.openFeatureModal)W.openFeatureModal=makeInterceptor(W.openFeatureModal);
+
+/* Detect which tile was clicked — pointerdown fires before click */
+document.addEventListener('pointerdown',e=>{
+  const tile=e.target.closest('[data-vip-tile]');
+  if(!tile)return;
+  W._lastVipTileKey=tile.dataset.vipTile;
+  W._lastVipTileClick=Date.now();
+},true);
+
+/* ═══ Re-render after fixes ═══ */
+setTimeout(()=>{
+  if(typeof currentView!=='undefined'&&currentView==='record'){
+    try{renderRecord();}catch(e){}
+  }
+},200);
+
+})();
+</script>
 </body>
 </html>
