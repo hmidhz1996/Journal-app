@@ -13196,5 +13196,641 @@ setTimeout(()=>{
 
 })();
 </script>
+  <style>
+/* ═══ BATCH G — Final Fixes ═══ */
+
+/* ═══ BUG 1: Card redesign — result section ═══ */
+.tc-result-wrap{
+  border-radius:16px;
+  padding:4px;
+  display:flex;
+  gap:4px;
+  margin-bottom:8px;
+}
+body.light .tc-result-wrap{
+  background:linear-gradient(180deg,rgba(54,179,174,.10) 0%,rgba(54,179,174,.04) 100%);
+  border:1.5px solid rgba(54,179,174,.28);
+}
+body:not(.light) .tc-result-wrap{
+  background:linear-gradient(180deg,rgba(128,128,128,.10) 0%,rgba(128,128,128,.04) 100%);
+  border:1.5px solid #2b3542;
+}
+.tc-result-wrap button{
+  flex:1;
+  background:transparent;
+  border:none;
+  color:var(--t4);
+  border-radius:12px;
+  padding:10px 6px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  font-family:inherit;
+  white-space:nowrap;
+  transition:all .2s;
+  min-height:42px;
+}
+.tc-result-wrap button:active{transform:scale(.97)}
+body.light .tc-result-wrap button.tp.on{
+  background:linear-gradient(180deg,#ffffff 0%,#f0fbf9 100%);
+  border:1px solid rgba(54,179,174,.35);
+  color:#36b3ae;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(54,179,174,.2);
+}
+body.light .tc-result-wrap button.sl.on{
+  background:linear-gradient(180deg,#ffd6d6 0%,#ffb8b8 100%);
+  border:1px solid #e5484d;
+  color:#8a1d22;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(229,72,77,.25);
+}
+body.light .tc-result-wrap button.nt.on{
+  background:linear-gradient(180deg,#ffffff 0%,#f0fbf9 100%);
+  border:1px solid rgba(54,179,174,.28);
+  color:#0a2e2c;
+  font-weight:800;
+}
+body:not(.light) .tc-result-wrap button.tp.on{
+  background:linear-gradient(180deg,#1a4a2f 0%,#123d29 100%);
+  border:1px solid #2ecc71;
+  color:#52e08a;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(46,204,113,.2);
+}
+body:not(.light) .tc-result-wrap button.sl.on{
+  background:linear-gradient(180deg,rgba(255,92,92,.28) 0%,rgba(255,92,92,.14) 100%);
+  border:1px solid rgba(255,92,92,.55);
+  color:#ff7a7a;
+  font-weight:800;
+  box-shadow:0 2px 8px rgba(255,92,92,.2);
+}
+body:not(.light) .tc-result-wrap button.nt.on{
+  background:linear-gradient(180deg,rgba(128,128,128,.25) 0%,rgba(128,128,128,.12) 100%);
+  border:1px solid rgba(128,128,128,.45);
+  color:var(--t1);
+  font-weight:800;
+}
+
+/* Trend/Dir seg → transparent container + white pills */
+body.light .tc-seg{background:transparent !important;border:none !important;padding:0 !important;gap:8px !important}
+body.light .tc-seg button{
+  background:linear-gradient(180deg,#ffffff 0%,#f4fbfa 100%) !important;
+  border:1.5px solid rgba(54,179,174,.25) !important;
+  color:#4d8782 !important;
+  border-radius:14px !important;
+  padding:11px 8px !important;
+  min-height:44px !important;
+}
+body.light .tc-seg button.bull.on,
+body.light .tc-seg button.buy.on{
+  background:linear-gradient(180deg,#a8e8e4 0%,#7fdcd6 100%) !important;
+  border-color:#36b3ae !important;
+  color:#0a2e2c !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(54,179,174,.25) !important;
+}
+body.light .tc-seg button.bear.on{
+  background:linear-gradient(180deg,#ffd6d6 0%,#ffb8b8 100%) !important;
+  border-color:#e5484d !important;
+  color:#8a1d22 !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(229,72,77,.25) !important;
+}
+body.light .tc-seg button.sell.on{
+  background:linear-gradient(180deg,#ffe8b8 0%,#ffd080 100%) !important;
+  border-color:#d98218 !important;
+  color:#8a5200 !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(217,130,24,.25) !important;
+}
+body:not(.light) .tc-seg{background:transparent !important;border:none !important;padding:0 !important;gap:8px !important}
+body:not(.light) .tc-seg button{
+  background:linear-gradient(180deg,#1a212b 0%,#141a23 100%) !important;
+  border:1.5px solid #2b3542 !important;
+  color:#9fb0c4 !important;
+  border-radius:14px !important;
+  padding:11px 8px !important;
+  min-height:44px !important;
+}
+body:not(.light) .tc-seg button.bull.on{
+  background:linear-gradient(180deg,rgba(46,204,113,.28) 0%,rgba(46,204,113,.14) 100%) !important;
+  border-color:rgba(46,204,113,.55) !important;
+  color:#52e08a !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(46,204,113,.2) !important;
+}
+body:not(.light) .tc-seg button.bear.on{
+  background:linear-gradient(180deg,rgba(255,92,92,.28) 0%,rgba(255,92,92,.14) 100%) !important;
+  border-color:rgba(255,92,92,.55) !important;
+  color:#ff7a7a !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(255,92,92,.2) !important;
+}
+body:not(.light) .tc-seg button.buy.on{
+  background:linear-gradient(180deg,rgba(93,173,226,.28) 0%,rgba(93,173,226,.14) 100%) !important;
+  border-color:rgba(93,173,226,.55) !important;
+  color:#7dc3ef !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(93,173,226,.2) !important;
+}
+body:not(.light) .tc-seg button.sell.on{
+  background:linear-gradient(180deg,rgba(243,156,18,.28) 0%,rgba(243,156,18,.14) 100%) !important;
+  border-color:rgba(243,156,18,.55) !important;
+  color:#ffb84d !important;
+  font-weight:800 !important;
+  box-shadow:0 2px 8px rgba(243,156,18,.2) !important;
+}
+
+/* Compact chips */
+.tc-secondary .chip{padding:4px 7px !important;font-size:9.5px !important;gap:2px !important;border-radius:14px !important}
+.tc-secondary{gap:4px !important}
+.tc-block{margin-bottom:8px !important}
+.tc-block-lbl{display:none !important}
+.tc-head{margin-bottom:10px !important}
+
+/* ═══ BUG 2: Position sizing modal fix ═══ */
+#psModal .psm-box{position:relative !important;z-index:1 !important}
+#psModal .nm-bg{backdrop-filter:blur(4px) !important;-webkit-backdrop-filter:blur(4px) !important}
+.psm-small-note{
+  margin-top:8px;padding:6px 10px;
+  background:rgba(54,179,174,.08);
+  border:1px solid rgba(54,179,174,.25);
+  border-radius:8px;
+  font-size:10.5px;color:var(--t3);
+  text-align:center;line-height:1.6;
+}
+
+/* ═══ BUG 9: Account colors in Aqua — all turquoise ═══ */
+body.light .bank-card.purple{
+  background:linear-gradient(135deg,#9edbd6 0%,#6cc8c2 45%,#3da8a3 100%) !important;
+  border-color:rgba(255,255,255,.35) !important;
+  box-shadow:0 8px 26px rgba(61,168,163,.35) !important;
+}
+body.light .bank-card.green{
+  background:linear-gradient(135deg,#4cc5be 0%,#2da5a0 45%,#1a6b67 100%) !important;
+  border-color:rgba(255,255,255,.35) !important;
+  box-shadow:0 8px 26px rgba(26,107,103,.35) !important;
+}
+body.light .bank-card.orange{
+  background:linear-gradient(135deg,#7fdcd6 0%,#4cc5be 45%,#2da5a0 100%) !important;
+  border-color:rgba(255,255,255,.35) !important;
+  box-shadow:0 8px 26px rgba(45,165,160,.35) !important;
+}
+
+/* ═══ BUG 10: Account modal accordion ═══ */
+.am-body .acc-section{
+  background:var(--card2);
+  border:1px solid var(--bd);
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+  transition:all .25s ease;
+}
+.am-body .acc-section.open{
+  background:var(--card);
+  border-color:var(--green);
+  box-shadow:0 2px 12px rgba(54,179,174,.15);
+}
+.am-body .acc-head{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;cursor:pointer;user-select:none;
+  transition:background .15s;
+}
+.am-body .acc-head:hover{background:rgba(54,179,174,.04)}
+.am-body .acc-head .ah-ico{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--set-sico-bg);
+  border:1px solid var(--set-sico-bd);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.am-body .acc-head .ah-body{flex:1;min-width:0}
+.am-body .acc-head .ah-title{font-size:12.5px;font-weight:800;color:var(--t1)}
+.am-body .acc-head .ah-sub{font-size:10.5px;color:var(--t4);margin-top:2px;font-weight:600}
+.am-body .acc-head .ah-chev{font-size:14px;color:var(--t4);transition:transform .25s;flex-shrink:0}
+.am-body .acc-section.open .ah-chev{transform:rotate(180deg);color:var(--green)}
+.am-body .acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.am-body .acc-section.open .acc-body{max-height:800px}
+.am-body .acc-content{padding:0 14px 14px}
+.am-body .acc-content .form-row{margin-bottom:10px !important}
+.am-body .acc-content .form-row:last-child{margin-bottom:0 !important}
+.am-body .form-row-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.am-body .form-row-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+</style>
+
+<script>
+(function(){
+'use strict';
+const W=window;
+const L=(fa,en)=>(typeof LANG!=='undefined'&&LANG==='fa')?fa:en;
+
+/* ═══ BUG 1 + 3 + 6: Card redesign ═══ */
+const _prevBuildTradeRowG=W.buildTradeRow;
+if(_prevBuildTradeRowG){
+  W.buildTradeRow=function(acc,d,stats,trade,ti,isSub){
+    let html=_prevBuildTradeRowG(acc,d,stats,trade,ti,isSub);
+    /* Wrap result section */
+    html=html.replace(
+      /<div class="tc-seg">((?:(?!<\/div>)[\s\S])*?data-r(?:(?!<\/div>)[\s\S])*?)<\/div>/g,
+      '<div class="tc-result-wrap">$1</div>'
+    );
+    /* Shorten chips */
+    html=html.replace(/(<button[^>]*data-tags[^>]*>)[\s\S]*?(<\/button>)/g,(m,a,b)=>a+'🏷 '+(LANG==='fa'?'تگ‌ها':'Tags')+b);
+    html=html.replace(/(<button[^>]*data-pc[^>]*>)[\s\S]*?(<\/button>)/g,(m,a,b)=>a+'📊 PC'+b);
+    return html;
+  };
+}
+
+/* ═══ BUG 2: Position sizing modal ═══ */
+function openPsModalFixed(){
+  const acc=typeof getActive==='function'?getActive():null;
+  if(!acc)return;
+  if(acc.type==='backtest'){
+    if(typeof toast==='function')toast(L('در حساب بک‌تست معنی نداره','Not for backtest'),'info');
+    return;
+  }
+  const p=acc.plan||{};
+  const initCap=p.initial||1000;
+  const initRisk=p.riskPct||1;
+  const initStop=p.slPips||20;
+  const initSpread=p.spread||0;
+  const initPv=p.pipValue||10;
+  const sym=acc.plan.symbol||'EURUSD';
+  const accName=acc.name||'—';
+  let m=document.getElementById('psModal');
+  if(!m){
+    m=document.createElement('div');
+    m.id='psModal';m.className='note-modal';m.hidden=true;
+    document.body.appendChild(m);
+    if(typeof MODAL_IDS!=='undefined'&&Array.isArray(MODAL_IDS)&&!MODAL_IDS.includes('psModal')){
+      MODAL_IDS.push('psModal');
+    }
+  }
+  m.innerHTML=`<div class="nm-bg" data-close></div><div class="psm-box">
+    <div class="psm-head">
+      <h3>🧮 ${L('ماشین‌حساب حجم','Position Sizing')}</h3>
+      <button data-close>✕</button>
+    </div>
+    <div class="psm-body">
+      <div class="modal-desc">${L('💡 محاسبه لات بر اساس سرمایه، ریسک و استاپ. مقادیر از حساب فعال پر شده‌اند.','💡 Lot calc by capital, risk and stop. Values auto-filled from active account.')}</div>
+      <div class="psm-context">
+        <span style="font-size:14px">${acc.icon||'💵'}</span>
+        <span>${L('حساب فعال:','Active account:')} <b>${escapeHtml(accName)}</b> · ${sym}</span>
+      </div>
+      <div class="psm-presets">
+        <button class="psm-preset" data-preset="0.5,10">${L('ریسک ۰.۵٪ · SL ۱۰','Risk 0.5% · SL 10')}</button>
+        <button class="psm-preset" data-preset="1,20">${L('ریسک ۱٪ · SL ۲۰','Risk 1% · SL 20')}</button>
+        <button class="psm-preset" data-preset="2,30">${L('ریسک ۲٪ · SL ۳۰','Risk 2% · SL 30')}</button>
+      </div>
+      <div class="psm-row">
+        <div class="psm-field"><label>${L('سرمایه ($)','Capital ($)')}</label><input type="number" id="psCap" value="${initCap}" step="10" min="1"></div>
+        <div class="psm-field"><label>${L('ریسک (%)','Risk (%)')}</label><input type="number" id="psRisk" value="${initRisk}" step="0.1" min="0.1"></div>
+      </div>
+      <div class="psm-row">
+        <div class="psm-field"><label>${L('استاپ (پیپ)','Stop (pips)')}</label><input type="number" id="psStop" value="${initStop}" step="1" min="1"></div>
+        <div class="psm-field"><label>${L('اسپرد (پیپ)','Spread (pips)')}</label><input type="number" id="psSpread" value="${initSpread}" step="0.1" min="0"></div>
+      </div>
+      <div class="psm-row single">
+        <div class="psm-field"><label>${L('ارزش پیپ ($ / pip / lot)','Pip value ($ / pip / lot)')}</label><input type="number" id="psPv" value="${initPv}" step="0.01" min="0.01"></div>
+      </div>
+      <div class="psm-result" id="psResult">
+        <div class="pr-lbl">${L('لات پیشنهادی','Suggested lot')}</div>
+        <div class="pr-main">
+          <span class="pr-val" id="psLot">—</span>
+          <span class="pr-unit">lots</span>
+        </div>
+        <div class="pr-details">
+          <div class="pr-detail"><span class="lbl">${L('مبلغ ریسک','Risk amount')}</span><span class="val" id="psRiskAmt">—</span></div>
+          <div class="pr-detail"><span class="lbl">${L('سود در TP','Profit at TP')}</span><span class="val" id="psTpAmt">—</span></div>
+        </div>
+        <div id="psSmallNote" class="psm-small-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="psm-foot">
+      <button class="psm-cancel" data-close>${t('am_cancel')}</button>
+      <button class="psm-apply" id="psApply">${L('اعمال در حساب','Apply to account')}</button>
+    </div>
+  </div>`;
+  m.hidden=false;
+  m.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{m.hidden=true;}));
+  function calc(){
+    const cap=parseFloat(document.getElementById('psCap').value)||0;
+    const risk=parseFloat(document.getElementById('psRisk').value)||0;
+    const stop=parseFloat(document.getElementById('psStop').value)||0;
+    const sp=parseFloat(document.getElementById('psSpread').value)||0;
+    const pv=parseFloat(document.getElementById('psPv').value)||0;
+    const box=document.getElementById('psResult');
+    const lotEl=document.getElementById('psLot');
+    const rEl=document.getElementById('psRiskAmt');
+    const tpEl=document.getElementById('psTpAmt');
+    const noteEl=document.getElementById('psSmallNote');
+    if(cap<=0||risk<=0||stop<=0||pv<=0){
+      lotEl.textContent='—';rEl.textContent='—';tpEl.textContent='—';
+      box.className='psm-result';noteEl.style.display='none';return;
+    }
+    const riskAmt=cap*risk/100;
+    const lot=riskAmt/((stop+sp)*pv);
+    lotEl.textContent=lot.toFixed(3);
+    rEl.textContent=fmt$(riskAmt);
+    tpEl.textContent=fmt$(lot*stop*pv);
+    if(lot>5){
+      box.className='psm-result warn';noteEl.style.display='none';
+    }else if(lot<0.01){
+      box.className='psm-result';
+      noteEl.style.display='block';
+      noteEl.textContent=L('⚠ لات کمتر از حداقل بروکر (0.01) — سرمایه یا ریسک رو بیشتر کن','⚠ Lot below broker minimum (0.01) — increase capital or risk');
+    }else{
+      box.className='psm-result';noteEl.style.display='none';
+    }
+  }
+  ['psCap','psRisk','psStop','psSpread','psPv'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('input',calc);
+  });
+  m.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+    const[risk,stop]=b.dataset.preset.split(',').map(Number);
+    document.getElementById('psRisk').value=risk;
+    document.getElementById('psStop').value=stop;
+    m.querySelectorAll('.psm-preset').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    calc();
+  }));
+  const apply=document.getElementById('psApply');
+  if(apply)apply.addEventListener('click',()=>{
+    const acc2=getActive();if(!acc2)return;
+    acc2.plan.initial=parseFloat(document.getElementById('psCap').value)||acc2.plan.initial;
+    acc2.plan.riskPct=parseFloat(document.getElementById('psRisk').value)||acc2.plan.riskPct;
+    acc2.plan.slPips=parseFloat(document.getElementById('psStop').value)||acc2.plan.slPips;
+    acc2.plan.spread=parseFloat(document.getElementById('psSpread').value)||0;
+    acc2.plan.pipValue=parseFloat(document.getElementById('psPv').value)||acc2.plan.pipValue;
+    saveStore();m.hidden=true;
+    toast(L('در حساب ذخیره شد','Saved to account'),'success');
+    if(currentView==='home')renderHome();
+    if(currentView==='settings')renderSettings();
+  });
+  calc();
+}
+const _prevRenderHomeG=W.renderHome;
+W.renderHome=function(){
+  _prevRenderHomeG.apply(this,arguments);
+  setTimeout(()=>{
+    const el=document.getElementById('view-home');
+    if(!el)return;
+    const acc=getActive();
+    const psCard=el.querySelector('#psHomeCard');
+    if(psCard){
+      if(!acc||acc.type==='backtest'){
+        psCard.style.display='none';
+      }else{
+        psCard.style.display='';
+        const clone=psCard.cloneNode(true);
+        psCard.parentNode.replaceChild(clone,psCard);
+        clone.addEventListener('click',openPsModalFixed);
+      }
+    }
+  },100);
+};
+
+/* ═══ BUG 8: Recent activity clear ═══ */
+function clearActivity(){
+  try{
+    const uk=(typeof currentUserKey==='function')?(currentUserKey()||'guest'):'guest';
+    safeRemove('bt-activity-v1-'+uk);
+  }catch(e){}
+}
+const _prevDoResetAllG=W.doResetAll;
+if(_prevDoResetAllG){
+  W.doResetAll=async function(){clearActivity();return _prevDoResetAllG.apply(this,arguments);};
+}
+const _prevClearAuthG=W.clearAuth;
+if(_prevClearAuthG){
+  W.clearAuth=function(){clearActivity();return _prevClearAuthG.apply(this,arguments);};
+}
+
+/* ═══ BUG 5: VIP tile details (robust capture) ═══ */
+if(typeof W.openVipTileDetail==='function'){
+  window.addEventListener('click',e=>{
+    const tile=e.target.closest('[data-vip-tile]');
+    if(!tile)return;
+    const key=tile.dataset.vipTile;
+    if(!key)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if(!W.openVipTileDetail(key)){
+      if(typeof W.openVipModal==='function')W.openVipModal();
+    }
+  },true);
+}
+
+/* ═══ BUG 10: Account modal accordion ═══ */
+W.openAccountModal=function(id){
+  if(typeof editingAccountId!=='undefined')editingAccountId=id||null;
+  const acc=id?(typeof getById==='function'?getById(id):null):null;
+  const a=acc||{name:'',icon:'📊',type:'demo',plan:defaultPlan(),rules:defaultRules(),startDate:daysAgo(30),endDate:todayStr()};
+  const p=a.plan;
+  const startVal=a.startDate||daysAgo(30);
+  const endVal=a.endDate||todayStr();
+  const modal=document.getElementById('accModal');
+  modal.innerHTML=`<div class="am-bg" data-close></div><div class="am-box">
+    <div class="am-head">
+      <h3>${acc?t('am_edit'):t('am_new')}</h3>
+      <button data-close>✕</button>
+    </div>
+    <div class="am-body">
+      <div class="acc-section open">
+        <div class="acc-head">
+          <div class="ah-ico">📋</div>
+          <div class="ah-body">
+            <div class="ah-title">${L('اطلاعات پایه','Basic Info')}</div>
+            <div class="ah-sub">${L('نام، نوع، نماد، سرمایه','Name, type, symbol, capital')}</div>
+          </div>
+          <div class="ah-chev">▾</div>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="form-row"><label>${t('am_name')}</label><input type="text" id="fName" value="${escapeHtml(a.name)}" placeholder="${t('am_namePh')}"></div>
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_icon')}</label><input type="text" id="fIcon" value="${a.icon}" maxlength="4"></div>
+            <div class="form-row"><label>${t('am_symbol')}</label>
+              <div class="dp-input" id="fSymbolWrap">
+                <input type="text" id="fSymbolDisplay" value="${p.symbol}" readonly>
+                <span class="dp-hint">▾</span>
+              </div>
+              <input type="hidden" id="fSymbol" value="${p.symbol}">
+            </div>
+          </div>
+          ${!acc?`<div class="form-row"><label>${t('am_type')}</label><div class="type-grid" id="fTypeGrid">${['backtest','demo','forward','real'].map(tp=>`<button class="type-opt${a.type===tp?' sel':''}" data-type="${tp}"><span class="toi">${TYPE_INFO[tp].icon}</span><span class="tol">${t('type_'+tp)}</span><span class="tod">${t('am_type_'+tp+'_d')}</span></button>`).join('')}</div></div>`:''}
+          <div id="fDatesWrap" style="${a.type==='backtest'?'display:none':''}">
+            <div class="form-row-2col">
+              <div class="form-row"><label>${t('am_start')}</label>
+                <div class="dp-input" data-dp-target="fStart">
+                  <input type="text" id="fStart" value="${startVal}" readonly placeholder="${t('am_pickDate')}">
+                  <span class="dp-hint">📅</span>
+                </div>
+              </div>
+              <div class="form-row"><label>${t('am_end')}</label>
+                <div class="dp-input" data-dp-target="fEnd">
+                  <input type="text" id="fEnd" value="${endVal}" readonly placeholder="${t('am_pickDate')}">
+                  <span class="dp-hint">📅</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row"><label>${t('am_initial')}</label><input type="number" id="fInitial" value="${p.initial}" min="1" step="10"></div>
+        </div></div>
+      </div>
+
+      <div class="acc-section">
+        <div class="acc-head">
+          <div class="ah-ico">🎯</div>
+          <div class="ah-body">
+            <div class="ah-title">${L('ریسک و TP/SL','Risk & TP/SL')}</div>
+            <div class="ah-sub">${L('لات، ریسک، TP، SL، پیپ، اسپرد','Lot, risk, TP, SL, pip, spread')}</div>
+          </div>
+          <div class="ah-chev">▾</div>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_mode')}</label><select id="fMode"><option value="lot"${p.mode==='lot'?' selected':''}>${t('am_modeLot')}</option><option value="percent"${p.mode==='percent'?' selected':''}>${t('am_modePct')}</option></select></div>
+            <div class="form-row"><label>${t('am_lot')}</label><input type="number" id="fLot" value="${p.lot}" step="0.01" min="0.01"></div>
+          </div>
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_risk')}</label><input type="number" id="fRisk" value="${p.riskPct}" step="0.1" min="0.1"></div>
+            <div class="form-row"><label>${t('am_compound')}</label><select id="fCompound"><option value="0"${!p.compound?' selected':''}>${t('am_no')}</option><option value="1"${p.compound?' selected':''}>${t('am_yes')}</option></select></div>
+          </div>
+          <div class="form-row-3col">
+            <div class="form-row"><label>${t('am_tp')}</label><input type="number" id="fTp" value="${p.tpPips}" min="1"></div>
+            <div class="form-row"><label>${t('am_sl')}</label><input type="number" id="fSl" value="${p.slPips}" min="1"></div>
+            <div class="form-row"><label>${t('am_pv')}</label><input type="number" id="fPv" value="${p.pipValue}" step="0.01"></div>
+          </div>
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_commission')}</label><input type="number" id="fCommission" value="${p.commission||0}" min="0" step="0.01"></div>
+            <div class="form-row"><label>${t('am_spread')}</label><input type="number" id="fSpread" value="${p.spread||0}" min="0" step="0.1"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc-section">
+        <div class="acc-head">
+          <div class="ah-ico">📊</div>
+          <div class="ah-body">
+            <div class="ah-title">${L('مدیریت ظرفیت','Capacity')}</div>
+            <div class="ah-sub">${L('حداکثر ضرر، حداکثر معاملات، حد ضرر روزانه، باخت متوالی','Max loss, max trades, daily limit, consec')}</div>
+          </div>
+          <div class="ah-chev">▾</div>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_maxLoss')}</label><input type="number" id="fMaxLoss" value="${a.rules.capacity.maxLossPct}" min="1" max="100"></div>
+            <div class="form-row"><label>${t('am_maxTrades')}</label><input type="number" id="fMaxTrades" value="${a.rules.capacity.maxTrades}" min="1"></div>
+          </div>
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('rm_dailyLimit')} (%)</label><input type="number" id="fDailyLoss" value="${p.dailyLossLimit||0}" min="0" step="0.5"></div>
+            <div class="form-row"><label>${t('rm_consecLoss')}</label><input type="number" id="fMaxConsec" value="${p.maxConsecLoss||0}" min="0" step="1"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc-section">
+        <div class="acc-head">
+          <div class="ah-ico">⚠️</div>
+          <div class="ah-body">
+            <div class="ah-title">${L('هشدارها','Warnings')}</div>
+            <div class="ah-sub">${L('هشدار دراودان + حد مجاز','Drawdown warning + threshold')}</div>
+          </div>
+          <div class="ah-chev">▾</div>
+        </div>
+        <div class="acc-body"><div class="acc-content">
+          <div class="form-row-2col">
+            <div class="form-row"><label>${t('am_ddWarn')}</label><select id="fDDWarn"><option value="1"${a.rules.ddWarn.enabled?' selected':''}>${t('am_on')}</option><option value="0"${!a.rules.ddWarn.enabled?' selected':''}>${t('am_off')}</option></select></div>
+            <div class="form-row"><label>${t('am_ddThresh')}</label><input type="number" id="fDDThresh" value="${a.rules.ddWarn.threshold}" min="1" max="50"></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="am-foot">
+      <button class="btn-cancel" data-close>${t('am_cancel')}</button>
+      <button class="btn-save" id="amSaveBtn">${t('am_save')}</button>
+      ${acc?`<button class="btn-delete" id="amDelBtn">🗑</button>`:''}
+    </div>
+  </div>`;
+  modal.hidden=false;
+  modal.querySelectorAll('.acc-head').forEach(head=>{
+    head.addEventListener('click',()=>{head.parentNode.classList.toggle('open');});
+  });
+  modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{
+    modal.hidden=true;
+    if(typeof editingAccountId!=='undefined')editingAccountId=null;
+  }));
+  modal.querySelectorAll('.dp-input[data-dp-target]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const tid=el.dataset.dpTarget;
+      const inp=document.getElementById(tid);
+      if(!inp)return;
+      if(typeof openDatePicker==='function'){
+        openDatePicker(inp.value,d=>{
+          inp.value=d;
+          const fa=document.getElementById(tid+'Fa');
+          if(fa)fa.textContent=faDate(d);
+        });
+      }
+    });
+  });
+  const symWrap=document.getElementById('fSymbolWrap');
+  if(symWrap)symWrap.addEventListener('click',()=>{
+    const cur=document.getElementById('fSymbol').value;
+    if(typeof openSymbolPicker==='function'){
+      openSymbolPicker(cur,code=>{
+        document.getElementById('fSymbol').value=code;
+        document.getElementById('fSymbolDisplay').value=code;
+      });
+    }
+  });
+  if(!acc){
+    modal.querySelectorAll('#fTypeGrid .type-opt').forEach(b=>{
+      b.addEventListener('click',()=>{
+        modal.querySelectorAll('#fTypeGrid .type-opt').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel');
+        const wrap=document.getElementById('fDatesWrap');
+        if(wrap)wrap.style.display=b.dataset.type==='backtest'?'none':'';
+      });
+    });
+  }
+  const saveBtn=document.getElementById('amSaveBtn');
+  if(saveBtn&&typeof W.saveAccountFromModal==='function'){
+    saveBtn.addEventListener('click',W.saveAccountFromModal);
+  }
+  const delBtn=document.getElementById('amDelBtn');
+  if(delBtn){
+    delBtn.addEventListener('click',async()=>{
+      const ok=await showConfirm({icon:'🗑',title:t('cf_deleteAccount'),message:t('cf_deleteAccountMsg'),okText:t('cf_ok')});
+      if(!ok)return;
+      if(typeof deleteAccount==='function'&&deleteAccount(editingAccountId)){
+        modal.hidden=true;
+        if(typeof editingAccountId!=='undefined')editingAccountId=null;
+        toast(t('toast_accountDeleted'),'info');
+        if(typeof renderCurrentView==='function')renderCurrentView();
+      }
+    });
+  }
+};
+
+/* ═══ Re-render ═══ */
+setTimeout(()=>{
+  if(typeof currentView!=='undefined'){
+    try{
+      if(currentView==='record')renderRecord();
+      else if(currentView==='home')renderHome();
+      else if(currentView==='accounts')renderAccounts();
+    }catch(e){}
+  }
+},200);
+
+})();
+</script>
 </body>
 </html>
