@@ -1,4 +1,4 @@
-const CACHE = 'journal-v15';
+const CACHE = 'journal-v16';
 const FILES = [
   'index.html',
   'manifest.json',
