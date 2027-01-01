@@ -13832,5 +13832,757 @@ setTimeout(()=>{
 
 })();
 </script>
+<style>
+/* ═══ BATCH H CSS ═══ */
+
+/* BUG 4: Monthly chart fit */
+.monthly-bars{
+  min-width: 0 !important;
+  padding-bottom: 24px !important;
+}
+.monthly-bar-item{
+  flex: 0 0 auto !important;
+  min-width: 28px !important;
+}
+.monthly-bar-track{
+  width: 22px !important;
+  height: 120px !important;
+}
+.monthly-bar{
+  max-width: 22px;
+}
+
+/* BUG 5: Heatmap fit */
+.heatmap-months{
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  justify-content: center !important;
+  padding-bottom: 8px !important;
+}
+.heatmap-month{
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+}
+.heatmap-cell{
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 2px !important;
+}
+.heatmap-grid{
+  gap: 2px !important;
+}
+.heatmap-month-title{
+  font-size: 9.5px !important;
+  padding-bottom: 3px !important;
+}
+
+/* BUG 7: Font UI professional */
+.font-seg button[data-font-size]{
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  min-width: 52px !important;
+  letter-spacing: 0 !important;
+}
+
+/* BUG 9: PIN screen prettier */
+.pin-screen{
+  padding: 32px 20px !important;
+}
+.pin-screen.dark{
+  background: linear-gradient(180deg, #0a0e14, #0f141c) !important;
+  color: #e6e9ef !important;
+}
+.pin-screen.light{
+  background: linear-gradient(180deg, #d2edea, #c4e4e0) !important;
+  color: #0a2e2c !important;
+}
+.pin-screen .pin-ico{
+  font-size: 72px !important;
+  margin-bottom: 24px !important;
+  filter: drop-shadow(0 4px 20px rgba(54,179,174,.5));
+}
+.pin-screen .pin-title{
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  margin-bottom: 10px !important;
+}
+.pin-screen .pin-sub{
+  font-size: 13px !important;
+  opacity: .65 !important;
+  margin-bottom: 32px !important;
+}
+.pin-inputs{
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+}
+.pin-inputs input{
+  width: 56px !important;
+  height: 72px !important;
+  font-size: 30px !important;
+  background: rgba(128,128,128,.15) !important;
+  border: 2px solid rgba(54,179,174,.4) !important;
+  color: inherit !important;
+  border-radius: 14px !important;
+}
+.pin-inputs input:focus{
+  border-color: #36b3ae !important;
+  box-shadow: 0 0 0 4px rgba(54,179,174,.25) !important;
+  background: rgba(54,179,174,.08) !important;
+}
+.pin-submit{
+  background: linear-gradient(180deg, #58cec9, #36b3ae) !important;
+  border: none !important;
+  padding: 14px 48px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(54,179,174,.4) !important;
+}
+.pin-err{
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin-bottom: 16px !important;
+  min-height: 20px !important;
+}
+
+/* BUG 12: Performance */
+button {
+  touch-action: manipulation;
+}
+.trade-card, .day-group, .acc-section {
+  contain: layout style;
+}
+</style>
+
+<script>
+(function(){
+'use strict';
+const W = window;
+const L = (fa,en)=>(typeof LANG!=='undefined'&&LANG==='fa')?fa:en;
+
+/* ═══════════════════════════════════════════════════
+   BUG 1 — FAB fallback در بک‌تست
+   ═══════════════════════════════════════════════════ */
+function findFabTarget(){
+  const today = typeof todayStr === 'function' ? todayStr() : new Date().toISOString().slice(0,10);
+  let card = document.querySelector(`#recList .trade-card[data-k="${today}"], #recList .row[data-k="${today}"]`);
+  if(!card){
+    const all = document.querySelectorAll('#recList .trade-card, #recList .row');
+    if(all.length) card = all[all.length - 1];
+  }
+  return card;
+}
+
+W.setupTodayFab = function(){
+  if(W._fabObserverH){W._fabObserverH.disconnect();W._fabObserverH=null;}
+  const fab = document.getElementById('todayFab');
+  if(!fab) return;
+  const card = findFabTarget();
+  if(!card){fab.classList.remove('show');return;}
+  W._fabObserverH = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{fab.classList.toggle('show', !e.isIntersecting);});
+  }, {threshold:0.1, rootMargin:'0px 0px -80px 0px'});
+  W._fabObserverH.observe(card);
+};
+
+/* Re-bind FAB click */
+const _fabEl = document.getElementById('todayFab');
+if(_fabEl){
+  const _newFab = _fabEl.cloneNode(true);
+  _fabEl.parentNode.replaceChild(_newFab, _fabEl);
+  _newFab.addEventListener('click', ()=>{
+    const card = findFabTarget();
+    if(!card) return;
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    card.classList.add('focus-flash');
+    setTimeout(()=>card.classList.remove('focus-flash'), 1200);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   BUG 2 — Logout: skip splash
+   ═══════════════════════════════════════════════════ */
+const _origClearAuthH = W.clearAuth;
+if(_origClearAuthH){
+  W.clearAuth = function(){
+    try{sessionStorage.setItem('bt-skip-splash','1');}catch(e){}
+    return _origClearAuthH.apply(this, arguments);
+  };
+}
+
+/* Patch boot to check skip flag */
+const _origBootH = W.boot;
+W.boot = function(){
+  let skip = false;
+  try{ skip = sessionStorage.getItem('bt-skip-splash') === '1'; }catch(e){}
+  if(skip){
+    try{ sessionStorage.removeItem('bt-skip-splash'); }catch(e){}
+    // Skip splash and go directly to welcome
+    setTimeout(()=>{
+      try{
+        document.getElementById('screen-splash').hidden = true;
+        if(typeof renderWelcome === 'function') renderWelcome();
+        document.getElementById('screen-welcome').hidden = false;
+      }catch(e){}
+    }, 50);
+    // Also setup language/events but no splash delay
+    try{
+      if(typeof applyLanguage === 'function') applyLanguage();
+    }catch(e){}
+    return;
+  }
+  return _origBootH.apply(this, arguments);
+};
+
+/* ═══════════════════════════════════════════════════
+   BUG 3 — VIP tiles (self-contained robust)
+   ═══════════════════════════════════════════════════ */
+const VIP_TILE_DETAILS_H = {
+  vip_f1: { ico:'💎', faT:'حساب‌های نامحدود', enT:'Unlimited Accounts', faD:'در نسخه رایگان فقط ۲ حساب می‌تونی بسازی. با اشتراک ویژه، هر تعداد حساب که بخوای داشته باشی.', enD:'Free version allows 2 accounts. Premium unlocks unlimited.', faU:['چند حساب برای استراتژی‌های موازی','تفکیک بک‌تست، دمو، فوروارد و ریل','تست هر نماد در حساب جداگانه','مقایسه عملکرد استراتژی‌ها'], enU:['Multiple accounts for parallel strategies','Separate backtest, demo, forward & real','Test each symbol in its own account','Compare strategy performance'], faE:'مثال: یک حساب Breakout EURUSD، یک حساب Pullback GBPUSD، یک دمو، یک ریل.', enE:'Example: One EURUSD Breakout, one GBPUSD Pullback, one demo, one real.' },
+  vip_f2: { ico:'📊', faT:'R-Multiple', enT:'R-Multiple', faD:'نمایش سود/ضرر هر معامله بر حسب واحد ریسک (R). مثلاً ۱٪ ریسک و ۲٪ سود → ۲R.', enD:'Show P/L in R-multiples. 1% risk + 2% gain = 2R.', faU:['مقایسه معاملات با ریسک متفاوت','میانگین R برای ارزیابی استراتژی','Total R (جمع همه R)','Avg Win R vs Avg Loss R'], enU:['Compare trades with different risk','Average R for strategy evaluation','Total R','Avg Win R vs Avg Loss R'], faE:'اگر میانگین R معاملاتت ۱.۵ باشه، یعنی هر معامله ۱.۵ برابر ریسکت سود می‌ده.', enE:'If avg R is 1.5, each trade earns 1.5x your risk on average.' },
+  vip_f3: { ico:'🏷', faT:'تگ‌های معامله', enT:'Trade Tags', faD:'برای هر معامله، استراتژی، سشن، تایم‌فریم و حالت روانی رو ثبت کن و در تحلیل تگ‌ها ببین کدوم سودده‌تره.', enD:'Record strategy, session, timeframe and mood per trade. See which is most profitable in Tag Analysis.', faU:['استراتژی (Breakout, Pullback, ...)','سشن (Asia, London, NY)','تایم‌فریم (M5, H1, D1, ...)','روان‌شناسی (آرام، طمع، ترس، انتقام)'], enU:['Strategy','Session','Timeframe','Mood'], faE:'اگر معاملات «طمع» همیشه ضررده باشن، یاد می‌گیری موقع طمع وارد نشی.', enE:'If "Greed" tagged trades are always losers, learn to avoid entering during greed.' },
+  vip_f4: { ico:'📈', faT:'Partial Close', enT:'Partial Close', faD:'بستن پله‌ای معامله در چند TP. مثلاً ۵۰٪ در TP1 (1R)، ۳۰٪ در TP2 (2R)، ۲۰٪ در TP3 (3R).', enD:'Scale-out closing at multiple TPs. e.g. 50% at TP1 (1R), 30% at TP2 (2R), 20% at TP3 (3R).', faU:['TP1 / TP2 / TP3 با درصد دلخواه','R محاسبه‌شده برای هر TP','Hit checkbox برای هر پله','محاسبه دقیق سود نهایی'], enU:['TP1/TP2/TP3 with custom %','R per TP level','Hit checkbox per level','Accurate weighted P/L'], faE:'ریسک $۱۰، بستن ۵۰٪ در 1R (+$۵)، ۵۰٪ در 2R (+$۱۰) → مجموع +$۱۵.', enE:'Risk $10, close 50% at 1R (+$5), 50% at 2R (+$10) = +$15.' },
+  vip_f5: { ico:'📐', faT:'MAE / MFE', enT:'MAE / MFE', faD:'MAE = حداکثر ضرر شناور معامله. MFE = حداکثر سود شناور. برای بهینه‌سازی SL/TP.', enD:'MAE = max adverse excursion. MFE = max favorable excursion. For SL/TP optimization.', faU:['بهینه‌سازی حد ضرر (SL)','تنظیم نقاط برداشت سود (TP)','تحلیل معاملات ازدست‌رفته','مقایسه رفتار معاملات برنده/بازنده'], enU:['Optimize stop-loss','Set take-profit levels','Analyze missed trades','Compare winners vs losers'], faE:'اگر MAE معامله -۱.۵R باشه ولی SL تو ۱R باشه → SL خیلی نزدیک بوده.', enE:'If MAE was -1.5R but your SL was 1R, your SL was too tight.' },
+  vip_f6: { ico:'🎯', faT:'آمار پیشرفته', enT:'Advanced Stats', faD:'Sharpe (بازده به نوسان)، Sortino (فقط نوسان منفی)، Calmar (بازده به دراودان)، Avg R و Total R.', enD:'Sharpe, Sortino, Calmar, Avg R & Total R. For pro strategy evaluation.', faU:['Sharpe Ratio — بازده به نوسان','Sortino Ratio — فقط نوسان منفی','Calmar Ratio — بازده به دراودان','Avg R / Total R — عملکرد بر حسب R'], enU:['Sharpe Ratio','Sortino Ratio','Calmar Ratio','Avg R / Total R'], faE:'Sharpe بالای ۲ یعنی استراتژی بازده خوبی نسبت به نوسانش داره.', enE:'Sharpe above 2 means good return relative to volatility.' },
+  vip_f7: { ico:'🎲', faT:'Monte Carlo', enT:'Monte Carlo', faD:'ترتیب معاملات ۱۰۰۰ بار مخلوط می‌شه تا بازه احتمالی سود، احتمال سوددهی، ریسک نابودی و میانه حداکثر دراودان تخمین زده بشه.', enD:'Trade order shuffled 1000 times — estimates profit range, probability of profit, risk of ruin, median max drawdown.', faU:['سود میانه / بدترین / بهترین حالت','احتمال سوددهی','ریسک نابودی (Risk of Ruin)','میانه حداکثر دراودان'], enU:['Median / Worst / Best profit','Probability of profit','Risk of ruin','Median max drawdown'], faE:'اگر Risk of Ruin بالای ۵٪ باشه، احتمال از دست دادن کل حساب زیاده.', enE:'Risk of Ruin above 5% means significant chance of losing entire account.' },
+  vip_f8: { ico:'⚖️', faT:'Benchmark', enT:'Benchmark', faD:'مقایسه استراتژی تو با Buy & Hold. نشون می‌ده آیا ترید واقعاً ارزش افزوده داره.', enD:'Compare strategy to Buy & Hold. Shows if trading adds value.', faU:['بازده استراتژی تو','بازده Buy & Hold','تفاوت','Verdict متنی'], enU:['Your strategy return','Buy & Hold return','Difference','Text verdict'], faE:'اگر Buy & Hold ۲۰٪ بهتر باشه → شاید استراتژی‌ات پیچیده‌تر از حد لازمه.', enE:'If Buy & Hold is 20% better, your strategy might be overcomplicated.' },
+  vip_f9: { ico:'🛑', faT:'حد ضرر روزانه', enT:'Daily Loss Limit', faD:'حد مطلقی که اگر در یک روز به آن برسی، هشدار می‌گیری. مانع از تصمیم‌های احساسی و انتقام‌گیری می‌شه.', enD:'If you reach this daily loss limit, get a warning. Prevents revenge trading.', faU:['هشدار در صورت رسیدن به حد ضرر','بستن خودکار ثبت معامله','محافظت از حساب در روزهای بد','نمایش «امروز: X از Y» در خانه'], enU:['Warning when limit reached','Auto-block trade entry','Protect account on bad days','Show "today: X of Y" on home'], faE:'حد ضرر ۲٪ → اگر امروز ۲٪ ضرر کردی، برنامه نمی‌ذاره بیشتر معامله کنی.', enE:'2% limit — if you lose 2% today, app blocks further trades.' },
+  vip_f10: { ico:'🔻', faT:'باخت متوالی', enT:'Consecutive Losses', faD:'هشدار بعد از N باخت پشت‌سرهم. نشانه‌ای از اینکه استراتژی یا شرایطت با بازار هماهنگ نیست.', enD:'Warning after N consecutive losses. A sign that your strategy or state isn\'t aligned with the market.', faU:['شمارش باخت‌های فعلی','هشدار خودکار بعد از N باخت','پیشنهاد استراحت','تحلیل streak'], enU:['Count current loss streak','Auto-warning after N losses','Break suggestion','Streak analysis'], faE:'اگر N=۳ باشه، بعد از ۳ باخت پشت‌سرهم هشدار می‌گیری.', enE:'If N=3, after 3 consecutive losses you get a warning.' },
+  vip_f11: { ico:'🧮', faT:'ماشین‌حساب حجم', enT:'Position Sizing', faD:'محاسبه لات بر اساس سرمایه، درصد ریسک و حد ضرر. با پیش‌فرض از حساب فعال و presets سریع.', enD:'Calculate lot by capital, risk % and stop loss. Auto-filled from active account + presets.', faU:['لات پیشنهادی','مبلغ ریسک','سود در TP','اعمال در حساب','پیش‌فرض از حساب فعال','Presets سریع'], enU:['Suggested lot','Risk amount','TP profit','Apply to account','Auto-fill','Quick presets'], faE:'سرمایه $۱۰۰۰، ریسک ۱٪، استاپ ۲۰ پیپ → لات ۰.۰۵.', enE:'$1000 capital, 1% risk, 20 pip stop → 0.05 lot.' },
+  vip_extra: { ico:'📄', faT:'PDF / A/B / CSV', enT:'PDF / A/B / CSV', faD:'ابزارهای حرفه‌ای: PDF Report، A/B Comparison، Import CSV.', enD:'Pro tools: PDF Report, A/B Comparison, CSV Import.', faU:['📄 PDF Report — گزارش کامل حساب','⚔️ A/B Comparison — مقایسه ۲ حساب','📥 Import CSV — ورود معاملات','همه در Settings → ابزارها'], enU:['📄 PDF Report','⚔️ A/B Comparison','📥 Import CSV','All in Settings → Tools'], faE:'PDF برای اشتراک با مربی، A/B برای انتخاب استراتژی برتر، CSV برای انتقال داده.', enE:'PDF to share with coach, A/B to pick best strategy, CSV for data migration.' }
+};
+
+W.openVipTileDetail = function(key){
+  const d = VIP_TILE_DETAILS_H[key];
+  if (!d) return false;
+  const isFa = (typeof LANG !== 'undefined' && LANG === 'fa');
+  const title = isFa ? d.faT : d.enT;
+  const desc = isFa ? d.faD : d.enD;
+  const uses = isFa ? d.faU : d.enU;
+  const ex = isFa ? d.faE : d.enE;
+  const m = document.getElementById('featureModal');
+  if (!m) return false;
+  const isPrem = typeof isPremium === 'function' ? isPremium() : false;
+
+  m.innerHTML = `<div class="fm-bg" data-close></div><div class="fm-box">
+    <div class="fm-head">
+      <h3>${d.ico} ${title}</h3>
+      <button data-close>✕</button>
+    </div>
+    <div class="fm-body">
+      <span style="font-size:52px;text-align:center;margin-bottom:12px;display:block;line-height:1">${d.ico}</span>
+      <div class="fm-desc" style="text-align:center;font-size:12.5px;line-height:1.9">${desc}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        ${uses.map(u => `<div style="background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));border:1px solid rgba(201,168,76,.35);border-radius:10px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.7;color:var(--t2)"><span style="color:var(--gold);font-weight:900;flex-shrink:0;font-size:14px">✓</span><span>${u}</span></div>`).join('')}
+      </div>
+      ${ex ? `<div style="margin-top:14px;background:rgba(201,168,76,.08);border-inline-start:3px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:11.5px;color:var(--t2);line-height:1.8">${ex}</div>` : ''}
+    </div>
+    <div class="fm-foot">
+      <button class="fm-close" data-close>${isFa ? 'بستن' : 'Close'}</button>
+      ${!isPrem ? `<button id="vtdActivate" style="flex:1;background:linear-gradient(180deg,var(--green-2),var(--green));border:1px solid var(--green);color:#0a0e14;border-radius:10px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">${isFa ? 'فعال‌سازی اشتراک ویژه' : 'Activate Premium'}</button>` : ''}
+    </div>
+  </div>`;
+  m.hidden = false;
+
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { m.hidden = true; }));
+
+  const act = document.getElementById('vtdActivate');
+  if (act) act.addEventListener('click', () => {
+    if (typeof setPremium === 'function') setPremium(true);
+    m.hidden = true;
+    if (typeof toast === 'function') toast(t('toast_premActive'), 'success');
+    if (typeof renderCurrentView === 'function') renderCurrentView();
+  });
+  return true;
+};
+
+/* Set flag on ANY relevant event */
+['pointerdown','mousedown','touchstart'].forEach(evt => {
+  document.addEventListener(evt, e => {
+    const tile = e.target.closest('[data-vip-tile]');
+    if(!tile) return;
+    W._lastVipTileKey = tile.dataset.vipTile;
+    W._lastVipTileClick = Date.now();
+  }, true);
+});
+
+/* Override openVipModal to use the flag */
+const _origOpenVipModalH = W.openVipModal;
+W.openVipModal = function(){
+  if(W._lastVipTileKey && Date.now() - W._lastVipTileClick < 1000){
+    const key = W._lastVipTileKey;
+    W._lastVipTileKey = null;
+    W._lastVipTileClick = 0;
+    if(W.openVipTileDetail(key)) return;
+  }
+  if(_origOpenVipModalH) return _origOpenVipModalH.apply(this, arguments);
+};
+
+/* Window capture handler */
+window.addEventListener('click', e => {
+  const tile = e.target.closest('[data-vip-tile]');
+  if(!tile) return;
+  const key = tile.dataset.vipTile;
+  if(!key) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  W._lastVipTileKey = null;
+  W._lastVipTileClick = 0;
+  if(W.openVipTileDetail(key)) return;
+  if(W.openVipModal) W.openVipModal();
+}, true);
+
+/* ═══════════════════════════════════════════════════
+   BUG 6 — Buy/Sell data fix (call updateDirectionStats after section added)
+   ═══════════════════════════════════════════════════ */
+const _origRenderResultsH = W.renderResults;
+W.renderResults = function(){
+  _origRenderResultsH.apply(this, arguments);
+  setTimeout(()=>{
+    try{
+      const acc = getActive();
+      if(!acc) return;
+      const s = computeStats(acc, acc.filter);
+      if(!s) return;
+      const setT = (id,v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+      const buyTot = (s.buyTP||0) + (s.buySL||0);
+      const sellTot = (s.sellTP||0) + (s.sellSL||0);
+      setT('cBuyTP', String(s.buyTP||0));
+      setT('cBuySL', String(s.buySL||0));
+      setT('cBuyNT', String(s.buyNT||0));
+      setT('cBuyTot', String(buyTot));
+      setT('cBuyWR', buyTot>0 ? ((s.buyTP||0)/buyTot*100).toFixed(1)+'%' : '—');
+      setT('cSellTP', String(s.sellTP||0));
+      setT('cSellSL', String(s.sellSL||0));
+      setT('cSellNT', String(s.sellNT||0));
+      setT('cSellTot', String(sellTot));
+      setT('cSellWR', sellTot>0 ? ((s.sellTP||0)/sellTot*100).toFixed(1)+'%' : '—');
+      const v = document.getElementById('dirVerdict');
+      if(v){
+        if(buyTot===0 && sellTot===0){
+          v.innerHTML = `<div style="padding:8px 0;color:var(--t4);font-size:11.5px">${L('هنوز معامله‌ای با جهت مشخص ثبت نشده','No trades with direction set')}</div>`;
+        } else {
+          const buyPL = s.buyPL||0, sellPL = s.sellPL||0;
+          let line = '';
+          if(buyPL > sellPL) line = `<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--blue);font-weight:800">🟢 ${L('خرید','Buy')} (${fmtSigned$(buyPL-sellPL)})</span></div>`;
+          else if(sellPL > buyPL) line = `<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--orange);font-weight:800">🔴 ${L('فروش','Sell')} (${fmtSigned$(sellPL-buyPL)})</span></div>`;
+          else line = `<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--t4);font-size:11.5px">${L('سودده‌تر','More profitable')}</span><span style="color:var(--orange);font-weight:800">${L('مساوی','Equal')}</span></div>`;
+          v.innerHTML = line;
+        }
+      }
+    }catch(err){console.error('dirStats err:',err);}
+  }, 350);
+};
+
+/* ═══════════════════════════════════════════════════
+   BUG 7 — Font UI labels
+   ═══════════════════════════════════════════════════ */
+const _origRenderSettingsH = W.renderSettings;
+W.renderSettings = function(){
+  _origRenderSettingsH.apply(this, arguments);
+  setTimeout(()=>{
+    const labels = { sm: 'کوچک', md: 'متوسط', lg: 'بزرگ' };
+    document.querySelectorAll('.font-seg button[data-font-size]').forEach(b=>{
+      const sz = b.dataset.fontSize;
+      if(labels[sz]) b.textContent = labels[sz];
+    });
+  }, 250);
+};
+
+/* ═══════════════════════════════════════════════════
+   BUG 8 — Haptic robust
+   ═══════════════════════════════════════════════════ */
+function vibrate(pattern){
+  if(!store || !store.settings || store.settings.haptic === false) return;
+  if(!('vibrate' in navigator)) return;
+  try{ navigator.vibrate(pattern); }catch(e){}
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-r]');
+  if(!btn) return;
+  const r = btn.dataset.r;
+  if(r === 'TP') vibrate([20,40,20]);
+  else if(r === 'SL') vibrate([60,30,60]);
+  else vibrate(15);
+}, true);
+
+document.addEventListener('change', e=>{
+  if(e.target && e.target.id === 'setHaptic' && e.target.checked){
+    vibrate(30);
+    if(!('vibrate' in navigator)){
+      setTimeout(()=>{
+        if(typeof toast === 'function') toast(L('دستگاه شما لرزش رو پشتیبانی نمی‌کنه','Device doesn\'t support vibration'),'warning');
+      }, 100);
+    }
+  }
+}, true);
+
+/* ═══════════════════════════════════════════════════
+   BUG 9 — PIN: sessionStorage prevent double ask
+   ═══════════════════════════════════════════════════ */
+const _origEnterAppH = W.enterApp;
+W.enterApp = function(){
+  try{
+    const verified = sessionStorage.getItem('bt-pin-verified') === '1';
+    if(typeof hasPin === 'function' && hasPin() && !verified && typeof showPinScreen === 'function'){
+      showPinScreen(()=>{
+        try{sessionStorage.setItem('bt-pin-verified','1');}catch(e){}
+        _origEnterAppH.apply(this, arguments);
+      });
+      return;
+    }
+  }catch(e){}
+  return _origEnterAppH.apply(this, arguments);
+};
+
+/* Clear PIN verified flag on logout */
+const _origClearAuthH2 = W.clearAuth;
+if(_origClearAuthH2){
+  W.clearAuth = function(){
+    try{sessionStorage.removeItem('bt-pin-verified');}catch(e){}
+    return _origClearAuthH2.apply(this, arguments);
+  };
+}
+
+/* ═══════════════════════════════════════════════════
+   BUG 10 — Reminder: better support check + error handling
+   ═══════════════════════════════════════════════════ */
+function reminderSupported(){
+  return ('Notification' in window) && typeof Notification.requestPermission === 'function';
+}
+
+document.addEventListener('change', async e=>{
+  if(!e.target || e.target.id !== 'setReminder') return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if(!e.target.checked){
+    if(store && store.settings){
+      store.settings.reminder = false;
+      if(typeof saveStore === 'function') saveStore();
+    }
+    return;
+  }
+  if(!reminderSupported()){
+    e.target.checked = false;
+    if(typeof toast === 'function') toast(L('این مرورگر اعلان‌ها رو پشتیبانی نمی‌کنه','Notifications not supported'),'warning');
+    return;
+  }
+  try{
+    const perm = await Notification.requestPermission();
+    if(perm === 'granted'){
+      if(store && store.settings){
+        store.settings.reminder = true;
+        if(typeof saveStore === 'function') saveStore();
+      }
+      if(typeof scheduleReminder === 'function') scheduleReminder();
+      if(typeof toast === 'function') toast(L('یادآور فعال شد','Reminder enabled'),'success');
+    } else {
+      e.target.checked = false;
+      if(typeof toast === 'function') toast(L('دسترسی رد شد','Permission denied'),'warning');
+    }
+  } catch(err){
+    e.target.checked = false;
+    if(typeof toast === 'function') toast(L('خطا در درخواست دسترسی','Permission request error'),'error');
+  }
+}, true);
+
+/* Patch reminder row visibility based on support */
+const _origRenderSettingsH2 = W.renderSettings;
+W.renderSettings = function(){
+  _origRenderSettingsH2.apply(this, arguments);
+  setTimeout(()=>{
+    const rem = document.getElementById('setReminder');
+    if(!rem) return;
+    const row = rem.closest('.set-row');
+    if(!row) return;
+    if(!reminderSupported()){
+      const sd = row.querySelector('.sd');
+      if(sd) sd.textContent = L('در این مرورگر پشتیبانی نمی‌شه','Not supported in this browser');
+      rem.disabled = true;
+      rem.checked = false;
+      row.style.opacity = '0.5';
+      row.style.cursor = 'not-allowed';
+    }
+  }, 300);
+};
+
+/* ═══════════════════════════════════════════════════
+   BUG 11 — VIP Tools reimplement (self-contained)
+   ═══════════════════════════════════════════════════ */
+W._tool_recycleBin = function(){
+  const m = document.getElementById('reviewsModal');
+  if(!m) return;
+  const uk = (typeof currentUserKey==='function') ? (currentUserKey()||'guest') : 'guest';
+  let trash = [];
+  try{
+    const raw = safeGet('bt-trash-' + uk);
+    if(raw) trash = JSON.parse(raw);
+  }catch(e){}
+  const items = trash.length ? trash.slice().reverse().map((t,i)=>{
+    const idx = trash.length - 1 - i;
+    return `<div class="review-item">
+      <div class="review-head">
+        <span class="review-name">${t._date || '?'}${t.trend?' · '+(t.trend==='bull'?'📈':'📉'):''}${t.result?' · '+t.result:''}</span>
+        <button class="act-btn sm primary" data-restore="${idx}">↩</button>
+      </div>
+      ${t.notes && t.notes.text ? `<div class="review-text">${escapeHtml(t.notes.text.slice(0,80))}</div>` : ''}
+    </div>`;
+  }).join('') : `<div style="text-align:center;color:var(--t5);padding:20px">${L('سطل زباله خالی است','Recycle bin empty')}</div>`;
+  m.innerHTML = `<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>🗑 ${L('سطل زباله','Recycle Bin')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 معاملات حذف‌شده (آخرین ۵۰) — قابل بازیابی','💡 Deleted trades (last 50) — restorable')}</div>
+      <div class="rm-list">${items}</div>
+    </div>
+  </div>`;
+  m.hidden = false;
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { m.hidden = true; }));
+  m.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', () => {
+    const idx = parseInt(b.dataset.restore);
+    const t = trash[idx];
+    if(!t) return;
+    if(typeof getActive !== 'function') return;
+    const acc = getActive();
+    const k = t._date;
+    if(typeof getDayTrades !== 'function' || typeof setDayTrades !== 'function') return;
+    const trades = getDayTrades(acc.days[k] || {});
+    const r = {...t};
+    delete r._deletedAt; delete r._date; delete r._account;
+    trades.push(r);
+    setDayTrades(acc, k, trades);
+    trash.splice(idx, 1);
+    safeSet('bt-trash-' + uk, JSON.stringify(trash));
+    if(typeof saveStore === 'function') saveStore();
+    m.hidden = true;
+    if(typeof toast === 'function') toast(L('بازیابی شد','Restored'),'success');
+    if(typeof currentView !== 'undefined' && currentView === 'record') renderRecord();
+  }));
+};
+
+W._tool_importCsv = function(){
+  if(typeof hasFeature === 'function' && !hasFeature('importCsv')){
+    if(typeof openPremiumUpsell === 'function') openPremiumUpsell();
+    return;
+  }
+  const m = document.getElementById('reviewsModal');
+  if(!m) return;
+  m.innerHTML = `<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>📥 ${L('ورود CSV','Import CSV')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 ستون‌های Date و Result الزامی · Trend و Direction اختیاری','💡 Date & Result required · Trend & Direction optional')}</div>
+      <input type="file" id="csvImportFileH" accept=".csv,text/csv" style="margin-bottom:12px;width:100%">
+      <div id="csvImportResultH" style="font-size:12px;color:var(--t3);margin-top:10px"></div>
+    </div>
+  </div>`;
+  m.hidden = false;
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { m.hidden = true; }));
+  const f = document.getElementById('csvImportFileH');
+  if(!f) return;
+  f.addEventListener('change', async ev => {
+    const file = ev.target.files[0];
+    if(!file) return;
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).filter(l=>l.trim());
+    if(lines.length < 2){document.getElementById('csvImportResultH').textContent = L('فایل خالی','Empty');return;}
+    const hdr = lines[0].split(',').map(h=>h.trim().toLowerCase());
+    const di = hdr.findIndex(h=>h.includes('date'));
+    const ri = hdr.findIndex(h=>h.includes('result'));
+    const ti = hdr.findIndex(h=>h.includes('trend'));
+    const dri = hdr.findIndex(h=>h.includes('direction')||h==='dir');
+    if(di===-1||ri===-1){document.getElementById('csvImportResultH').textContent = L('ستون Date و Result الزامی','Date & Result required');return;}
+    const acc = getActive();
+    let count = 0, skipped = 0;
+    for(let i=1;i<lines.length;i++){
+      const cols = lines[i].split(',').map(c=>c.trim());
+      const ds = cols[di] || '';
+      let d = null;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(ds)) d = ds;
+      else if(/^\d{2}\/\d{2}\/\d{4}$/.test(ds)){const[m2,d2,y2] = ds.split('/'); d = y2+'-'+m2.padStart(2,'0')+'-'+d2.padStart(2,'0');}
+      const rv = (cols[ri]||'').toUpperCase();
+      if(!d || !['TP','SL','NT','STOP'].includes(rv)){skipped++;continue;}
+      const trades = getDayTrades(acc.days[d] || {});
+      const nt = { result: rv==='STOP'?'SL':rv, done:true };
+      if(ti>=0 && cols[ti]){
+        const tv = cols[ti].toLowerCase();
+        if(tv.includes('bull')||tv.includes('صعودی')) nt.trend='bull';
+        else if(tv.includes('bear')||tv.includes('نزولی')) nt.trend='bear';
+      }
+      if(dri>=0 && cols[dri]){
+        const dv = cols[dri].toLowerCase();
+        if(dv.includes('buy')||dv.includes('long')||dv.includes('خرید')) nt.direction='buy';
+        else if(dv.includes('sell')||dv.includes('short')||dv.includes('فروش')) nt.direction='sell';
+      }
+      trades.push(nt);
+      setDayTrades(acc, d, trades);
+      count++;
+    }
+    if(typeof saveStore === 'function') saveStore();
+    document.getElementById('csvImportResultH').innerHTML = L(`✅ ${count} معامله وارد شد${skipped?` · ${skipped} رد شد`:''}`,`✅ ${count} imported${skipped?` · ${skipped} skipped`:''}`);
+    if(typeof toast === 'function') toast(L('ورود کامل شد','Import done'),'success');
+    if(typeof currentView !== 'undefined' && currentView === 'record') renderRecord();
+  });
+};
+
+W._tool_abCompare = function(){
+  if(typeof hasFeature === 'function' && !hasFeature('abCompare')){
+    if(typeof openPremiumUpsell === 'function') openPremiumUpsell();
+    return;
+  }
+  if(!store || !store.accounts || store.accounts.length < 2){
+    if(typeof toast === 'function') toast(L('حداقل ۲ حساب لازم','Need 2+ accounts'),'warning');
+    return;
+  }
+  const m = document.getElementById('reviewsModal');
+  if(!m) return;
+  const optsA = store.accounts.map(a=>`<option value="${a.id}">${a.icon} ${escapeHtml(a.name)}</option>`).join('');
+  const optsB = store.accounts.map((a,i)=>`<option value="${a.id}"${i===1?' selected':''}>${a.icon} ${escapeHtml(a.name)}</option>`).join('');
+  m.innerHTML = `<div class="nm-bg" data-close></div><div class="reviews-modal-box">
+    <div class="rm-head"><h3>⚔️ ${L('مقایسه A/B','A/B Comparison')}</h3><button data-close>✕</button></div>
+    <div class="rm-body">
+      <div class="modal-desc">${L('💡 دو حساب را از نظر آمار کلیدی مقایسه کنید','💡 Compare two accounts on key stats')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <select id="abAH" class="inp">${optsA}</select>
+        <select id="abBH" class="inp">${optsB}</select>
+      </div>
+      <button class="act-btn primary" id="abCompareBtnH" style="width:100%;margin-bottom:12px">${L('مقایسه','Compare')}</button>
+      <div id="abResultH"></div>
+    </div>
+  </div>`;
+  m.hidden = false;
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { m.hidden = true; }));
+  const btn = document.getElementById('abCompareBtnH');
+  if(btn) btn.addEventListener('click', ()=>{
+    const aId = document.getElementById('abAH').value;
+    const bId = document.getElementById('abBH').value;
+    if(aId === bId){
+      document.getElementById('abResultH').innerHTML = `<div style="color:var(--orange);text-align:center;padding:12px">${L('دو حساب مختلف انتخاب کن','Pick different accounts')}</div>`;
+      return;
+    }
+    const accA = getById(aId), accB = getById(bId);
+    if(!accA || !accB) return;
+    const sA = computeStats(accA, accA.filter);
+    const sB = computeStats(accB, accB.filter);
+    const metrics = [
+      ['Net P/L', sA.net, sB.net, 'money'],
+      ['WR', sA.wr*100, sB.wr*100, 'pct'],
+      ['PF', sA.pf, sB.pf, 'ratio'],
+      ['Expectancy', sA.expectancy, sB.expectancy, 'money'],
+      ['Max DD', -sA.maxDD, -sB.maxDD, 'pct'],
+      ['Sharpe', sA.sharpe, sB.sharpe, 'ratio'],
+      ['Sortino', sA.sortino, sB.sortino, 'ratio'],
+      ['Calmar', sA.calmar, sB.calmar, 'ratio'],
+      ['TP', sA.tpCount, sB.tpCount, 'int'],
+      ['SL', sA.slCount, sB.slCount, 'int']
+    ];
+    let aW = 0, bW = 0;
+    let html = '<table class="data-table"><thead><tr><th>'+L('متریک','Metric')+'</th><th>'+accA.icon+' '+escapeHtml(accA.name)+'</th><th>'+accB.icon+' '+escapeHtml(accB.name)+'</th></tr></thead><tbody>';
+    for(const [name, vA, vB, type] of metrics){
+      let fA, fB;
+      if(type==='money'){fA=fmtSigned$(vA);fB=fmtSigned$(vB);}
+      else if(type==='pct'){fA=vA.toFixed(1)+'%';fB=vB.toFixed(1)+'%';}
+      else if(type==='ratio'){fA=vA===Infinity?'∞':vA.toFixed(2);fB=vB===Infinity?'∞':vB.toFixed(2);}
+      else {fA=String(vA);fB=String(vB);}
+      const w = vA>vB?'a':vB>vA?'b':'';
+      if(w==='a') aW++; else if(w==='b') bW++;
+      html += '<tr><td class="name">'+name+'</td><td style="'+(w==='a'?'color:var(--green);font-weight:800':'')+'">'+fA+'</td><td style="'+(w==='b'?'color:var(--green);font-weight:800':'')+'">'+fB+'</td></tr>';
+    }
+    html += '</tbody></table>';
+    const winner = aW>bW ? accA : bW>aW ? accB : null;
+    html += '<div style="margin-top:14px;padding:16px;background:var(--card);border-radius:12px;text-align:center;font-size:13px;font-weight:800">';
+    if(winner) html += '🏆 '+L('برنده','Winner')+': '+winner.icon+' '+escapeHtml(winner.name)+' ('+Math.max(aW,bW)+' - '+Math.min(aW,bW)+')';
+    else html += L('مساوی','Equal')+' ('+aW+' - '+bW+')';
+    html += '</div>';
+    document.getElementById('abResultH').innerHTML = html;
+  });
+};
+
+W._tool_pdfReport = function(){
+  if(typeof hasFeature === 'function' && !hasFeature('pdfReport')){
+    if(typeof openPremiumUpsell === 'function') openPremiumUpsell();
+    return;
+  }
+  const acc = getActive();
+  if(!acc){
+    if(typeof toast === 'function') toast(L('حسابی انتخاب نشده','No account'),'warning');
+    return;
+  }
+  const s = computeStats(acc, acc.filter);
+  const sym = typeof symbolLabel === 'function' ? symbolLabel(acc.plan.symbol) : acc.plan.symbol;
+  const win = window.open('', '_blank');
+  if(!win){
+    if(typeof toast === 'function') toast(L('پنجره باز نشد — پاپ‌آپ را اجازه بده','Popup blocked'),'error');
+    return;
+  }
+  const dir = LANG==='fa' ? 'rtl' : 'ltr';
+  win.document.write('<!DOCTYPE html><html lang="'+LANG+'" dir="'+dir+'"><head><meta charset="utf-8"><title>'+escapeHtml(acc.name)+' — Report</title>'
+    +'<style>body{font-family:system-ui,Tahoma,sans-serif;padding:24px;color:#1a2332;background:#fff;line-height:1.8}'
+    +'h1{font-size:20px;margin-bottom:8px}h2{font-size:14px;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8ef}'
+    +'table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:12px}th,td{padding:8px;border:1px solid #e2e8ef;text-align:center}th{background:#f5f7fa;font-weight:800}'
+    +'.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}'
+    +'.metric{padding:12px;border:1px solid #e2e8ef;border-radius:8px;text-align:center}'
+    +'.metric .lbl{font-size:10px;color:#6b7a8f;text-transform:uppercase;font-weight:700}'
+    +'.metric .val{font-size:18px;font-weight:900;margin-top:4px}.pos{color:#1ea958}.neg{color:#e63946}'
+    +'.footer{margin-top:24px;text-align:center;font-size:10px;color:#8b97a8}@media print{body{padding:0}}</style></head><body>'
+    +'<h1>'+escapeHtml(acc.name)+' — '+(acc.icon||'')+'</h1>'
+    +'<div style="color:#6b7a8f;font-size:12px">'+sym+' · '+(typeof t==='function'?t('type_'+acc.type):acc.type)+' · '+(acc.startDate||'—')+' → '+(acc.endDate||'—')+'</div>'
+    +'<h2>'+L('آمار کلیدی','Key Stats')+'</h2>'
+    +'<div class="metrics">'
+    +'<div class="metric"><div class="lbl">'+t('res_initial')+'</div><div class="val">'+fmt$(s.initial)+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_current')+'</div><div class="val">'+fmt$(s.final)+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_pl')+'</div><div class="val '+(s.net>=0?'pos':'neg')+'">'+fmtSigned$(s.net)+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_winRate')+'</div><div class="val">'+(s.wr*100).toFixed(1)+'%</div></div>'
+    +'<div class="metric"><div class="lbl">PF</div><div class="val">'+(s.pf===Infinity?'∞':s.pf.toFixed(2))+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_dd')+'</div><div class="val">'+s.maxDD.toFixed(1)+'%</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_exp')+'</div><div class="val '+(s.expectancy>=0?'pos':'neg')+'">'+fmt$(s.expectancy)+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_tp')+'</div><div class="val pos">'+s.tpCount+'</div></div>'
+    +'<div class="metric"><div class="lbl">'+t('res_sl')+'</div><div class="val neg">'+s.slCount+'</div></div>'
+    +'</div>'
+    +'<div class="footer">'+L('تولید شده با ژورنال معاملاتی','Generated with Trading Journal')+' · '+(typeof todayStr==='function'?todayStr():'')+'</div>'
+    +'<script>setTimeout(function(){window.print();},300);<\/script></body></html>');
+  win.document.close();
+};
+
+/* Hook into click via window capture */
+window.addEventListener('click', e=>{
+  const row = e.target.closest('[data-new-action]');
+  if(!row) return;
+  const act = row.dataset.newAction;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if(act === 'recycleBin') W._tool_recycleBin();
+  else if(act === 'importCsv') W._tool_importCsv();
+  else if(act === 'abCompare') W._tool_abCompare();
+  else if(act === 'pdfReport') W._tool_pdfReport();
+}, true);
+
+/* ═══════════════════════════════════════════════════
+   BUG 12 — Performance: defer heavy renders
+   ═══════════════════════════════════════════════════ */
+const _origRenderRecordH = W.renderRecord;
+let _rrPending = false;
+W.renderRecord = function(){
+  if(_rrPending) return;
+  _rrPending = true;
+  requestAnimationFrame(()=>{
+    _rrPending = false;
+    _origRenderRecordH.apply(this, arguments);
+  });
+};
+
+/* Re-render current view on load */
+setTimeout(()=>{
+  try{
+    if(typeof currentView !== 'undefined'){
+      if(currentView === 'home') W.renderHome();
+      else if(currentView === 'record') W.renderRecord();
+      else if(currentView === 'settings') W.renderSettings();
+      else if(currentView === 'results') W.renderResults();
+    }
+  }catch(e){}
+}, 500);
+
+})();
+</script>
 </body>
 </html>
